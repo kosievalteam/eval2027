@@ -39,6 +39,10 @@
 | `tools/build_card.py` | 템플릿 + 데이터(+예시 문안 파일) → 카드 HTML |
 | `tools/build_index.py` | history.json + openfiscal_results.json → `card/index.html` |
 | `tools/fetch_openfiscal.py` | 열린재정 재정사업평가결과 수집(화면 내부 JSON 엔드포인트, 인증키 불필요, 연도별 재시도·캐시) |
+| `tools/fetch_news.py` | 사업별 언론보도 수집(Google 뉴스 RSS, 선택: 네이버 검색 오픈API)·관련성·논조 1차 분류·보도 묶음·검토자 판정 반영 |
+| `tools/news_report.py` | 수집 결과 → 개조식 요약(.md)·기사 목록(.xlsx) |
+| `data/news/config.json` · `data/news/review/` | 사업별 검색어·내역사업 고유어·제외어 / 검토자 판정 |
+| `reports/news/` | 사업별 언론보도 요약·목록(마케팅지원사업) |
 | `data/openfiscal_results.json` | 열린재정 ’19~’26 재정사업평가결과 전 사업 7,086행(연도·평가제도·소관·회계·프로그램·세부사업·결과·유형) |
 
 ## 재생성
@@ -53,6 +57,29 @@ python3 -I tools/build_dataset.py <등급추이.xlsx> /tmp/tables.json data/hist
 python3 -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html
 python3 -I tools/build_card.py card/template.html data/history.json card/examples/2030200_고용유지지원금.html --only 2030200   # 단일 사업 카드
 python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html   # 전체 사업 목록
+```
+
+## 언론보도 수집(성과평가 기초자료)
+
+□ ’26년 추진 사업의 긍정·부정 언론보도를 사업별로 수집·분류하여 ’27년 평가위원에게 기초자료로 제공하는 도구와 마케팅지원사업(3612300) 적용 결과
+
+○ 절차: 검색어 설정 → 수집·중복 제거 → 관련성·논조 1차 분류 → 보도 묶음 → 검토자 판정 → 개조식 요약·기사 목록 출력
+ - 수집: Google 뉴스 RSS(인증키 불필요, 검색어당 100건 상한 시 기간 분할). `NAVER_CLIENT_ID`·`NAVER_CLIENT_SECRET` 설정 시 네이버 검색 오픈API 병행
+ - 관련성: 내역사업 고유어 → 직접, 수행기관·제도어 → 간접, 다른 세부사업 표지어(소상공인 온라인판로·소담스퀘어·공공구매 등) → 제외
+ - 논조: 긍정·부정 어휘 사전(고유명사 속 '동반성장' 등 무력화)으로 긍정·부정·혼재·중립과 유형(성과·호평, 문제제기·비판, 정책·제도 동향, 안내·홍보) 판정
+ - 보도 묶음: 같은 보도자료 기사(제목 2-gram 유사도 0.45 이상, 4일 이내)를 1건으로 집계하고 게재 언론사 수 표시
+ - 검토자 판정(`data/news/review/<세부사업ID>.json`): 원문 대조 후 논조·핵심 내용·관련 전년도 지적을 덮어쓰고 종합 의견 기재. 재수집 시 그대로 재적용
+○ 마케팅지원사업 결과(’26.1.1~11.2 수집분): 관련 기사 345건(보도 묶음 232건), 묶음 기준 긍정 16·부정 12·혼재 2·중립 202
+ - 긍정: 4월 동행축제 직접매출 5,441억원, 인천공항 정책면세점 2곳 추가 개소·영업권 5년 연장
+ - 부정: 중기부 종합감사의 한유원 폐업기업 판로지원(기관경고), 한유원 3년 연속 영업적자·공영홈쇼핑 통합 검증 부족(국감)
+ - 혼재: 행복한백화점 매출 감소·정책면세점 호조(’25 지적 '전용 판매장 운영 개선'과 직결)
+ * 결과: `reports/news/3612300_마케팅지원사업_언론보도.md`(개조식 요약), `.xlsx`(보도묶음·개별기사·제외기사)
+○ 다른 사업 추가: `data/news/config.json`의 `programs`에 세부사업ID별 검색어·내역사업 고유어·제외어를 등록 후 같은 명령 실행
+ - 평가 연도 전체 반영을 위해 ’27.1월 초 재수집 권장(검토 판정 파일 재사용)
+
+```bash
+python3 -I tools/fetch_news.py data/news/config.json 3612300 data/news/3612300_마케팅지원사업.json --from 2026-01-01 --to 2026-12-31 --cache /tmp/news_cache --review data/news/review/3612300.json
+python3 -I tools/news_report.py data/news/3612300_마케팅지원사업.json reports/news/3612300_마케팅지원사업_언론보도
 ```
 
 ## 실제 데이터 적용 례: 고용노동부 고용유지지원금 (세부사업 2030200)
