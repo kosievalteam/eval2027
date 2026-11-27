@@ -20,7 +20,9 @@
   * 마케팅지원사업: 중소기업지원사업평가 ’21 미흡·’22~’24 보통·’25 개선(=개선필요), 통합재정사업평가 ’26 사업개선(유형 보조사업·중소기업)
 
 ○ 화면 구조: 업무용 앱 셸 ‘2027년 성과평가 관리’. 상단 내비게이션 1단에 브랜드와 기본 메뉴(사업정보 · 사업평가 · 평가이력카드), 2단에 사업 선택(부처별 그룹 셀렉트, 사업명 뒤 ● 저성과 이력·✎ 사업평가 초안)과 현재 화면의 절 이동 칩, 우측에 현재 사업 정보(부처·회계·ID·화면)를 둠. 900px 이하에서는 메뉴·절 칩이 가로 스크롤로 전환. 링크는 `#p<세부사업ID>-<info|eval|hist>`
- - 사업정보: 기본 정보(xlsx 기준)만 표시하고 사업 설명자료(목적·내용·내역사업·예산·추진체계·성과지표)는 추가 예정 항목으로 표시
+ - 사업정보: ① 기본 정보(xlsx 등급·분야, ’26 통합재정사업평가 결과·유형) ② 사업 분류·예산(열린재정 재정사업별 설명자료의 분야·부문·프로그램·단위사업·세부사업 코드, 예산 시계열 ’19~’27 막대 차트, 세부사업정보 예산 총괄표: 결산·본예산·추경·증감률·사업구조) ③ ’27년 정부안 조치(부처 회신의 내역사업별 증액·동액·폐지) ④ 사업 목적·내용(설명자료 원문 입력 대기)
+  * 열린재정 세부사업정보 팝업은 분류 코드와 예산 총괄표만 제공하고 설명자료 원문은 연도별 일괄 파일(로그인 필요)이라 ④는 사업설명자료 PDF 정형화 연계 전까지 공란
+  * 시계열(예산 시계열 화면)과 총괄표(설명자료 화면)는 기준 시점이 달라 같은 연도 금액이 다를 수 있어 둘을 병기
  - 사업평가: 평가위원이 평가보고서를 작성하는 화면. ① 평가등급(우수·보통·개선필요)과 종합의견 4블록(본문 4단계와 1:1 대응, ∙ 헤드 + - 근거) ② 본문 4단계(사업기획·사업운영·사업성과·사업환류)를 ∙ 결론 / - 근거 / * 예시 구조로 입력 ③ 지적·권고 정리(저성과 판정 시 평가이력 3절로 넘어갈 항목) ④ 표현 점검(단정·주관·구어·판단 회피 표현 탐지와 권장 변환) ⑤ 개조식 초안 미리보기·복사. '본문에서 종합의견 초안 생성'은 각 단계의 첫 ∙ 헤드와 - 근거를 종합의견 블록에 채움. 초안은 게시된 아티팩트의 공유 저장소(db 기능, 문서 `drafts/<세부사업ID>`)에 저장되어 평가위원(Contributor 이상)이 같은 초안을 공동 편집. 다른 평가위원의 저장은 실시간 수신되며, 편집 중 충돌 시 덮어쓰지 않고 '공유본 불러오기' 안내를 표시. 마지막 수정자·시각 표시, 초안이 있는 사업은 사업 트리에 ✎ 표식. 로그인·권한이 없거나 로컬 파일로 열면 브라우저 localStorage 임시 저장으로 대체하고, 쓰기 권한이 없는 계정(Viewer·Commenter)은 읽기 전용
  - 평가이력: 기존 이력카드 5절 전체. 사업평가 화면 상단에 직전 저성과 판정의 권고·이행 요약을 참고로 표시
  - 목록 페이지(index.html)는 같은 상단 내비게이션에서 사업정보 › 전체 사업 목록이 활성. 단일 카드(--only)는 사업 선택기 없이 기본 메뉴로 3개 화면 전환
@@ -44,6 +46,8 @@
 | `tools/build_card.py` | 템플릿 + 데이터(+예시 문안 파일) → 카드 HTML |
 | `tools/build_index.py` | history.json + openfiscal_results.json → `card/index.html` |
 | `tools/fetch_openfiscal.py` | 열린재정 재정사업평가결과 수집(화면 내부 JSON 엔드포인트, 인증키 불필요, 연도별 재시도·캐시) |
+| `tools/fetch_openfiscal_budget.py` | 열린재정 예산 시계열(UOPKOBEA05 `selectSactvMainList.do`)·설명자료 분류 코드(UOPKOBSA02 `selectSactvSearchList.do`)·세부사업정보 총괄표(`UOPKOBSZ01`) 수집 → `data/openfiscal_budget.json` (요청별 재시도·캐시) |
+| `data/openfiscal_budget.json` | 사업별 예산 시계열 ’19~’27(백만원)·분류 코드·예산 총괄표. 서버 불안정으로 수집 완료된 사업부터 순차 반영 |
 | `data/openfiscal_results.json` | 열린재정 ’19~’26 재정사업평가결과 전 사업 7,086행(연도·평가제도·소관·회계·프로그램·세부사업·결과·유형) |
 
 ## 재생성
@@ -55,7 +59,8 @@ python3 -I tools/hwp_tables.py <중기부 회신.hwp> /tmp/reply_mss.json
 python3 -I tools/parse_jobs_reports.py <일자리사업 평가보고서 폴더(zip 해제)> data/jobs_eval_2026.json 2026
 python3 -I tools/fetch_openfiscal.py 2019 2026 data/openfiscal_results.json /tmp/openfiscal_cache
 python3 -I tools/build_dataset.py <등급추이.xlsx> /tmp/tables.json data/history.json data/openfiscal_results.json --reply 중소벤처기업부=/tmp/reply_mss.json --jobs data/jobs_eval_2026.json
-python3 -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html
+python3 -I tools/fetch_openfiscal_budget.py data/history.json data/openfiscal_results.json data/openfiscal_budget.json /tmp/openfiscal_cache
+python3 -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html --budget data/openfiscal_budget.json
 python3 -I tools/build_card.py card/template.html data/history.json card/examples/2030200_고용유지지원금.html --only 2030200   # 단일 사업 카드
 python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html   # 전체 사업 목록
 ```
