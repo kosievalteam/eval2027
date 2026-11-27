@@ -12,14 +12,66 @@
   --display:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif; --body:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif; --mono:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;margin:0;
-  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:var(--ink-2);font-size:13px}
-.toolbar label{display:flex;gap:8px;align-items:center;min-width:0;flex:1 1 320px;white-space:nowrap;font-weight:700;font-size:11.5px}
-.toolbar select{flex:1 1 auto;min-width:0;max-width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet);color:var(--ink)}
-.toolbar select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.toolbar .proto{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;margin:0}
+/* ---- 앱 셸: 좌측 고정 사이드바(260px) + 우측 본문 */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sheet);border-right:1px solid var(--line);display:flex;flex-direction:column;
+  padding-left:env(safe-area-inset-left,0px);scrollbar-width:thin}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--line-2)}
+.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.5px;flex:none}
+.brand b{display:block;font-size:14px;font-weight:800;line-height:1.2}
+.brand span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.nav{padding:10px 10px 6px;display:flex;flex-direction:column;gap:2px}
+.nav .grp{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;padding:10px 8px 4px}
+.nav a,.nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:var(--r-md);padding:8px 10px;cursor:pointer;text-decoration:none;min-width:0}
+.nav a:hover,.nav button:hover{background:var(--row-hover);color:var(--ink);text-decoration:none}
+.nav .on{background:var(--teal-soft);color:var(--teal-deep)}
+.nav .ic{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}
+.nav .on .ic{background:var(--teal);color:#fff}
+.nav .sec{padding:6px 10px 6px 12px;font-weight:500;font-size:12.5px}
+.nav .sec .ic{width:16px;height:16px;font-size:10.5px;border-radius:4px}
+.sbox{padding:4px 12px 8px}
+.sbox input{width:100%;font:inherit;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);color:var(--ink)}
+.sbox input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);background:var(--sheet)}
+.tree{padding:0 10px 16px;display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
+.tree details{border-radius:var(--r-md)}
+.tree summary{list-style:none;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:var(--r-md);cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);user-select:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary:hover{background:var(--row-hover);color:var(--ink)}
+.tree summary .ar{width:14px;flex:none;color:var(--ink-3);font-size:10px;transition:transform .15s}
+.tree details[open]>summary .ar{transform:rotate(90deg)}
+.tree summary .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree summary .ct{font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tree summary .lo{font-size:10.5px;font-weight:700;color:var(--bad);background:var(--bad-soft);border-radius:var(--pill);padding:0 6px;font-variant-numeric:tabular-nums}
+.tree ul{list-style:none;margin:0;padding:0 0 4px 14px;display:flex;flex-direction:column;gap:1px}
+.tree li button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;border-left:2px solid var(--line-2);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:5px 8px;cursor:pointer;min-width:0}
+.tree li button span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree li button:hover{background:var(--row-hover)}
+.tree li button.on{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:700}
+.tree li button .dot{width:7px;height:7px;border-radius:50%;background:var(--none);flex:none}
+.tree li button .dot.b{background:var(--bad)}
+.tree .none{padding:10px 8px;font-size:12px;color:var(--ink-3)}
+.sfoot{padding:10px 16px 14px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3);line-height:1.5}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--sheet);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 16px;font-size:13px;color:var(--ink-2)}
+.topbar .burger{display:none;font:inherit;font-size:18px;line-height:1;background:none;border:1px solid var(--line);border-radius:var(--r-md);padding:5px 9px;color:var(--ink);cursor:pointer}
+.topbar .crumb{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .crumb b{color:var(--ink);font-weight:800}
+.topbar .crumb .sep{color:var(--ink-3)}
+.topbar .proto{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.content{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px 20px;display:flex;flex-direction:column;gap:14px}
+.wrap{max-width:960px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(31,42,55,.35);z-index:9}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:10;transform:translateX(-105%);transition:transform .18s;box-shadow:0 0 0 transparent}
+  body.nav-open .side{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.18)} body.nav-open .backdrop{display:block}
+  .topbar .burger{display:inline-block} .topbar .proto{display:none}
+  .content{padding-left:max(16px,env(safe-area-inset-left,0px))}
+}
+@media (prefers-reduced-motion:reduce){.side,.tree summary .ar{transition:none}}
+.single .side,.single .burger{display:none} .single .app{grid-template-columns:1fr}
 .sheet{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px 32px;display:flex;flex-direction:column;gap:22px;min-width:0}
 @media (max-width:600px){.sheet{padding:18px 16px}}
 .head{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;border-bottom:2px solid var(--teal);padding-bottom:14px}
@@ -32,6 +84,7 @@ h1 small{display:block;font-family:var(--body);font-size:13px;font-weight:400;co
 h2{font-size:16px;margin:0;font-weight:800;display:flex;align-items:baseline;gap:10px;color:var(--ink)}
 h2 .n{font-size:12px;color:var(--teal);font-weight:800;font-variant-numeric:tabular-nums}
 h2 .hint{font-size:12px;font-weight:400;color:var(--ink-3);margin-left:auto}
+h2[id]{scroll-margin-top:64px}
 section{display:flex;flex-direction:column;gap:10px;min-width:0}
 /* 개요 */
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
@@ -115,14 +168,34 @@ a{color:var(--teal);font-weight:700;text-decoration:none} a:hover{text-decoratio
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style>
 
-<div class="wrap">
-  <div class="toolbar">
-    <label>표시 사업 <select id="pick" aria-label="사업 선택"></select></label>
-    <a id="idx" href="index.html">전체 사업 목록</a>
-    <span class="proto">PROTOTYPE · 2026-10-25 · 계속평가 사업 평가이력제(안)</span>
+<div class="app">
+  <aside class="side" id="side" aria-label="메뉴">
+    <div class="brand"><div class="mark">KO</div><div><b>평가이력카드</b><span>계속평가 사업 평가이력제(안)</span></div></div>
+    <nav class="nav">
+      <div class="grp">메뉴</div>
+      <a href="index.html"><span class="ic">≡</span>전체 사업 목록</a>
+      <a class="on" href="#" onclick="return false"><span class="ic">▣</span>평가이력카드</a>
+      <div class="grp">카드 구성</div>
+      <button class="sec" data-sec="1"><span class="ic">1</span>사업 개요</button>
+      <button class="sec" data-sec="2"><span class="ic">2</span>등급 추이</button>
+      <button class="sec" data-sec="3"><span class="ic">3</span>권고 ↔ 이행실적</button>
+      <button class="sec" data-sec="4"><span class="ic">4</span>타 재정사업평가 의견</button>
+      <button class="sec" data-sec="5"><span class="ic">5</span>반복 지적·미개선</button>
+      <div class="grp">사업 선택</div>
+    </nav>
+    <div class="sbox"><input id="q" type="search" placeholder="부처·사업명·ID 검색" aria-label="사업 검색"></div>
+    <div class="tree" id="tree"></div>
+    <div class="sfoot" id="sfoot"></div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="main">
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="side">☰</button>
+      <div class="crumb" id="crumb"></div>
+      <span class="proto">PROTOTYPE · 2026-10-25 · 계속평가 사업 평가이력제(안)</span>
+    </div>
+    <div class="content"><div class="wrap"><article class="sheet" id="card"></article></div></div>
   </div>
-
-  <article class="sheet" id="card"></article>
 </div>
 
 <script id="data" type="application/json">{"years":["2020","2021","2022","2023","2024","2025","2026"],"programs":[{"id":"2030200","ministry":"고용노동부","fund":"기금","name":"고용유지지원금","start":"1995","end":"계속","budget_code":"1045-350","field":{"2020":"보호","2021":"인력","2022":"인력","2023":"인력","2024":"인력","2025":"인력","2026":"회복"},"grade":{"2020":"보통","2021":"미흡","2022":"보통","2023":"개선필요","2024":"보통","2025":"보통","2026":"개선필요"},"first_low":2019,"low_count":4,"exclude":null,"findings":{"2023":[{"title":"수요 감소에 따른 집행률 부진","issue":"사회적 거리두기 해제('22.4)로 지원수요가 감소하여 집행률이 77.7%로 부진하고, 일상 회복으로 향후에도 수요 감소가 예상","recommend":"수요 감소를 반영한 예산조정","detail":[]},{"title":"부정수급 대응 미흡","issue":"'22.11월말 기준 부정수급 적발 현황이 390건, 12,307백만 원으로 국회 지적사항(부정수급 방지)에 대한 조치가 충분히 반영되었다고 보기에는 한계","recommend":"부정수급 사전 예방 시스템 도입 및 대처방안 마련","detail":[]},{"title":"정책만족도 저조","issue":"종합만족도가 76.4점으로 인력 분야 평균 80.7점을 하회","recommend":"운영방식 등에서 개선방안 마련","detail":[]},{"title":"수혜기업 고용증감률·생존율 부진","issue":"성과지표인 '고용유지율'은 목표를 상회하였으나 '22년 고용부 평가결과에서 참여 사업장의 고용증감률 -14.2%, 기업생존률 83.1%(고용 장려금 전체 평균 85.0%)로 상대적으로 낮은 수준","recommend":"수혜기업의 고용유지를 높일 수 있는 방안 마련","detail":[]},{"title":"현장 의견수렴·정보제공 부족","issue":"수혜기업의 애로사항과 현장 의견 반영, 수혜기업에 대한 필요정보 제공 노력이 부족","recommend":"수혜기업 애로사항·현장 의견의 적극 반영과 필요정보 제공","detail":[]}]},"actions":{"2023":[{"action":"수요 감소를 반영한 예산 조정(’22.12월)","done":"’22.12월","detail":["코로나19 이전의 일상회복 및 고용상황 호전에 따라 2023년 예산을 적정 수준으로 조정","(’22년) 597,621백만원 → (’23년) 197,220백만원"]},{"action":"부정수급 사전 예방 시스템 도입 및 대처방안 마련(’23.7월)","done":"’23.7월","detail":["브로커 예방을 위한 동일 IP 경고시스템 구축(’23.5월), 계약만료자 자동 경보 구축(’23.7월) 등 전산 개선","부정수급 예방을 위한 동영상 필수 시청 실시(’23.7월) 등 사업주 제도 이해제고"]},{"action":"정책만족도 제고를 위한 운영방식 등에서 개선(’24.2월)","done":"’24.2월","detail":["법·고시 개정으로 사업주 편의 개선(’24.2월)","무급 고용유지조치계획 심사 절차 간소화,","지원대상 사업주 판단기준을 매출액으로 단일화하여 서류부담 완화 등"]},{"action":"수혜기업의 고용유지를 높일 수 있는 방안 마련(’24.2월)","done":"’24.2월","detail":["고시 개정으로 고용유지 장려기간* 운영(’24.2월)","지원금을 지급받은 후 6개월 이내에 피보험자 10% 이상을 고용조정으로 이직시키는 경우 2년간 신규지원 제한"]},{"action":"수혜기업 애로사항·현장 의견의 적극 반영과 필요정보 제공 (’24.7월)","done":"’24.7월","detail":["고용장려금 담당자 간담회(’24.2월), 사업주 간담회(’24.7월) 실시로 현장 의견 경청","고용유지지원금 활용 안내서 제작 및 배포(’24.4월)로 필요정보 제공"]}]},"fiscal":{"2021":[{"system":"일자리사업평가","result":"우수","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출및훈련","src_name":"고용유지지원금"},{"system":"중소기업지원사업평가","result":"미흡","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출및훈련","src_name":"고용유지지원금"}],"2023":[{"system":"중소기업지원사업평가","result":"개선","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금"}],"2024":[{"system":"일자리사업평가","result":"개선","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금(-)"},{"system":"중소기업지원사업평가","result":"보통","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금"}],"2025":[{"system":"일자리사업평가","result":"양호","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금(-)"},{"system":"중소기업지원사업평가","result":"보통","type":"-","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금"}],"2026":[{"system":"통합재정사업평가","result":"감액","type":"일자리,중소기업","ministry":"고용노동부","account":"고용보험기금","program":"고용창출","src_name":"고용유지지원금"},{"system":"일자리사업평가","result":"개선필요","type":"고용장려금/고용유지","ministry":"고용노동부","account":"평가보고서","program":"4.고용장려금","src_name":"고용유지지원금"}]},"other_findings":{"2026":[{"system":"일자리사업평가","grade":"개선필요","grade_raw":"개선필요","sub":"","job_type":"고용장려금","sub_type":"고용유지","summary":["고용유지지원금 사업은 1995년 고용보험제도 도입과 함께 시행된 대표적인 고용안정사업으로 경기변동이나 산업구조 변화 등으로 기업이 일시적인 경영난을 겪을 경우 해고 대신 휴업·휴직 등 고용유지조치를 통해 고용을 유지하도록 지원하는 핵심 정책수단임. 최근 글로벌 통상환경 불확실성 확대, 고환율·고물가, 주요 산업 구조조정 등으로 고용 불안 요인이 증가하는 상황에서 본 사업은 근로자의 실직 예방과 기업의 숙련 인력 유지를 동시에 지원하는 중요한 역할을 수행하고 있음","다만, 본 사업은 휴업·휴직 지원 유형 통합 등 제도개선을 추진해 왔음에도 불구하고 2025년 예산 집행률이 88.2%로 고용장려금 전체 평균(98.0%) 대비 크게 낮은 수준이며 고용증감률 역시 감소세를 보이고 있고 기업생존률도 전체 평균보다 다소 낮은 것으로 나타남. 이는 사업이 당초 목적대로 일시적 경영난 기업의 고용유지를 충분히 견인하지 못하고 있음을 시사하며 사업의 집행 관리와 성과관리 체계를 보다 강화할 필요가 있음","또한, 일부 기업이 제도의 허점을 활용하여 장기간 또는 반복적으로 지원을 받는 사례가 현장모니터링에서 지적되고 있으며 신청 절차의 복잡성, 지원 상한액의 현실성 부족, 현장 관리 인력의 부족 등 운영 과정에서 개선이 필요한 사항도 확인됨","그럼에도 불구하고 2025년에는 사업재편 승인기업, 특별재난지역 기업, 고용위기 선제대응지역 협력업체 등을 대상으로 지원요건을 완화하는 등 정책환경 변화에 대응하여 제도를 유연하게 운영하였으며 그 결과 최초 수혜 기업 수가 전년 대비 증가한 점은 긍정적임","아울러 휴업·휴직 지원 유형 통합, 지원대상 판단 기준 및 신청기간 완화 등 제도 이용 편의성을 제고하기 위한 개선 노력이 이루어졌고 「고용보험법」개정을 통해 향후 제도 운영의 효율성을 높이기 위한 제도적 기반을 마련한 점 역시 긍정적으로 평가됨"],"items":[{"title":"정량평가 지표 관리의 강화 필요","detail":["본 사업은 2025년 다양한 제도 개선을 통해 정성적 측면에서는 일정 부분 성과를 거두었으나 고용증감률·기업생존율·예산집행률 등 주요 정량지표는 여전히 전체 평균 대비 낮은 수준에 머물러 있음. 이에 따라 향후에는 기업의 고용유지 유인을 보다 강화하고 폐업 예방을 위한 지원을 확대하는 한편, 사업 내용과 실제 수요를 충실히 반영한 정교한 예산 편성 체계를 구축할 필요가 있음"]},{"title":"반복 수급 방지를 위한 제도 개선 필요","detail":["일부 기업이 동일 월 지원 제한 규정을 회피하여 다른 달에 지원을 신청하는 방식으로 반복적으로 지원을 받는 사례가 지적되고 있음. 따라서 일정 기간 내 지원 가능 횟수 또는 총 지원 기간을 제한하거나 반복 수급 기업에 대해 지원 비율을 단계적으로 조정하는 등 반복 참여를 관리할 수 있는 제도적 보완이 필요함"]},{"title":"지원 수준의 현실화 검토","detail":["현재 고용유지지원금은 휴업·휴직수당의 일정 비율을 지원하고 있으나 1일 지원 상한액이 낮은 수준으로 설정되어 있어 실제 임금 수준을 충분히 반영하지 못하는 한계가 있음. 이에 따라 임금 수준 변화와 최저임금 상승 등을 고려하여 지원 상한액을 현실화하는 방안을 검토할 필요가 있음"]},{"title":"신청 절차의 간소화 및 전산 시스템 개선 필요","detail":["사업주가 처음 신청하는 과정에서 제출해야 할 서류가 많고 휴업 규모율 산정 등 행정 절차가 복잡하여 제도 이용에 어려움을 겪는 사례가 발생하고 있음. 따라서 전산 시스템을 활용하여 근로시간 및 휴업시간 산정 기능을 자동화하고 신청 절차와 제출 서류를 간소화하는 등 사업주의 행정 부담을 완화할 필요가 있음"]},{"title":"현장 관리 및 운영 인력 확충 필요","detail":["고용센터별 사업 신청 건수와 업무량에 차이가 있음에도 이를 고려한 인력 배분이 충분히 이루어지지 않아 일부 센터에 업무 부담이 집중되는 문제가 발생하고 있음. 특히 지도·점검 업무가 상대적으로 부족하여 부정수급 예방 기능이 약화될 우려가 있으므로 지역별 사업 수요와 산업구조를 고려한 인력 배치와 현장 관리 체계 강화가 필요함"]},{"title":"제도 목적에 부합하는 지원 대상 관리 필요","detail":["고용유지지원금은 일시적인 경영난을 겪는 기업의 고용유지를 지원하기 위한 제도이므로 구조적으로 쇠퇴하는 산업에 장기간 지원이 이루어질 경우 정책 효과성이 저하될 우려가 있음. 따라서 산업 구조 전환 가능성, 경기 변동 요인 등을 고려하여 제도 목적에 부합하는 기업 중심으로 지원이 이루어질 수 있도록 지원 대상 관리 기준을 보다 정교화할 필요가 있음"]},{"title":"경제 상황을 고려한 예산 운용 체계 마련","detail":["고용유지지원금은 경기변동이나 산업구조 변화 등 외부 충격 발생 시 수요가 급격히 증가하는 특성이 있음. 2025년에는 미국의 관세 강화 가능성 등에 대비하여 추가경정예산을 편성하였으나 실제 수요가 예상보다 낮아 예산 집행률이 다소 낮게 나타났음. 향후에는 경제 상황과 산업별 고용위험 수준을 종합적으로 반영하여 예산을 보다 탄력적으로 편성하고 상황변경 시 신속하게 예산을 조정할 수 있는 중장기적 재정 운용 기준을 마련할 필요가 있음"]}],"file":"(고용장려금) 09 (노동부) 고용유지지원금(공개용).hwpx"}]},"budget":[],"abolished":[]}],"fiscal_meta":{"source":"https://www.openfiscaldata.go.kr/op/ko/br/UOPKOBRA03","endpoint":"https://www.openfiscaldata.go.kr/op/ko/br/selectPgrvRsltList.do","fetched_at":"2026-10-25","years":["2019","2020","2021","2022","2023","2024","2025","2026"]},"fiscal_rows":7086,"coverage":{"default":["2023","2024","2025"],"중소벤처기업부":["2023","2024","2025","2026"]},"jobs_meta":{"year":"2026","source":"재정지원 일자리사업 평가보고서(사업별 HWP)","count":161},"single":true}</script>
@@ -288,8 +361,8 @@ function render(p){
     <div class="stamp">2027년도 평가용 (’26년 실적)<b>HIST-${esc(p.id)}-2027</b>작성 2026.10.25 · 수합본 ’26.10.23 기준</div>
   </header>
 
-  <section>
-    <h2><span class="n">1</span>사업 개요</h2>
+  <section id="s1">
+    <h2 id="sec1"><span class="n">1</span>사업 개요</h2>
     <dl class="meta">
       <div><dt>소관 부처</dt><dd>${esc(p.ministry)}</dd></div>
       <div><dt>회계·기금</dt><dd>${esc(p.fund)}</dd></div>
@@ -303,7 +376,7 @@ function render(p){
   </section>
 
   <section>
-    <h2><span class="n">2</span>등급 추이 ${Y0}~${Y1}<span class="hint">미흡(~’21)·개선필요(’22~)는 동일 저성과 등급</span></h2>
+    <h2 id="sec2"><span class="n">2</span>등급 추이 ${Y0}~${Y1}<span class="hint">미흡(~’21)·개선필요(’22~)는 동일 저성과 등급</span></h2>
     <div class="trend"><table>
       <thead><tr><th class="row">평가연도</th>${YEARS.map(y=>`<th>${y}</th>`).join('')}</tr></thead>
       <tbody>
@@ -319,34 +392,63 @@ function render(p){
   </section>
 
   <section>
-    <h2><span class="n">3</span>전년도 권고 ↔ 금년도 이행실적 대비<span class="hint">중소기업 지원사업 성과평가 · 저성과 연도별</span></h2>
+    <h2 id="sec3"><span class="n">3</span>전년도 권고 ↔ 금년도 이행실적 대비<span class="hint">중소기업 지원사업 성과평가 · 저성과 연도별</span></h2>
     ${hasSample?`<div class="banner"><b>예시 데이터 안내.</b> ${esc(p.sample_note||'아래 지적·권고·이행조치 중 예시 표식 항목은 서식 시연용 가상 문안으로, 실제 평가보고서 원문과 부처 회신으로 교체해야 함.')}</div>`:''}
     ${pairs}
   </section>
 
   <section>
-    <h2><span class="n">4</span>타 재정사업평가 종합의견·권고<span class="hint">열린재정 미공개 평가보고서 원문 · 본 평가 지적과의 교차 여부는 5절</span></h2>
+    <h2 id="sec4"><span class="n">4</span>타 재정사업평가 종합의견·권고<span class="hint">열린재정 미공개 평가보고서 원문 · 본 평가 지적과의 교차 여부는 5절</span></h2>
     ${otherHtml}
   </section>
 
   <section>
-    <h2><span class="n">5</span>반복 지적·미개선 사항<span class="hint">본 평가 연도 간 반복 · 타 제도 권고와의 교차</span></h2>
+    <h2 id="sec5"><span class="n">5</span>반복 지적·미개선 사항<span class="hint">본 평가 연도 간 반복 · 타 제도 권고와의 교차</span></h2>
     ${repHtml}
   </section>`;
 }
 
-// ---- 사업 선택
-const sel = document.getElementById('pick');
-const sorted = [...D.programs].sort((a,b)=> (a.ministry===b.ministry ? a.name.localeCompare(b.name,'ko') : a.ministry.localeCompare(b.ministry,'ko')));
-for(const p of sorted){
-  const o = document.createElement('option'); o.value = p.id;
-  const tag = '';
-  o.textContent = `${p.ministry} · ${p.name}${tag}`; sel.appendChild(o);
+// ---- 사이드바: 부처별 사업 트리
+const mnS = m => (m||'').replace(/\s*\(.*?\)\s*/g,'').trim();
+const sorted = [...D.programs].sort((a,b)=> (mnS(a.ministry)===mnS(b.ministry) ? a.name.localeCompare(b.name,'ko') : mnS(a.ministry).localeCompare(mnS(b.ministry),'ko')));
+const groups = new Map(); for(const p of sorted){ const k=mnS(p.ministry); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(p); }
+const tree = document.getElementById('tree'), qbox = document.getElementById('q'), crumb = document.getElementById('crumb');
+let CUR = null;
+function buildTree(filter){
+  const t = (filter||'').toLowerCase().replace(/\s/g,''); let html='', shown=0;
+  for(const [m, ps] of groups){
+    const hit = ps.filter(p => !t || (m+p.name+p.id).toLowerCase().replace(/\s/g,'').includes(t));
+    if(!hit.length) continue; shown += hit.length;
+    const lows = hit.filter(p => lowYears(p).length).length;
+    const open = t || hit.some(p=>p.id===CUR);
+    html += `<details${open?' open':''}><summary><span class="ar">▶</span><span class="nm">${esc(m)}</span>${lows?`<span class="lo">${lows}</span>`:''}<span class="ct">${hit.length}</span></summary><ul>`
+      + hit.map(p=>`<li><button data-id="${p.id}" class="${p.id===CUR?'on':''}" title="${esc(p.name)} · ${esc(p.id)}"><span class="dot ${lowYears(p).length?'b':''}"></span><span>${esc(p.name)}</span></button></li>`).join('') + `</ul></details>`;
+  }
+  tree.innerHTML = html || `<div class="none">검색 결과 없음</div>`;
+  document.getElementById('sfoot').textContent = `사업 ${shown}/${D.programs.length}개 · 부처 ${groups.size}개 · 점 표시는 ${Y0}~${Y1} 저성과 이력`;
 }
+tree.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(b){ show(b.dataset.id); closeNav(); } });
+qbox.addEventListener('input', () => buildTree(qbox.value));
+// 카드 절 이동
+document.querySelectorAll('.nav .sec').forEach(b => b.addEventListener('click', () => { const h=document.getElementById('sec'+b.dataset.sec); if(h){ h.scrollIntoView({behavior:'smooth',block:'start'}); } closeNav(); }));
+// 모바일 드로어
+const openNav = () => document.body.classList.add('nav-open'), closeNav = () => document.body.classList.remove('nav-open');
+document.getElementById('burger').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+document.getElementById('backdrop').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeNav(); });
+
 const SAMPLE = D.programs.some(x=>x.id==='3612300') ? '3612300' : D.programs[0].id; // 기본: 중소벤처기업부 마케팅지원사업
-if(D.single){ document.querySelector('.toolbar label').style.display='none'; document.getElementById('idx').style.display='none'; }   // 단일 사업 카드(--only)
+if(D.single){ document.documentElement.classList.add('single'); }   // 단일 사업 카드(--only): 사이드바 없음
 function pickFromHash(){ const m=/^#p(\d+)$/.exec(location.hash); return m && D.programs.some(p=>p.id===m[1]) ? m[1] : null; }
-function show(id){ const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); sel.value=p.id; render(p); try{ history.replaceState(null,'','#p'+p.id);}catch(e){} }
-sel.addEventListener('change', e=>show(e.target.value));
-show(pickFromHash() || SAMPLE);
+function show(id){
+  const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); CUR = p.id;
+  render(p);
+  crumb.innerHTML = `<span>${esc(mnS(p.ministry))}</span><span class="sep">›</span><b>${esc(p.name)}</b><span class="sep">·</span><span>${esc(p.id)}</span>`;
+  tree.querySelectorAll('button[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id===p.id));
+  const d = tree.querySelector(`button[data-id="${p.id}"]`)?.closest('details'); if(d) d.open = true;
+  document.querySelector('.content').scrollTop = 0; window.scrollTo({top:0});
+  try{ history.replaceState(null,'','#p'+p.id);}catch(e){}
+}
+window.addEventListener('hashchange', () => { const id=pickFromHash(); if(id && id!==CUR) show(id); });
+buildTree(''); show(pickFromHash() || SAMPLE);
 </script>
