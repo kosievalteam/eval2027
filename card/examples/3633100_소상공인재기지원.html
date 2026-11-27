@@ -1,4 +1,4 @@
-<title>소상공인재기지원 평가이력카드</title>
+<title>2027년 성과평가 관리</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: one A4-like sheet (max 960px) read top-down: 개요 → 등급추이 → 권고↔이행 대비 → 반복지적 → 확인사항 */
@@ -34,7 +34,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .nav .sec.on{background:transparent;color:var(--teal-deep);font-weight:700}
 .view[hidden]{display:none}
 .tabs{display:flex;gap:4px;margin-left:8px}
-.tabs button{font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:var(--pill);padding:4px 11px;cursor:pointer}
+.tabs button{font:inherit;font-size:12px;font-weight:700;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:var(--pill);padding:4px 11px;cursor:pointer;white-space:nowrap}
+.tabs{flex:none}
+@media (max-width:1180px){.topbar .crumb{display:none}}
 .tabs button.on{background:var(--teal-soft);color:var(--teal-deep)}
 @media (max-width:600px){.tabs{display:none}}
 /* ---- 사업정보(추가 예정) */
@@ -81,38 +83,19 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .tone .ok{padding:12px;color:var(--ok);font-weight:700}
 .preview{white-space:pre-wrap;font-size:12.5px;line-height:1.6;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:var(--dim-bg);max-height:320px;overflow:auto}
 .ev.ro input,.ev.ro textarea,.ev.ro select{background:var(--dim-bg);color:var(--ink-2)} .ev.ro .x,.ev.ro .addrow,.ev.ro [data-act="opinion"],.ev.ro [data-act="reset"]{display:none}
-.tree li button .pen{flex:none;font-size:11px;color:var(--teal);font-weight:800}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:var(--pill);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 .nav .sec .ic{width:16px;height:16px;font-size:10.5px;border-radius:4px}
-.sbox{padding:4px 12px 8px}
-.sbox input{width:100%;font:inherit;font-size:12.5px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);color:var(--ink)}
-.sbox input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft);background:var(--sheet)}
-.tree{padding:0 10px 16px;display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
-.tree details{border-radius:var(--r-md)}
-.tree summary{list-style:none;display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:var(--r-md);cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink-2);user-select:none}
-.tree summary::-webkit-details-marker{display:none}
-.tree summary:hover{background:var(--row-hover);color:var(--ink)}
-.tree summary .ar{width:14px;flex:none;color:var(--ink-3);font-size:10px;transition:transform .15s}
-.tree details[open]>summary .ar{transform:rotate(90deg)}
-.tree summary .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tree summary .ct{font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.tree summary .lo{font-size:10.5px;font-weight:700;color:var(--bad);background:var(--bad-soft);border-radius:var(--pill);padding:0 6px;font-variant-numeric:tabular-nums}
-.tree ul{list-style:none;margin:0;padding:0 0 4px 14px;display:flex;flex-direction:column;gap:1px}
-.tree li button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;border-left:2px solid var(--line-2);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:5px 8px;cursor:pointer;min-width:0}
-.tree li button span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tree li button:hover{background:var(--row-hover)}
-.tree li button.on{background:var(--teal-soft);color:var(--teal-deep);border-left-color:var(--teal);font-weight:700}
-.tree li button .dot{width:7px;height:7px;border-radius:50%;background:var(--none);flex:none}
-.tree li button .dot.b{background:var(--bad)}
-.tree .none{padding:10px 8px;font-size:12px;color:var(--ink-3)}
 .sfoot{padding:10px 16px 14px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3);line-height:1.5}
 .main{min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--sheet);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 16px;font-size:13px;color:var(--ink-2)}
 .topbar .burger{display:none;font:inherit;font-size:18px;line-height:1;background:none;border:1px solid var(--line);border-radius:var(--r-md);padding:5px 9px;color:var(--ink);cursor:pointer}
-.topbar .crumb{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar .crumb b{color:var(--ink);font-weight:800}
-.topbar .crumb .sep{color:var(--ink-3)}
+.topbar .pick{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 260px;max-width:460px}
+.topbar .pick .pl{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.topbar select{flex:1 1 auto;min-width:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet)}
+.topbar select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.topbar .crumb{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.sfill{flex:1 1 auto}
 .topbar .proto{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .content{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px 20px;display:flex;flex-direction:column;gap:14px}
 .wrap{max-width:960px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -121,11 +104,11 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
   .app{grid-template-columns:1fr}
   .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:10;transform:translateX(-105%);transition:transform .18s;box-shadow:0 0 0 transparent}
   body.nav-open .side{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.18)} body.nav-open .backdrop{display:block}
-  .topbar .burger{display:inline-block} .topbar .proto{display:none}
+  .topbar .burger{display:inline-block} .topbar .proto,.topbar .crumb{display:none} .topbar{flex-wrap:wrap} .topbar .pick{flex:1 1 100%;max-width:none;order:3}
   .content{padding-left:max(16px,env(safe-area-inset-left,0px))}
 }
 @media (prefers-reduced-motion:reduce){.side,.tree summary .ar{transition:none}}
-.single .side,.single .burger{display:none} .single .app{grid-template-columns:1fr} .single .tabs{display:flex}
+.single .side,.single .burger,.single .pick{display:none} .single .app{grid-template-columns:1fr} .single .tabs{display:flex}
 .sheet{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px 32px;display:flex;flex-direction:column;gap:22px;min-width:0}
 @media (max-width:600px){.sheet{padding:18px 16px}}
 .head{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;border-bottom:2px solid var(--teal);padding-bottom:14px}
@@ -224,7 +207,7 @@ a{color:var(--teal);font-weight:700;text-decoration:none} a:hover{text-decoratio
 
 <div class="app">
   <aside class="side" id="side" aria-label="메뉴">
-    <div class="brand"><div class="mark">KO</div><div><b>평가이력카드</b><span>계속평가 사업 평가이력제(안)</span></div></div>
+    <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
     <nav class="nav" id="nav">
       <div class="grp">메뉴</div>
       <button class="top" data-view="info"><span class="ic">ⓘ</span>사업정보</button>
@@ -234,25 +217,24 @@ a{color:var(--teal);font-weight:700;text-decoration:none} a:hover{text-decoratio
       <button class="sec" data-view="eval" data-sec="ev-body"><span class="ic">2</span>본문 4단계 작성</button>
       <button class="sec" data-view="eval" data-sec="ev-find"><span class="ic">3</span>지적·권고 정리</button>
       <button class="sec" data-view="eval" data-sec="ev-check"><span class="ic">4</span>표현 점검</button>
-      <button class="top" data-view="hist"><span class="ic">▣</span>평가이력</button>
+      <button class="top" data-view="hist"><span class="ic">▣</span>평가이력카드</button>
       <button class="sec" data-view="hist" data-sec="sec1"><span class="ic">1</span>사업 개요</button>
       <button class="sec" data-view="hist" data-sec="sec2"><span class="ic">2</span>등급 추이</button>
       <button class="sec" data-view="hist" data-sec="sec3"><span class="ic">3</span>권고 ↔ 이행실적</button>
       <button class="sec" data-view="hist" data-sec="sec4"><span class="ic">4</span>타 재정사업평가 의견</button>
       <button class="sec" data-view="hist" data-sec="sec5"><span class="ic">5</span>반복 지적·미개선</button>
-      <div class="grp">사업 선택</div>
     </nav>
-    <div class="sbox"><input id="q" type="search" placeholder="부처·사업명·ID 검색" aria-label="사업 검색"></div>
-    <div class="tree" id="tree"></div>
+    <div class="sfill"></div>
     <div class="sfoot" id="sfoot"></div>
   </aside>
   <div class="backdrop" id="backdrop"></div>
   <div class="main">
     <div class="topbar">
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="side">☰</button>
-      <div class="crumb" id="crumb"></div>
-      <div class="tabs" id="tabs"><button data-view="info">사업정보</button><button data-view="eval">사업평가</button><button data-view="hist">평가이력</button></div>
-      <span class="proto">PROTOTYPE · 2026-10-25 · 계속평가 사업 평가이력제(안)</span>
+      <label class="pick"><span class="pl">사업</span><select id="pick" aria-label="사업 선택"></select></label>
+      <div class="tabs" id="tabs"><button data-view="info">사업정보</button><button data-view="eval">사업평가</button><button data-view="hist">평가이력카드</button></div>
+      <span class="crumb" id="crumb"></span>
+      <span class="proto">PROTOTYPE · 2026-10-25</span>
     </div>
     <div class="content"><div class="wrap">
       <article class="sheet view" data-view="info" id="info"></article>
@@ -448,7 +430,7 @@ function applyReadonly(){ const ev=document.getElementById('eval'); if(!ev) retu
     if(CUR) loadDraft(CUR);
   }catch(e){ DB=null; DB_READY=true; if(CUR) loadDraft(CUR); }
 })();
-function markTree(){ document.querySelectorAll('#tree button[data-id]').forEach(b => { const has=DRAFT_IDS.has(b.dataset.id); let m=b.querySelector('.pen'); if(has && !m){ m=document.createElement('span'); m.className='pen'; m.title='사업평가 초안 있음'; m.textContent='✎'; b.appendChild(m); } else if(!has && m) m.remove(); }); }
+function markTree(){ document.querySelectorAll('#pick option').forEach(o => { const p=D.programs.find(x=>x.id===o.value); if(!p) return; o.textContent = p.name + (lowYears(p).length ? ' ●' : '') + (DRAFT_IDS.has(p.id) ? ' ✎' : ''); }); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); }
 
 function stageBlock(k, i, b){
@@ -696,29 +678,25 @@ function render(p){
   </section>`;
 }
 
-// ---- 사이드바: 부처별 사업 트리
+// ---- 상단바 사업 선택기(부처별 그룹)
 const mnS = m => (m||'').replace(/\s*\(.*?\)\s*/g,'').trim();
 const sorted = [...D.programs].sort((a,b)=> (mnS(a.ministry)===mnS(b.ministry) ? a.name.localeCompare(b.name,'ko') : mnS(a.ministry).localeCompare(mnS(b.ministry),'ko')));
 const groups = new Map(); for(const p of sorted){ const k=mnS(p.ministry); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(p); }
-const tree = document.getElementById('tree'), qbox = document.getElementById('q'), crumb = document.getElementById('crumb');
+const sel = document.getElementById('pick'), crumb = document.getElementById('crumb');
 let CUR = null;
-function buildTree(filter){
-  const t = (filter||'').toLowerCase().replace(/\s/g,''); let html='', shown=0;
+function buildTree(){
+  sel.innerHTML = '';
   for(const [m, ps] of groups){
-    const hit = ps.filter(p => !t || (m+p.name+p.id).toLowerCase().replace(/\s/g,'').includes(t));
-    if(!hit.length) continue; shown += hit.length;
-    const lows = hit.filter(p => lowYears(p).length).length;
-    const open = t || hit.some(p=>p.id===CUR);
-    html += `<details${open?' open':''}><summary><span class="ar">▶</span><span class="nm">${esc(m)}</span>${lows?`<span class="lo">${lows}</span>`:''}<span class="ct">${hit.length}</span></summary><ul>`
-      + hit.map(p=>`<li><button data-id="${p.id}" class="${p.id===CUR?'on':''}" title="${esc(p.name)} · ${esc(p.id)}"><span class="dot ${lowYears(p).length?'b':''}"></span><span>${esc(p.name)}</span></button></li>`).join('') + `</ul></details>`;
+    const og = document.createElement('optgroup'); og.label = `${m} (${ps.length})`;
+    for(const p of ps){ const o=document.createElement('option'); o.value=p.id; o.dataset.name=p.name; o.textContent = p.name + (lowYears(p).length ? ' ●' : ''); og.appendChild(o); }
+    sel.appendChild(og);
   }
-  tree.innerHTML = html || `<div class="none">검색 결과 없음</div>`; markTree();
-  document.getElementById('sfoot').textContent = `사업 ${shown}/${D.programs.length}개 · 부처 ${groups.size}개 · 점 표시는 ${Y0}~${Y1} 저성과 이력`;
+  markTree();
+  document.getElementById('sfoot').textContent = `사업 ${D.programs.length}개 · 부처 ${groups.size}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✎는 사업평가 초안 있음`;
 }
-tree.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(b){ show(b.dataset.id); closeNav(); } });
-qbox.addEventListener('input', () => buildTree(qbox.value));
+sel.addEventListener('change', e => show(e.target.value));
 // 화면(사업정보·사업평가·평가이력) 전환 + 절 이동
-const VIEWS = {info:'사업정보', eval:'사업평가', hist:'평가이력'}; let VIEW = 'hist';
+const VIEWS = {info:'사업정보', eval:'사업평가', hist:'평가이력카드'}; let VIEW = 'hist';
 function setView(v, sec){
   if(!VIEWS[v]) v='hist'; VIEW = v;
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view!==v; });
@@ -744,12 +722,11 @@ function show(id){
   if(CUR && DIRTY){ clearTimeout(saveT); flush(); }
   const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); CUR = p.id;
   loadDraft(p.id); renderInfo(p); renderEval(p); render(p);
-  crumb.innerHTML = `<span>${esc(mnS(p.ministry))}</span><span class="sep">›</span><b>${esc(p.name)}</b><span class="sep">›</span><span id="vt">${VIEWS[VIEW]}</span>`;
-  tree.querySelectorAll('button[data-id]').forEach(b => b.classList.toggle('on', b.dataset.id===p.id));
-  const d = tree.querySelector(`button[data-id="${p.id}"]`)?.closest('details'); if(d) d.open = true;
+  sel.value = p.id;
+  crumb.innerHTML = `${esc(mnS(p.ministry))} · ${esc(p.fund)} · ${esc(p.id)} · <span id="vt">${VIEWS[VIEW]}</span>`;
   setView(VIEW);
 }
 window.addEventListener('hashchange', () => { const id=pickFromHash(), v=viewFromHash(); if(id && id!==CUR){ if(v) VIEW=v; show(id); } else if(v && v!==VIEW) setView(v); });
 window.addEventListener('pagehide', () => { if(DIRTY){ clearTimeout(saveT); flush(); } });
-buildTree(''); VIEW = viewFromHash() || 'hist'; show(pickFromHash() || SAMPLE);
+buildTree(); VIEW = viewFromHash() || 'hist'; show(pickFromHash() || SAMPLE);
 </script>

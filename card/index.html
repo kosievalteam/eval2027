@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>전체 평가사업 목록</title>
+<title>2027년 성과평가 관리 · 전체 사업 목록</title>
 <style>
 :root{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
 --bad:#b45309;--bad-soft:#fbeee2;--warn:#8a6100;--warn-soft:#fde68a;--ok:#1e7d3c;--ok-soft:#e8f7ee;--mid:#004a52;--mid-soft:#e2f0f0;--none:#b6bcc6;--row-hover:#f8fbff;--dim-bg:#f6f7f9;--dim-ink:#b6bcc6;
@@ -22,7 +22,7 @@ html,body{height:100%}
 .nav .ic{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}
 .nav .on .ic{background:var(--teal);color:#fff}
 .nav .top{font-weight:800;color:var(--ink);margin-top:2px} .nav .sec{padding:6px 10px 6px 22px;font-weight:500;font-size:12.5px} .nav .sec.on{background:transparent;color:var(--teal-deep);font-weight:700} .nav .sec .ic{width:16px;height:16px;font-size:10.5px;border-radius:4px}
-.mlist{padding:0 10px 12px;display:flex;flex-direction:column;gap:1px;flex:1 1 auto}
+.mlist{flex:1 1 auto}
 .mlist button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;min-width:0}
 .mlist button span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mlist button .ct{flex:none;font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -78,7 +78,7 @@ tr.hide{display:none}
 footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.7}
 </style></head><body><div class="app">
 <aside class="side" id="side" aria-label="메뉴">
-  <div class="brand"><div class="mark">KO</div><div><b>평가이력카드</b><span>계속평가 사업 평가이력제(안)</span></div></div>
+  <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
   <nav class="nav">
     <div class="grp">메뉴</div>
     <a class="top on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
@@ -86,15 +86,15 @@ footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:
     <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
     <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
     <a class="top" href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
-    <a class="top" href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력</a>
-    <div class="grp">부처 필터</div>
+    <a class="top" href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력카드</a>
+    <a class="sec" href="eval_history_card.html#p3612300-hist"><span class="ic">1</span>사업별 이력카드</a>
   </nav>
-  <div class="mlist" id="mlist"><button data-m="" class="on"><span>전체 부처</span><span class="ct">99</span></button><button data-m="고용노동부"><span>고용노동부</span><span class="ct">8</span></button><button data-m="과학기술정보통신부"><span>과학기술정보통신부</span><span class="ct">8</span></button><button data-m="국토교통부"><span>국토교통부</span><span class="ct">2</span></button><button data-m="금융위원회"><span>금융위원회</span><span class="ct">1</span></button><button data-m="기획재정부"><span>기획재정부</span><span class="ct">0</span></button><button data-m="기후에너지환경부"><span>기후에너지환경부</span><span class="ct">0</span></button><button data-m="농림축산식품부"><span>농림축산식품부</span><span class="ct">5</span></button><button data-m="문화체육관광부"><span>문화체육관광부</span><span class="ct">12</span></button><button data-m="산림청"><span>산림청</span><span class="ct">2</span></button><button data-m="산업통상부"><span>산업통상부</span><span class="ct">0</span></button><button data-m="산업통상자원부"><span>산업통상자원부</span><span class="ct">18</span></button><button data-m="식품의약품안전처"><span>식품의약품안전처</span><span class="ct">0</span></button><button data-m="조달청"><span>조달청</span><span class="ct">0</span></button><button data-m="중소벤처기업부"><span>중소벤처기업부</span><span class="ct">34</span></button><button data-m="지식재산처"><span>지식재산처</span><span class="ct">0</span></button><button data-m="특허청"><span>특허청</span><span class="ct">0</span></button><button data-m="해양수산부"><span>해양수산부</span><span class="ct">3</span></button><button data-m="행정안전부"><span>행정안전부</span><span class="ct">0</span></button><button data-m="환경부"><span>환경부</span><span class="ct">6</span></button></div>
+  <div class="mlist" id="mlist"></div>
   <div class="sfoot">① 카드 수록 99개 · ② 열린재정 338개 · 부처 19개</div>
 </aside>
 <div class="backdrop" id="backdrop"></div>
 <div class="main">
-<div class="topbar"><button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="side">☰</button><div class="crumb"><b>전체 사업 목록</b> · 계속평가 사업 평가이력제(안)</div><span class="proto">PROTOTYPE · 2026-10-25</span></div>
+<div class="topbar"><button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="side">☰</button><div class="crumb"><b>사업정보</b> › 전체 사업 목록</div><span class="proto">PROTOTYPE · 2026-10-25</span></div>
 <div class="content"><div class="wrap">
 <header><div class="eyebrow">중소기업 지원사업 성과평가 · 계속평가 사업 평가이력제(안)</div>
 <h1>전체 평가사업 목록<small>① 이력카드 수록 사업 99개(’20~’26 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 338개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></header>
