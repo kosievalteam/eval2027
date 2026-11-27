@@ -80,6 +80,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .tone mark{background:var(--warn-soft);color:var(--ink);border-radius:3px;padding:0 2px}
 .tone .ok{padding:12px;color:var(--ok);font-weight:700}
 .preview{white-space:pre-wrap;font-size:12.5px;line-height:1.6;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:var(--dim-bg);max-height:320px;overflow:auto}
+.ev.ro input,.ev.ro textarea,.ev.ro select{background:var(--dim-bg);color:var(--ink-2)} .ev.ro .x,.ev.ro .addrow,.ev.ro [data-act="opinion"],.ev.ro [data-act="reset"]{display:none}
+.tree li button .pen{flex:none;font-size:11px;color:var(--teal);font-weight:800}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:var(--pill);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
 .nav .sec .ic{width:16px;height:16px;font-size:10.5px;border-radius:4px}
@@ -385,10 +387,68 @@ const TONE = [
 function emptyDraft(){ return {year:'2027', reviewer:'', date:'', grade:'', opinion:{plan:{head:'',dash:[]},run:{head:'',dash:[]},perf:{head:'',dash:[]},fb:{head:'',dash:[]}},
   body:{plan:[],run:[],perf:[],fb:[]}, findings:[]}; }
 let DRAFT = emptyDraft();
+// ===== 초안 저장: 공유 저장소(db: drafts/<세부사업ID>, 평가위원 공동 편집) → 없으면 이 브라우저(localStorage) =====
+let DB=null, USER=null, ME=null, CAN_WRITE=null, DB_READY=false, READONLY=false;
+let SAVE_ST='저장소 연결 중…', DIRTY=false, WRITING=false, QUEUED=false, UNSUB=null, REMOTE=null, LAST_SEEN=null, UNSUB_LIST=null;
+const DRAFT_IDS = new Map();                       // 공유 저장소에 초안이 있는 사업 → 등급
 const dkey = id => 'evalDraft:'+id;
-function loadDraft(id){ try{ const s=localStorage.getItem(dkey(id)); DRAFT = s ? Object.assign(emptyDraft(), JSON.parse(s)) : emptyDraft(); }catch(e){ DRAFT = emptyDraft(); } }
+const fmtT = t => { try{ const d=new Date(t); return isNaN(d) ? '' : d.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } };
+function setSt(t){ SAVE_ST=t; const el=document.getElementById('ev-st'); if(el) el.textContent=t; }
+async function whoName(id){ if(!USER || !id) return ''; try{ const ps=await USER.profiles([id]); return (ps[id]&&ps[id].name)||''; }catch(e){ return ''; } }
+function localLoad(id){ try{ const s=localStorage.getItem(dkey(id)); DRAFT = s ? Object.assign(emptyDraft(), JSON.parse(s)) : emptyDraft(); }catch(e){ DRAFT = emptyDraft(); } }
+function fromDoc(d){ const x=emptyDraft(); for(const k of Object.keys(x)) if(d[k]!==undefined) x[k]=d[k]; return x; }
+function loadDraft(id){
+  if(UNSUB){ UNSUB(); UNSUB=null; } REMOTE=null; DIRTY=false; LAST_SEEN=null;
+  if(!DB){ localLoad(id); setSt(DB_READY ? '이 브라우저에만 임시 저장(공유 저장소 미연결: 로그인·접근 권한 필요)' : '저장소 연결 중…'); return; }
+  DRAFT = emptyDraft(); setSt('공유 초안 불러오는 중…');
+  let timer = setTimeout(()=>setSt('공유 저장소 응답 대기 중… 아직 불러오지 못함'), 10000);
+  UNSUB = DB.doc('drafts/'+id).onSnapshot(async snap => {
+    if(id!==CUR) return;
+    if(!snap.metadata.fromCache){ clearTimeout(timer); }
+    const d = snap.exists ? snap.data() : null;
+    if(snap.metadata.hasPendingWrites){ return; }                       // 내 쓰기의 반영: 상태는 saveDraft에서 갱신
+    const stamp = d ? (d.updatedAt||'')+'|'+(d.updatedBy||'') : '';
+    if(stamp===LAST_SEEN) return; LAST_SEEN = stamp;
+    const who = d ? await whoName(d.updatedBy) : '';
+    const info = d ? `공유 저장소 · 마지막 수정 ${who||'평가위원'} ${fmtT(d.updatedAt)}${READONLY?' · 읽기 전용':''}` : (READONLY ? '공유 초안 없음 · 읽기 전용' : '공유 저장소에 저장됨(평가위원 공동 편집) · 아직 작성 전');
+    const editing = DIRTY || WRITING || (document.activeElement && document.getElementById('eval').contains(document.activeElement) && VIEW==='eval');
+    if(d && editing && JSON.stringify(fromDoc(d))!==JSON.stringify(DRAFT)){ REMOTE = {d, who}; renderRemote(); setSt(info); return; }   // 편집 중: 덮어쓰지 않고 안내
+    DRAFT = d ? fromDoc(d) : emptyDraft(); REMOTE=null; setSt(info);
+    const p=D.programs.find(x=>x.id===CUR); if(p) renderEval(p);
+  }, err => { clearTimeout(timer); if(id!==CUR) return; setSt(`공유 저장소 오류(${err.code}) · 이 브라우저에만 임시 저장`); localLoad(id); const p=D.programs.find(x=>x.id===CUR); if(p) renderEval(p); DB=null; });
+}
+function renderRemote(){ const el=document.getElementById('ev-remote'); if(!el) return;
+  el.innerHTML = REMOTE ? `<div class="banner"><b>다른 평가위원(${esc(REMOTE.who||'평가위원')})이 ${esc(fmtT(REMOTE.d.updatedAt))}에 이 초안을 수정했습니다.</b> 지금 작성 중인 내용을 유지하려면 그대로 두고, 공유본으로 바꾸려면 <button class="btn sm" data-act="pull">공유본 불러오기</button></div>` : ''; }
 let saveT=null;
-function saveDraft(){ if(!CUR) return; clearTimeout(saveT); saveT=setTimeout(()=>{ try{ localStorage.setItem(dkey(CUR), JSON.stringify(DRAFT)); const st=document.getElementById('ev-st'); if(st) st.textContent='이 브라우저에 임시 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }catch(e){} }, 300); }
+function saveDraft(){ if(!CUR) return; DIRTY=true; clearTimeout(saveT); saveT=setTimeout(flush, 800); }
+async function flush(){
+  if(!CUR) return; const id=CUR;
+  if(!DB){ try{ localStorage.setItem(dkey(id), JSON.stringify(DRAFT)); setSt('이 브라우저에 임시 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' (공유 저장소 미연결)'); }catch(e){} DIRTY=false; return; }
+  if(READONLY){ setSt('읽기 전용: 이 계정은 공유 초안을 수정할 수 없음(Contributor 이상 필요)'); return; }
+  if(WRITING){ QUEUED=true; return; }
+  WRITING=true; DIRTY=false; setSt('공유 저장소에 저장 중…');
+  const body = Object.assign({}, JSON.parse(JSON.stringify(DRAFT)), {programId:id, updatedAt:new Date().toISOString(), updatedBy: ME && ME.id || null});
+  try{ await DB.doc('drafts/'+id).set(body); LAST_SEEN=body.updatedAt+'|'+(body.updatedBy||''); setSt(`공유 저장소에 저장됨 ${fmtT(body.updatedAt)} · 평가위원 공동 편집`); }
+  catch(e){ if(e && e.code==='invalid_argument'){ READONLY=true; setSt('읽기 전용: 이 계정은 공유 초안을 수정할 수 없음(Contributor 이상 필요)'); applyReadonly(); }
+            else if(e && e.code==='quota_exceeded'){ setSt('저장 실패: 저장소 용량 초과. 관리자에게 문의'); }
+            else { setSt(`저장 실패(${e&&e.code||'unavailable'}) · 잠시 후 자동 재시도`); DIRTY=true; setTimeout(()=>{ if(DIRTY) flush(); }, 3000+Math.random()*2000); } }
+  WRITING=false; if(QUEUED){ QUEUED=false; flush(); }
+}
+function applyReadonly(){ const ev=document.getElementById('eval'); if(!ev) return; ev.classList.toggle('ro', READONLY); ev.querySelectorAll('input,textarea,select').forEach(i=>{ i.disabled=READONLY; }); }
+// 공유 저장소 연결(뷰어가 답하면 그때 활성화)
+(async () => {
+  await Promise.resolve();                         // 스크립트 본문(CUR 선언 등)이 끝난 뒤 실행
+  try{
+    if(!(window.claude && typeof window.claude.use==='function')){ DB_READY=true; if(CUR) loadDraft(CUR); return; }
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    DB=db||null; USER=user||null; DB_READY=true;
+    if(USER){ try{ ME=await USER.me(); CAN_WRITE=await USER.can('data.write'); }catch(e){} }
+    if(CAN_WRITE===false) READONLY=true;
+    if(DB){ try{ UNSUB_LIST = DB.collection('drafts').onSnapshot(q => { DRAFT_IDS.clear(); q.docs.forEach(d => { const b=d.data()||{}; DRAFT_IDS.set(d.id, b.grade||''); }); markTree(); }, ()=>{}); }catch(e){} }
+    if(CUR) loadDraft(CUR);
+  }catch(e){ DB=null; DB_READY=true; if(CUR) loadDraft(CUR); }
+})();
+function markTree(){ document.querySelectorAll('#tree button[data-id]').forEach(b => { const has=DRAFT_IDS.has(b.dataset.id); let m=b.querySelector('.pen'); if(has && !m){ m=document.createElement('span'); m.className='pen'; m.title='사업평가 초안 있음'; m.textContent='✎'; b.appendChild(m); } else if(!has && m) m.remove(); }); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); }
 
 function stageBlock(k, i, b){
@@ -430,7 +490,8 @@ function renderEval(p){
                            : `<div class="ref"><b>참고</b> — ${Y0}~${Y1}년 저성과 판정 이력 없음. 최근 등급 ${esc([...YEARS].reverse().map(y=>p.grade[y]).find(Boolean)||'미평가')}.</div>`;
   const tone = toneCheck();
   document.getElementById('eval').innerHTML = headHtml(p, '사업평가 · 평가보고서 작성') + `
-  <div class="ev-actions"><button class="btn pri" data-act="copy">초안 텍스트 복사</button><button class="btn" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" data-act="tone">표현 점검</button><button class="btn" data-act="reset">초기화</button><span class="st" id="ev-st">이 브라우저에만 임시 저장(공유·제출 기능은 추후 연계)</span></div>
+  <div class="ev-actions"><button class="btn pri" data-act="copy">초안 텍스트 복사</button><button class="btn" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" data-act="tone">표현 점검</button><button class="btn" data-act="reset">초기화</button><span class="st" id="ev-st">${esc(SAVE_ST)}</span></div>
+  <div id="ev-remote"></div>
   ${refHtml}
   <section>
     <h2 id="ev-grade"><span class="n">1</span>평가등급·종합의견<span class="hint">종합의견은 본문 4단계와 1:1 대응하는 4블록(∙ 결론 + - 근거 5~6개)</span></h2>
@@ -464,6 +525,7 @@ function renderEval(p){
     <h2><span class="n">5</span>초안 미리보기<span class="hint">개조식 텍스트 · 복사하여 보고서 서식(.hwpx)에 붙여넣기</span></h2>
     <div class="preview" id="ev-prev">${esc(draftText(p))}</div>
   </section>`;
+  renderRemote(); applyReadonly();
 }
 // 입력·버튼 처리(이벤트 위임)
 document.getElementById('eval').addEventListener('input', e => {
@@ -480,10 +542,11 @@ document.getElementById('eval').addEventListener('click', e => {
   const go=e.target.closest('a[data-go]'); if(go){ e.preventDefault(); setView(go.dataset.go); return; }
   const g=e.target.closest('button[data-grade]'); if(g){ DRAFT.grade = DRAFT.grade===g.dataset.grade ? '' : g.dataset.grade; saveDraft(); renderEval(p); return; }
   const b=e.target.closest('button[data-act]'); if(!b) return; const a=b.dataset.act;
+  if(a==='pull'){ if(REMOTE){ DRAFT=fromDoc(REMOTE.d); REMOTE=null; DIRTY=false; renderEval(p); toast('공유본을 불러왔습니다'); } return; }
   if(a==='copy'){ const t=draftText(p); (navigator.clipboard?.writeText(t) || Promise.reject()).then(()=>toast('초안 텍스트를 복사했습니다'), ()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('ev-prev')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('미리보기 본문을 선택했습니다. Ctrl+C로 복사'); }); return; }
   if(a==='opinion'){ for(const s of STAGES){ const o=DRAFT.opinion[s.k], body=DRAFT.body[s.k]; if(!o.head && body[0]) o.head=body[0].head; const dashes=body.flatMap(x=>x.dash).filter(Boolean); if(!o.dash.length) o.dash=dashes.slice(0,6); } toast('본문의 ∙ 헤드와 - 근거로 종합의견 초안을 채웠습니다'); }
   else if(a==='tone'){ setView('eval','ev-check'); renderEval(p); return; }
-  else if(a==='reset'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='정말 초기화(다시 누름)'; setTimeout(()=>{ b.dataset.sure=''; b.textContent='초기화'; },2500); return; } DRAFT=emptyDraft(); }
+  else if(a==='reset'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='정말 초기화(다시 누름)'; setTimeout(()=>{ b.dataset.sure=''; b.textContent='초기화'; },2500); return; } DRAFT=emptyDraft(); REMOTE=null; }
   else if(a==='oadd'){ DRAFT.opinion[b.closest('[data-op]').dataset.op].dash.push(''); }
   else if(a==='odel'){ DRAFT.opinion[b.closest('[data-op]').dataset.op].dash.splice(+b.dataset.j,1); }
   else if(a==='add'){ DRAFT.body[b.dataset.k].push({head:'',dash:[''],ex:[]}); }
@@ -649,7 +712,7 @@ function buildTree(filter){
     html += `<details${open?' open':''}><summary><span class="ar">▶</span><span class="nm">${esc(m)}</span>${lows?`<span class="lo">${lows}</span>`:''}<span class="ct">${hit.length}</span></summary><ul>`
       + hit.map(p=>`<li><button data-id="${p.id}" class="${p.id===CUR?'on':''}" title="${esc(p.name)} · ${esc(p.id)}"><span class="dot ${lowYears(p).length?'b':''}"></span><span>${esc(p.name)}</span></button></li>`).join('') + `</ul></details>`;
   }
-  tree.innerHTML = html || `<div class="none">검색 결과 없음</div>`;
+  tree.innerHTML = html || `<div class="none">검색 결과 없음</div>`; markTree();
   document.getElementById('sfoot').textContent = `사업 ${shown}/${D.programs.length}개 · 부처 ${groups.size}개 · 점 표시는 ${Y0}~${Y1} 저성과 이력`;
 }
 tree.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if(b){ show(b.dataset.id); closeNav(); } });
@@ -678,6 +741,7 @@ if(D.single){ document.documentElement.classList.add('single'); }   // 단일 �
 function pickFromHash(){ const m=/^#p(\d+)(?:-(info|eval|hist))?$/.exec(location.hash); return m && D.programs.some(p=>p.id===m[1]) ? m[1] : null; }
 function viewFromHash(){ const m=/^#p\d+-(info|eval|hist)$/.exec(location.hash); return m ? m[1] : null; }
 function show(id){
+  if(CUR && DIRTY){ clearTimeout(saveT); flush(); }
   const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); CUR = p.id;
   loadDraft(p.id); renderInfo(p); renderEval(p); render(p);
   crumb.innerHTML = `<span>${esc(mnS(p.ministry))}</span><span class="sep">›</span><b>${esc(p.name)}</b><span class="sep">›</span><span id="vt">${VIEWS[VIEW]}</span>`;
@@ -686,5 +750,6 @@ function show(id){
   setView(VIEW);
 }
 window.addEventListener('hashchange', () => { const id=pickFromHash(), v=viewFromHash(); if(id && id!==CUR){ if(v) VIEW=v; show(id); } else if(v && v!==VIEW) setView(v); });
+window.addEventListener('pagehide', () => { if(DIRTY){ clearTimeout(saveT); flush(); } });
 buildTree(''); VIEW = viewFromHash() || 'hist'; show(pickFromHash() || SAMPLE);
 </script>
