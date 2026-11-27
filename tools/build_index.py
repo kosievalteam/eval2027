@@ -62,7 +62,7 @@ for p in progs:
            for r in p.get('fiscal', {}).get('2026', []) if r['system'] != '중소기업지원사업평가']
     rows1.append(f'''<tr data-m="{esc(mn(p['ministry']))}" data-t="{esc(mn(p['ministry']) + ' ' + p['name'] + ' ' + p['id'])}">
 <td class="m">{esc(mn(p['ministry']))}</td>
-<td class="n"><a href="eval_history_card.html#p{p['id']}">{esc(p['name'])}</a><br><span class="sub">{esc(p['fund'] or '')} · {esc(p['id'])} · {esc(p['budget_code'] or '-')}</span></td>
+<td class="n"><a href="eval_history_card.html#p{p['id']}-hist">{esc(p['name'])}</a><br><span class="sub">{esc(p['fund'] or '')} · {esc(p['id'])} · {esc(p['budget_code'] or '-')}</span></td>
 {''.join(f'<td>{chip(p["grade"].get(y))}</td>' for y in YEARS)}
 <td class="c"><b>{len(lows)}</b></td>
 <td class="c">{('●' if fy else '') + (' ' + '·'.join(y[2:] for y in fy) if fy else '-')}</td>
@@ -103,7 +103,7 @@ html,body{{height:100%}}
 .nav .on{{background:var(--teal-soft);color:var(--teal-deep)}}
 .nav .ic{{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}}
 .nav .on .ic{{background:var(--teal);color:#fff}}
-.nav .sec{{padding:6px 10px 6px 12px;font-weight:500;font-size:12.5px}} .nav .sec .ic{{width:16px;height:16px;font-size:10.5px;border-radius:4px}}
+.nav .top{{font-weight:800;color:var(--ink);margin-top:2px}} .nav .sec{{padding:6px 10px 6px 22px;font-weight:500;font-size:12.5px}} .nav .sec.on{{background:transparent;color:var(--teal-deep);font-weight:700}} .nav .sec .ic{{width:16px;height:16px;font-size:10.5px;border-radius:4px}}
 .mlist{{padding:0 10px 12px;display:flex;flex-direction:column;gap:1px;flex:1 1 auto}}
 .mlist button{{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;min-width:0}}
 .mlist button span{{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
@@ -163,11 +163,12 @@ footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color
   <div class="brand"><div class="mark">KO</div><div><b>평가이력카드</b><span>계속평가 사업 평가이력제(안)</span></div></div>
   <nav class="nav">
     <div class="grp">메뉴</div>
-    <a class="on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
-    <a href="eval_history_card.html"><span class="ic">▣</span>평가이력카드</a>
-    <div class="grp">목록 구성</div>
+    <a class="top on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
+    <a class="sec on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
     <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
     <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
+    <a class="top" href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
+    <a class="top" href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력</a>
     <div class="grp">부처 필터</div>
   </nav>
   <div class="mlist" id="mlist"><button data-m="" class="on"><span>전체 부처</span><span class="ct">{len(progs)}</span></button>{''.join(f'<button data-m="{esc(m)}"><span>{esc(m)}</span><span class="ct">{sum(1 for p in progs if mn(p["ministry"])==m)}</span></button>' for m in ministries)}</div>
