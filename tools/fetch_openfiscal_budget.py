@@ -112,7 +112,7 @@ def main(hist_path, fiscal_path, out_path, cache_dir=None):
                     cands.append((r.get('ministry'), r['src_name']))
         if not cands:
             cands = [(nm, p['name']) for nm in names]
-        rec = {'series': None, 'biz_id': None, 'codes': None, 'summary': None, 'file': None, 'src': None}
+        rec = {'series': None, 'biz_id': None, 'codes': None, 'summary': None, 'file': None, 'src': None, 'accounts': [], 'rows': 0}
         for minis, nm in cands:
             code = m2c.get(minis) or next((m2c[k] for k in m2c if k.startswith(minis[:4])), None)
             if not code:
@@ -121,12 +121,19 @@ def main(hist_path, fiscal_path, out_path, cache_dir=None):
                 series_cache[code] = series_by_ministry(code, cache_dir)
                 print(f'  소관 {minis}({code}) 시계열 {len(series_cache[code])}행', file=sys.stderr)
             rows = [r for r in series_cache[code] if norm(r.get('SAY_NM')) == norm(nm)]
-            if not rows and len(series_cache[code]) >= 500:        # 소관 단위 500행 상한 → 사업명으로 재조회
+            if not rows:        # 소관 단위 500행 상한·일부 소관(과기정통부) 0행 → 사업명(원문 표기)으로 재조회
                 rows = [r for r in series_by_name(code, nm, cache_dir) if norm(r.get('SAY_NM')) == norm(nm)]
             if rows:
-                r = rows[0]
-                rec['series'] = {str(int(Y0) + i): r.get(f'AMT{i+1}') for i in range(int(Y1) - int(Y0) + 1)}
+                # 같은 사업명 행이 여럿(회계 변경·사업코드 재부여로 연도 구간이 나뉨) → 연도별 합산
+                ys = [str(int(Y0) + i) for i in range(int(Y1) - int(Y0) + 1)]
+                rec['series'] = {y: (sum((r.get(f'AMT{i+1}') or 0) for r in rows) if any(r.get(f'AMT{i+1}') is not None for r in rows) else None) for i, y in enumerate(ys)}
+                last = lambda r: max([i for i in range(len(ys)) if r.get(f'AMT{i+1}')] or [-1])
+                r = max(rows, key=last)                          # 최근 연도 예산이 있는 행을 대표로
                 rec['biz_id'] = r.get('BIZ_ID'); rec['src'] = {'ministry': r.get('OFFC_NM'), 'name': r.get('SAY_NM'), 'account': r.get('ACNT_NM'), 'field': r.get('FLD_NM'), 'sector': r.get('SECT_NM'), 'program': r.get('PGM_NM'), 'unit': r.get('ACTV_NM')}
+                accts = []
+                for x in rows:
+                    if x.get('ACNT_NM') and x['ACNT_NM'] not in accts: accts.append(x['ACNT_NM'])
+                rec['accounts'] = accts; rec['rows'] = len(rows)
                 for y in ('2026', '2027'):
                     drows = [d for d in desc_rows(code, nm, y, cache_dir) if norm(d.get('sayNm')) == norm(nm)]
                     if drows:

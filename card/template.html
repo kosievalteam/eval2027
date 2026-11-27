@@ -367,7 +367,8 @@ function renderInfo(p){
       <div><dt>부문</dt><dd>${esc(src.sector||'-')}<span class="cd">${esc(codes?codes.sect:'')}</span></dd></div>
       <div><dt>프로그램</dt><dd>${esc(src.program||'-')}<span class="cd">${esc(codes?codes.pgm:'')}</span></dd></div>
       <div><dt>단위사업</dt><dd>${esc(src.unit||'-')}<span class="cd">${esc(codes?codes.actv:'')}</span></dd></div>
-      <div><dt>세부사업</dt><dd>${esc(src.name||p.name)}<span class="cd">${esc(codes?codes.say:'')}${I.biz_id?' · 사업ID '+esc(I.biz_id):''}</span></dd></div></dl>`
+      <div><dt>세부사업</dt><dd>${esc(src.name||p.name)}<span class="cd">${esc(codes?codes.say:'')}${I.biz_id?' · 사업ID '+esc(I.biz_id):''}</span></dd></div>
+      <div><dt>회계·기금</dt><dd>${esc(((I.accounts&&I.accounts.length>1)?I.accounts:[src.account||'-']).join(' → '))}${I.rows>1?`<span class="cd">시계열 ${I.rows}행 합산(회계 변경·코드 재부여)</span>`:''}</dd></div></dl>`
     : `<div class="empty">열린재정 예산 시계열에서 동일 세부사업명을 찾지 못함(사업명 변경·통폐합 또는 미수집).</div>`;
   let budHtml = '';
   if(ser){
