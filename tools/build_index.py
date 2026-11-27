@@ -91,38 +91,29 @@ page = f'''<!doctype html>
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.5}}
 .wrap{{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}}
 html,body{{height:100%}}
-.app{{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100%}}
-.side{{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sheet);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-left:env(safe-area-inset-left,0px);scrollbar-width:thin}}
-.brand{{display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--line-2)}}
+.app{{display:flex;flex-direction:column;min-height:100%}}
+.topnav{{position:sticky;top:0;z-index:6;background:var(--sheet);border-bottom:1px solid var(--line)}}
+.row1{{display:flex;align-items:center;gap:18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));height:56px}}
+.brand{{display:flex;align-items:center;gap:10px;flex:none}}
 .brand .mark{{width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.5px;flex:none}}
-.brand b{{display:block;font-size:14px;font-weight:800;line-height:1.2}} .brand span{{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}}
-.nav{{padding:10px 10px 6px;display:flex;flex-direction:column;gap:2px}}
-.nav .grp{{font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;padding:10px 8px 4px}}
-.nav a,.nav button{{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:9px;padding:8px 10px;cursor:pointer;text-decoration:none;min-width:0}}
-.nav a:hover,.nav button:hover{{background:var(--row-hover);color:var(--ink);text-decoration:none}}
-.nav .on{{background:var(--teal-soft);color:var(--teal-deep)}}
-.nav .ic{{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}}
-.nav .on .ic{{background:var(--teal);color:#fff}}
-.nav .top{{font-weight:800;color:var(--ink);margin-top:2px}} .nav .sec{{padding:6px 10px 6px 22px;font-weight:500;font-size:12.5px}} .nav .sec.on{{background:transparent;color:var(--teal-deep);font-weight:700}} .nav .sec .ic{{width:16px;height:16px;font-size:10.5px;border-radius:4px}}
-.mlist{{flex:1 1 auto}}
-.mlist button{{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:12.5px;color:var(--ink);background:none;border:0;border-radius:7px;padding:6px 10px;cursor:pointer;min-width:0}}
-.mlist button span{{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-.mlist button .ct{{flex:none;font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}}
-.mlist button:hover{{background:var(--row-hover)}} .mlist button.on{{background:var(--teal-soft);color:var(--teal-deep);font-weight:700}}
-.sfoot{{padding:10px 16px 14px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3);line-height:1.5}}
-.main{{min-width:0;display:flex;flex-direction:column}}
-.topbar{{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--sheet);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px 16px;font-size:13px;color:var(--ink-2)}}
-.topbar .burger{{display:none;font:inherit;font-size:18px;line-height:1;background:none;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--ink);cursor:pointer}}
-.topbar .crumb{{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}} .topbar .crumb b{{color:var(--ink);font-weight:800}}
-.topbar .proto{{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}}
-.content{{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px 20px}}
-.backdrop{{display:none;position:fixed;inset:0;background:rgba(31,42,55,.35);z-index:9}}
-h2[id]{{scroll-margin-top:64px}}
-@media (max-width:900px){{.app{{grid-template-columns:1fr}}
- .side{{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:10;transform:translateX(-105%);transition:transform .18s}}
- body.nav-open .side{{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.18)}} body.nav-open .backdrop{{display:block}}
- .topbar .burger{{display:inline-block}} .topbar .proto{{display:none}} .content{{padding-left:max(16px,env(safe-area-inset-left,0px))}}}}
-@media (prefers-reduced-motion:reduce){{.side{{transition:none}}}}
+.brand b{{display:block;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}} .brand span{{display:block;font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap}}
+.nav{{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto;height:100%}}
+.nav a,.nav button{{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 12px;height:56px;cursor:pointer;text-decoration:none;white-space:nowrap}}
+.nav a:hover,.nav button:hover{{color:var(--ink);text-decoration:none;background:var(--row-hover)}}
+.nav .on{{color:var(--teal-deep);border-bottom-color:var(--teal)}}
+.nav .ic{{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}} .nav .on .ic{{background:var(--teal);color:#fff}}
+.row1 .proto{{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;flex:none}}
+.row2{{display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--head);border-top:1px solid var(--line-2);min-height:46px}}
+.subnav{{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}} .subnav::-webkit-scrollbar{{display:none}}
+.subnav a,.subnav button{{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}}
+.subnav a:hover,.subnav button:hover{{background:var(--sheet);color:var(--ink);border-color:var(--line);text-decoration:none}}
+.subnav .on{{background:var(--teal-soft);color:var(--teal-deep)}}
+.subnav .ic{{width:16px;height:16px;flex:none;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--teal);background:var(--sheet);border:1px solid var(--line);border-radius:4px}} .subnav .on .ic{{background:var(--teal);color:#fff;border-color:var(--teal)}}
+.row2 .crumb{{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap;flex:none}} .row2 .crumb b{{color:var(--ink);font-weight:800}}
+.content{{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}}
+h2[id]{{scroll-margin-top:120px}}
+@media (max-width:900px){{.row1{{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px}} .row1 .proto{{display:none}} .brand span{{display:none}}
+ .nav{{flex:1 1 100%;height:auto;overflow-x:auto;scrollbar-width:none}} .nav a,.nav button{{height:40px;padding:0 10px}} .row2 .crumb{{display:none}}}}
 
 header{{border-bottom:2px solid var(--teal);padding-bottom:12px}}
 .eyebrow{{font-size:11.5px;color:var(--teal);font-weight:700}}
@@ -159,24 +150,27 @@ a{{color:var(--teal);text-decoration:none;font-weight:700}} a:hover{{text-decora
 tr.hide{{display:none}}
 footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.7}}
 </style></head><body><div class="app">
-<aside class="side" id="side" aria-label="메뉴">
-  <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
-  <nav class="nav">
-    <div class="grp">메뉴</div>
-    <a class="top on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
-    <a class="sec on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
-    <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
-    <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
-    <a class="top" href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
-    <a class="top" href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력카드</a>
-    <a class="sec" href="eval_history_card.html#p3612300-hist"><span class="ic">1</span>사업별 이력카드</a>
-  </nav>
-  <div class="mlist" id="mlist"></div>
-  <div class="sfoot">① 카드 수록 {len(progs)}개 · ② 열린재정 {len(uni_rows)}개 · 부처 {len(ministries)}개</div>
-</aside>
-<div class="backdrop" id="backdrop"></div>
+<header class="topnav">
+  <div class="row1">
+    <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
+    <nav class="nav" aria-label="기본 메뉴">
+      <a class="on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
+      <a href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
+      <a href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력카드</a>
+    </nav>
+    <span class="proto">PROTOTYPE · 2026-10-25</span>
+  </div>
+  <div class="row2">
+    <nav class="subnav" aria-label="화면 구성">
+      <a class="on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
+      <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
+      <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
+      <a href="eval_history_card.html#p3612300-info"><span class="ic">1</span>기본 정보</a>
+    </nav>
+    <span class="crumb"><b>사업정보</b> › 전체 사업 목록</span>
+  </div>
+</header>
 <div class="main">
-<div class="topbar"><button class="burger" id="burger" aria-label="메뉴 열기" aria-controls="side">☰</button><div class="crumb"><b>사업정보</b> › 전체 사업 목록</div><span class="proto">PROTOTYPE · 2026-10-25</span></div>
 <div class="content"><div class="wrap">
 <header><div class="eyebrow">중소기업 지원사업 성과평가 · 계속평가 사업 평가이력제(안)</div>
 <h1>전체 평가사업 목록<small>① 이력카드 수록 사업 {len(progs)}개(’{YEARS[0][2:]}~’{YEARS[-1][2:]} 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 {len(uni_rows)}개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></header>
@@ -210,16 +204,7 @@ function apply(){{
   cnt.textContent=`① ${{n1}}개 · ② ${{n2}}개`;
 }}
 [q,m,oc].forEach(e=>e.addEventListener('input',apply)); apply();
-// 사이드바 부처 필터 ↔ 셀렉트 동기화
-const ml=document.getElementById('mlist');
-function syncM(){{ml.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===m.value));}}
-ml.addEventListener('click',e=>{{const b=e.target.closest('button[data-m]'); if(!b) return; m.value=b.dataset.m; syncM(); apply(); closeNav();}});
-m.addEventListener('input',syncM);
-document.querySelectorAll('.nav .sec').forEach(b=>b.addEventListener('click',()=>{{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({{behavior:'smooth',block:'start'}}); closeNav();}}));
-const closeNav=()=>document.body.classList.remove('nav-open');
-document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
-document.getElementById('backdrop').addEventListener('click',closeNav);
-document.addEventListener('keydown',e=>{{if(e.key==='Escape') closeNav();}});
+document.querySelectorAll('.subnav .sec').forEach(b=>b.addEventListener('click',()=>{{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({{behavior:'smooth',block:'start'}});}}));
 // 열 정렬(문자 기준, 칩은 텍스트)
 document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{{
   const tb=th.closest('table').tBodies[0], rows=[...tb.rows], idx=[...th.parentNode.children].indexOf(th), asc=th.dataset.asc!=='1';
