@@ -13,7 +13,8 @@
  - 설명서: `README.md`(구성·한계·재생성 명령·적용 례), 본 문서(인수인계)
 
  - Supabase 로그인 배포본: `site/`(자료 없음) + Supabase 프로젝트 eval2027(oiarkjdhzriqwehwsdqv). 자료 99개 사업·메타 7건 적재 완료(2026.11.28), 초안 표는 비어 있음. 구성·갱신 절차는 README 'Supabase 연동'
-  * GitHub Pages는 아직 옛 브랜치(`claude/dazzling-turing-8xd3k3`, 자료 내장본)를 배포 중이고 저장소도 공개라, 자료가 공개 상태임. `site/`만 담은 공개 저장소(또는 배포 브랜치)로 Pages를 옮기고 이 저장소는 비공개로 전환해야 함
+  * 공개 웹: https://kosievalteam.github.io/eval2027-web/ (공개 저장소 `kosievalteam/eval2027-web`, `main` 브랜치, `site/` 내용만 복사). 로그인 화면 → 구성원만 자료 열람. 옛 주소(kosievalteam.github.io/eval2027)는 2026.11.28 내림
+  * 화면을 고치면 `site/`를 다시 만든 뒤 eval2027-web 저장소에 복사해 푸시
 
 ○ 원본 자료(저장소 미포함, 사용자 보관)
  - 「(’19~’26) 개선필요사업 등급추이」 xlsx: 99개 사업의 연도별 등급·분야 → 1·2절

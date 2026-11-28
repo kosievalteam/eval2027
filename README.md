@@ -49,7 +49,8 @@ cp card/config.js card/supa.js site/
 SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp/slim.json /tmp/index_body.html
 # 끝나면 seed_upload.sql 맨 아래 drop 두 줄 실행
 ```
-○ Supabase 대시보드에서 할 일: Authentication → URL Configuration의 Site URL·Redirect URLs에 배포 주소(예: GitHub Pages의 `/eval_history_card.html`) 등록. 가입 확인 메일 링크가 이 주소로 돌아옴. 기본 메일 발송은 시간당 몇 통으로 제한되어 있어 사용자가 많으면 SMTP 설정 필요
+○ 공개 배포: 공개 저장소 `kosievalteam/eval2027-web`(`main`, 루트)에 `site/` 내용을 복사해 푸시하면 GitHub Pages(https://kosievalteam.github.io/eval2027-web/)에 반영
+○ Supabase 대시보드에서 할 일: Authentication → URL Configuration의 Site URL·Redirect URLs에 배포 주소(`https://kosievalteam.github.io/eval2027-web/`) 등록. 가입 확인 메일 링크가 이 주소로 돌아옴. 기본 메일 발송은 시간당 몇 통으로 제한되어 있어 사용자가 많으면 SMTP 설정 필요
 
 ## 파일
 
