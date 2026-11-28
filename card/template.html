@@ -15,48 +15,75 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;margin:0}
-/* ---- 앱 셸: 상단 내비게이션(1단 브랜드·기본 메뉴, 2단 사업 선택·절 이동) + 본문 */
+/* ---- 앱 셸(biz_info 사업돋보기와 같은 구성): 그라데이션 테두리 · 히어로 띠 · 왼쪽 메뉴(rail) · 필터 패널 · KPI 카드 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;border:8px solid transparent;border-image:linear-gradient(135deg,var(--teal) 0%,var(--teal) 22%,var(--green) 100%) 1}
 .app{display:flex;flex-direction:column;min-height:100%}
-.topnav{position:sticky;top:0;z-index:6;background:var(--sheet);border-bottom:1px solid var(--line)}
-.row1{display:flex;align-items:center;gap:18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));height:56px}
-.brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.5px;flex:none}
-.brand b{display:block;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
-.brand span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap}
-.nav{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto;height:100%}
-.nav .grp{display:none}
-.nav a,.nav button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 12px;height:56px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.nav a:hover,.nav button:hover{color:var(--ink);text-decoration:none;background:var(--row-hover)}
-.nav .top.on{color:var(--teal-deep);border-bottom-color:var(--teal)}
-.nav .ic{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}
-.nav .on .ic{background:var(--teal);color:#fff}
-.nav .sec{display:none}
-.row1 .proto{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;flex:none}
-.row2{display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--head);border-top:1px solid var(--line-2);min-height:46px}
-.row2 .pick{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 420px}
-.row2 .pick .pl{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.row2 select{flex:1 1 auto;min-width:0;font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet)}
-.row2 select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
-.subnav{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
-.subnav::-webkit-scrollbar{display:none}
-.subnav a,.subnav button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:var(--pill);padding:4px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.subnav a:hover,.subnav button:hover{background:var(--sheet);color:var(--ink);border-color:var(--line);text-decoration:none}
-.subnav .on{background:var(--teal-soft);color:var(--teal-deep)}
-.subnav .ic{width:16px;height:16px;flex:none;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--teal);background:var(--sheet);border:1px solid var(--line);border-radius:4px}
-.subnav .on .ic{background:var(--teal);color:#fff;border-color:var(--teal)}
-.row2 .crumb{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap;flex:none}
-.main{min-width:0;display:flex;flex-direction:column}
-.content{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
-.wrap{max-width:1100px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-h2[id]{scroll-margin-top:120px}
-@media (max-width:1320px){.row2 .crumb{display:none}}
+.hero{background:radial-gradient(rgba(0,100,110,.075) 1.1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(120deg,#dcebf7 0%,#eaf3fa 50%,#e2f0ee 100%);border-bottom:3px solid var(--teal);padding:26px 0 24px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:360px;height:360px;left:-110px;top:-190px;border:44px solid rgba(0,100,110,.07)}
+.hero::after{width:300px;height:300px;right:-80px;bottom:-190px;border:38px solid rgba(0,165,110,.09)}
+.hero .htitle{position:relative;z-index:1;max-width:1720px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hero .tagline{font-size:13px;font-weight:800;color:var(--teal-deep);letter-spacing:.3px}
+.hero h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(92deg,#00646e 0%,#00646e 30%,#00a56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .who{position:absolute;right:22px;top:14px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);font-weight:700}
+.who a.guide{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.who a.guide:hover{border-color:var(--teal);color:var(--teal-deep);text-decoration:none}
+@media (max-width:640px){.hero::before,.hero::after{display:none}.hero h1{font-size:26px}.hero .who{position:static;display:flex;justify-content:flex-end;margin:0 22px 10px}}
+.frame{max-width:1400px;width:100%;margin:0 auto;padding:18px 22px 40px;display:flex;gap:18px;align-items:flex-start}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rail{flex:none;width:176px;display:flex;flex-direction:column;gap:16px;position:sticky;top:14px}
+.railgrp{display:flex;flex-direction:column;gap:4px}
+.rail .ghead{width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:800;padding:12px 14px;border-radius:11px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.12s;margin-bottom:2px}
+.rail .ghead[data-view="info"]{color:#00646e;border-color:#bfdada} .rail .ghead[data-view="info"]:hover{background:#eef5f5}
+.rail .ghead[data-view="eval"]{color:#00a56e;border-color:#bfe6d5} .rail .ghead[data-view="eval"]:hover{background:#eaf7f1}
+.rail .ghead[data-view="hist"]{color:var(--navy);border-color:#c9d3e3} .rail .ghead[data-view="hist"]:hover{background:#eef2f8}
+.rail .ghead.on[data-view="info"]{background:#00646e;border-color:#00646e;color:#fff;box-shadow:0 1px 3px rgba(0,74,82,.22)}
+.rail .ghead.on[data-view="eval"]{background:#00a56e;border-color:#00a56e;color:#fff;box-shadow:0 1px 3px rgba(0,110,74,.22)}
+.rail .ghead.on[data-view="hist"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(23,58,109,.22)}
+.rail .subs{display:none;flex-direction:column;gap:4px}
+.railgrp.on .subs{display:flex}
+.rail .rs{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:9px 12px 9px 22px;border-radius:9px;background:transparent;border:1px solid transparent;cursor:pointer;transition:.12s;position:relative;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .rs::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line-2)}
+.rail .rs:hover{background:#f1f5f7;color:var(--ink);text-decoration:none}
+.rail .railgrp[data-g="info"] .rs.on{background:#e9f2f2;border-color:#bfdada;color:#00646e}
+.rail .railgrp[data-g="eval"] .rs.on{background:#e8f7f0;border-color:#bfe6d5;color:#00805a}
+.rail .railgrp[data-g="hist"] .rs.on{background:#eef2f8;border-color:#c9d3e3;color:var(--navy)}
+.rail .rs.on::before{background:currentColor}
 @media (max-width:900px){
-  .row1{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px} .row1 .proto{display:none} .brand span{display:none}
-  .nav{flex:1 1 100%;height:auto;overflow-x:auto;scrollbar-width:none} .nav::-webkit-scrollbar{display:none} .nav a,.nav button{height:40px;padding:0 10px}
-  .row2{flex-wrap:wrap} .row2 .pick{flex:1 1 100%} .subnav{flex:1 1 100%}
-  h2[id]{scroll-margin-top:150px}
+  .frame{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 32px}
+  .rail{position:static;width:auto;align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .railgrp{display:contents}
+  .rail .ghead{order:1;margin:0;padding:10px 8px;text-align:center;font-size:13.5px}
+  .rail .subs{order:2;grid-column:1/-1;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
+  .rail .subs::-webkit-scrollbar{display:none}
+  .rail .rs{width:auto;flex:none;padding:6px 12px;border-color:var(--line);background:#fff;border-radius:999px}
+  .rail .rs::before{display:none}
 }
-.single .pick{display:none}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.filters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .fl{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.col3{grid-column:span 3} .col5{grid-column:span 5} .col4{grid-column:span 4}
+.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.f select:hover{border-color:var(--teal)}
+.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,100,110,.14)}
+.crumb{font-size:12.5px;color:var(--ink-2);line-height:1.5;padding-bottom:9px;overflow-wrap:anywhere}
+.crumb b{color:var(--teal-deep);font-weight:800}
+@media (max-width:860px){.col3,.col5,.col4{grid-column:span 12}.f.col4{display:none}}
+.single .pickf{display:none} .single .f.col4{grid-column:span 12}
+.trend th,.bt th,.sum th,.tone th{background:var(--dim-bg)!important;border-bottom:2px solid var(--line)!important;color:var(--ink-2);font-size:12px;font-weight:700}
+.trend td,.bt td,.sum td,.tone td{border-bottom-color:var(--line)}
+.trend tbody tr:hover,.bt tbody tr:hover,.tone tbody tr:hover{background:var(--line-2)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;flex:1 1 150px;min-width:140px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.kpi b{display:block;font-size:19px;font-weight:800;margin-top:2px;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b small{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.kpi span{font-size:11.5px;color:var(--ink-2);font-weight:700}
+.kpi.alert{border-color:#f1cfa9} .kpi.alert b{color:var(--bad)}
+.kpi .chip{font-size:12.5px}
+.foot{color:var(--ink-2);font-size:11.5px;line-height:1.7}
+.foot b{color:var(--ink);font-weight:700}
+h2[id]{scroll-margin-top:16px}
 /* ---- 사업정보 */
 .cls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .cls div{padding:8px 12px;border-right:1px solid var(--line-2);min-width:0}
@@ -102,8 +129,8 @@ h2[id]{scroll-margin-top:120px}
 .blk .x:hover{color:var(--bad);border-color:var(--bad)}
 .blk .sub{grid-column:2/4;display:flex;flex-direction:column;gap:4px;padding-left:4px}
 .addrow{display:flex;gap:6px;flex-wrap:wrap}
-.btn{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--sheet);color:var(--teal-deep);cursor:pointer}
-.btn:hover{background:var(--teal-soft)} .btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)} .btn.pri:hover{background:var(--teal-deep)}
+.btn{font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer}
+.btn:hover{border-color:var(--teal);color:var(--teal-deep)} .btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)} .btn.pri:hover{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
 .btn.sm{font-size:11.5px;padding:4px 9px}
 .ev-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ev-actions .st{font-size:12px;color:var(--ink-3);margin-left:auto}
@@ -123,8 +150,7 @@ h2[id]{scroll-margin-top:120px}
 .ev.ro input,.ev.ro textarea,.ev.ro select{background:var(--dim-bg);color:var(--ink-2)} .ev.ro .x,.ev.ro .addrow,.ev.ro [data-act="opinion"],.ev.ro [data-act="reset"]{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:var(--pill);opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.on{opacity:1}
-.nav .sec .ic{width:16px;height:16px;font-size:10.5px;border-radius:4px}
-.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-xl);padding:28px 32px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);padding:24px 28px;display:flex;flex-direction:column;gap:22px;min-width:0}
 @media (max-width:600px){.sheet{padding:18px 16px}}
 .head{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;border-bottom:2px solid var(--teal);padding-bottom:14px}
 .eyebrow{font-size:11.5px;color:var(--teal);font-weight:700}
@@ -162,11 +188,6 @@ section{display:flex;flex-direction:column;gap:10px;min-width:0}
 .g-cut{background:var(--bad);color:#fff}
 .banner{border:1px solid var(--line);background:var(--warn-soft);color:var(--ink);border-radius:var(--r-md);padding:8px 12px;font-size:12.5px;line-height:1.6}
 .banner b{color:var(--ink);font-weight:800}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{border-left:3px solid var(--teal);padding:4px 12px;min-width:0}
-.kpi b{display:block;font-size:22px;font-weight:900;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--ink-2)}
-.kpi.alert{border-left-color:var(--bad)}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{font-size:12px;color:var(--ink-3);line-height:1.6}
 .note b{color:var(--ink-2);font-weight:500}
@@ -220,45 +241,48 @@ a{color:var(--teal);font-weight:700;text-decoration:none} a:hover{text-decoratio
 </style>
 
 <div class="app">
-  <header class="topnav">
-    <div class="row1">
-      <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
-      <nav class="nav" id="nav" aria-label="기본 메뉴">
-        <button class="top" data-view="info"><span class="ic">ⓘ</span>사업정보</button>
-        <button class="top" data-view="eval"><span class="ic">✎</span>사업평가</button>
-        <button class="top" data-view="hist"><span class="ic">▣</span>평가이력카드</button>
-      </nav>
-      <span class="proto">PROTOTYPE · 2026-10-25</span>
-    </div>
-    <div class="row2">
-      <label class="pick"><span class="pl">사업</span><select id="pick" aria-label="사업 선택"></select></label>
-      <nav class="subnav" id="subnav" aria-label="화면 구성">
-        <a class="sec" data-view="info" href="index.html"><span class="ic">≡</span>전체 사업 목록</a>
-        <button class="sec" data-view="info" data-sec="in-1"><span class="ic">1</span>기본 정보</button>
-        <button class="sec" data-view="info" data-sec="in-2"><span class="ic">2</span>사업 분류·예산</button>
-        <button class="sec" data-view="info" data-sec="in-3"><span class="ic">3</span>’27년 정부안 조치</button>
-        <button class="sec" data-view="info" data-sec="in-4"><span class="ic">4</span>사업 목적·내용</button>
-        <button class="sec" data-view="eval" data-sec="ev-grade"><span class="ic">1</span>평가등급·종합의견</button>
-        <button class="sec" data-view="eval" data-sec="ev-body"><span class="ic">2</span>본문 4단계 작성</button>
-        <button class="sec" data-view="eval" data-sec="ev-find"><span class="ic">3</span>지적·권고 정리</button>
-        <button class="sec" data-view="eval" data-sec="ev-check"><span class="ic">4</span>표현 점검</button>
-        <button class="sec" data-view="hist" data-sec="sec1"><span class="ic">1</span>사업 개요</button>
-        <button class="sec" data-view="hist" data-sec="sec2"><span class="ic">2</span>등급 추이</button>
-        <button class="sec" data-view="hist" data-sec="sec3"><span class="ic">3</span>권고 ↔ 이행실적</button>
-        <button class="sec" data-view="hist" data-sec="sec4"><span class="ic">4</span>타 재정사업평가 의견</button>
-        <button class="sec" data-view="hist" data-sec="sec5"><span class="ic">5</span>반복 지적·미개선</button>
-      </nav>
-      <span class="crumb" id="crumb"></span>
-    </div>
-  </header>
-  <div class="main">
-    <div class="content"><div class="wrap">
+  <div class="hero">
+    <div class="htitle"><span class="tagline">중소기업 지원사업 성과평가</span><h1>2027년 성과평가 관리</h1></div>
+    <div class="who"><span>PROTOTYPE · 2026-10-25</span><a class="guide" href="index.html">전체 사업 목록</a></div>
+  </div>
+  <div class="frame">
+    <nav class="rail" id="nav" aria-label="기본 메뉴">
+      <div class="railgrp" data-g="info"><button class="ghead top" data-view="info">사업정보</button>
+        <div class="subs"><a class="rs" href="index.html">전체 사업 목록</a>
+          <button class="rs" data-view="info" data-sec="in-1">기본 정보</button>
+          <button class="rs" data-view="info" data-sec="in-2">사업 분류·예산</button>
+          <button class="rs" data-view="info" data-sec="in-3">’27년 정부안 조치</button>
+          <button class="rs" data-view="info" data-sec="in-4">사업 목적·내용</button></div></div>
+      <div class="railgrp" data-g="eval"><button class="ghead top" data-view="eval">사업평가</button>
+        <div class="subs"><button class="rs" data-view="eval" data-sec="ev-grade">평가등급·종합의견</button>
+          <button class="rs" data-view="eval" data-sec="ev-body">본문 4단계 작성</button>
+          <button class="rs" data-view="eval" data-sec="ev-find">지적·권고 정리</button>
+          <button class="rs" data-view="eval" data-sec="ev-check">표현 점검</button></div></div>
+      <div class="railgrp" data-g="hist"><button class="ghead top" data-view="hist">평가이력카드</button>
+        <div class="subs"><button class="rs" data-view="hist" data-sec="sec1">사업 개요</button>
+          <button class="rs" data-view="hist" data-sec="sec2">등급 추이</button>
+          <button class="rs" data-view="hist" data-sec="sec3">권고 ↔ 이행실적</button>
+          <button class="rs" data-view="hist" data-sec="sec4">타 재정사업평가 의견</button>
+          <button class="rs" data-view="hist" data-sec="sec5">반복 지적·미개선</button></div></div>
+    </nav>
+    <div class="main">
+      <div class="panel"><div class="filters">
+        <div class="f col3 pickf"><label for="mfilter">소관 부처</label><select id="mfilter"></select></div>
+        <div class="f col5 pickf"><label for="pick">사업</label><select id="pick"></select></div>
+        <div class="f col4"><span class="fl">현재 화면</span><div class="crumb" id="crumb"></div></div>
+      </div></div>
+      <div class="kpis" id="kpis"></div>
       <article class="sheet view" data-view="info" id="info"></article>
       <article class="sheet view ev" data-view="eval" id="eval"></article>
       <article class="sheet view" data-view="hist" id="card"></article>
-    </div></div>
-    <div class="toast" id="toast"></div>
+      <div class="foot">
+        · 등급은 <b>중소기업 지원사업 성과평가</b> 결과(미흡 ~’21, 개선필요 ’22~)이며, 타 재정사업평가제도는 <b>열린재정</b> 재정사업평가결과와 ’26년 일자리사업 평가보고서를 토대로 합니다.<br>
+        · 지적·권고와 이행조치는 <b>저성과 사업 개선사항 수합본</b>(’26.10.23)과 부처 회신 원문입니다. 반복 지적은 자동 탐지한 후보로 평가위원 확인이 필요합니다.<br>
+        · 예산 단위는 <b>백만원</b>이며, 빈칸·미반영은 자료가 없다는 뜻입니다(0이 아닙니다).
+      </div>
+    </div>
   </div>
+  <div class="toast" id="toast"></div>
 </div>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -756,11 +780,13 @@ function render(p){
 const mnS = m => (m||'').replace(/\s*\(.*?\)\s*/g,'').trim();
 const sorted = [...D.programs].sort((a,b)=> (mnS(a.ministry)===mnS(b.ministry) ? a.name.localeCompare(b.name,'ko') : mnS(a.ministry).localeCompare(mnS(b.ministry),'ko')));
 const groups = new Map(); for(const p of sorted){ const k=mnS(p.ministry); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(p); }
-const sel = document.getElementById('pick'), crumb = document.getElementById('crumb');
-let CUR = null;
+const sel = document.getElementById('pick'), crumb = document.getElementById('crumb'), mf = document.getElementById('mfilter');
+let CUR = null, MF = '';
+mf.innerHTML = `<option value="">전체 (${D.programs.length}개 사업)</option>` + [...groups].map(([m,ps])=>`<option value="${esc(m)}">${esc(m)} (${ps.length})</option>`).join('');
 function buildTree(){
   sel.innerHTML = '';
   for(const [m, ps] of groups){
+    if(MF && m!==MF) continue;
     const og = document.createElement('optgroup'); og.label = `${m} (${ps.length})`;
     for(const p of ps){ const o=document.createElement('option'); o.value=p.id; o.dataset.name=p.name; o.textContent = p.name + (lowYears(p).length ? ' ●' : ''); og.appendChild(o); }
     sel.appendChild(og);
@@ -769,19 +795,33 @@ function buildTree(){
   sel.title = `사업 ${D.programs.length}개 · 부처 ${groups.size}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✎는 사업평가 초안 있음`;
 }
 sel.addEventListener('change', e => show(e.target.value));
-// 화면(사업정보·사업평가·평가이력) 전환 + 절 이동
+mf.addEventListener('change', () => { MF = mf.value; buildTree(); const cur = D.programs.find(x=>x.id===CUR);
+  if(MF && cur && mnS(cur.ministry)!==MF) show(groups.get(MF)[0].id); else if(CUR) sel.value = CUR; });
+// KPI 카드: 선택 사업 요약(biz_info 요약카드와 같은 자리)
+function renderKpis(p){
+  const lows = lowYears(p), lastG = [...YEARS].reverse().map(y=>p.grade[y]).find(Boolean);
+  const ser = p.info && p.info.series, by = ser ? Object.keys(ser).filter(y=>ser[y]).sort() : [], ly = by[by.length-1];
+  const f26 = (p.fiscal['2026']||[]).filter(r=>r.system==='통합재정사업평가');
+  document.getElementById('kpis').innerHTML = [
+    `<div class="kpi"><b>${esc(mnS(p.ministry))}</b><span>소관 부처</span></div>`,
+    `<div class="kpi"><b>${chip(lastG)}</b><span>최근 성과평가 등급</span></div>`,
+    `<div class="kpi ${lows.length?'alert':''}"><b>${lows.length}<small> 회</small>${lows.length?` <small>(최근 ${lows[lows.length-1]})</small>`:''}</b><span>저성과 판정 ${Y0}~${Y1}</span></div>`,
+    `<div class="kpi"><b>${ly?fmtN(ser[ly])+'<small> 백만원</small>':'-'}</b><span>예산${ly?` ’${ly.slice(2)}`:''}</span></div>`,
+    `<div class="kpi"><b>${f26.length?f26.map(r=>`<span class="chip ${fisClass(r.result)}">${esc(r.result)}</span>`).join(' '):'<small>미수록</small>'}</b><span>’26 통합재정사업평가</span></div>`].join('');
+}
+// 화면(사업정보·사업평가·평가이력) 전환 + 절 이동: 왼쪽 메뉴(rail)
 const VIEWS = {info:'사업정보', eval:'사업평가', hist:'평가이력카드'}; let VIEW = 'hist';
 function setView(v, sec){
   if(!VIEWS[v]) v='hist'; VIEW = v;
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view!==v; });
-  document.querySelectorAll('#nav .top').forEach(b => b.classList.toggle('on', b.dataset.view===v));
-  document.querySelectorAll('#subnav .sec[data-view]').forEach(b => { b.hidden = b.dataset.view!==v; b.classList.toggle('on', !!sec && b.dataset.view===v && b.dataset.sec===sec); });
+  document.querySelectorAll('#nav .ghead').forEach(b => b.classList.toggle('on', b.dataset.view===v));
+  document.querySelectorAll('#nav .railgrp').forEach(g => g.classList.toggle('on', g.dataset.g===v));
+  document.querySelectorAll('#nav .rs[data-sec]').forEach(b => b.classList.toggle('on', !!sec && b.dataset.view===v && b.dataset.sec===sec));
   const vt = document.getElementById('vt'); if(vt) vt.textContent = VIEWS[v];
   if(sec){ const h=document.getElementById(sec); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); } else window.scrollTo({top:0});
   if(CUR) try{ history.replaceState(null,'','#p'+CUR+'-'+v);}catch(e){}
 }
-document.getElementById('nav').addEventListener('click', e => { const b=e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
-document.getElementById('subnav').addEventListener('click', e => { const b=e.target.closest('button[data-view]'); if(b) setView(b.dataset.view, b.dataset.sec); });
+document.getElementById('nav').addEventListener('click', e => { const b=e.target.closest('button[data-view]'); if(b) setView(b.dataset.view, b.dataset.sec); });
 
 const SAMPLE = D.programs.some(x=>x.id==='3612300') ? '3612300' : D.programs[0].id; // 기본: 중소벤처기업부 마케팅지원사업
 if(D.single){ document.documentElement.classList.add('single'); }   // 단일 사업 카드(--only): 사업 선택기 없음
@@ -791,8 +831,9 @@ function show(id){
   if(CUR && DIRTY){ clearTimeout(saveT); flush(); }
   const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); CUR = p.id;
   loadDraft(p.id); renderInfo(p); renderEval(p); render(p);
-  sel.value = p.id;
-  crumb.innerHTML = `${esc(mnS(p.ministry))} · ${esc(p.fund)} · ${esc(p.id)} · <span id="vt">${VIEWS[VIEW]}</span>`;
+  if(MF && mnS(p.ministry)!==MF){ MF=''; mf.value=''; buildTree(); }
+  sel.value = p.id; renderKpis(p);
+  crumb.innerHTML = `<b id="vt">${VIEWS[VIEW]}</b> · ${esc(p.name)}<br>${esc(p.fund)} · 세부사업 ${esc(p.id)}`;
   setView(VIEW);
 }
 window.addEventListener('hashchange', () => { const id=pickFromHash(), v=viewFromHash(); if(id && id!==CUR){ if(v) VIEW=v; show(id); } else if(v && v!==VIEW) setView(v); });

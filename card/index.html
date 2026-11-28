@@ -2,38 +2,85 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027년 성과평가 관리 · 전체 사업 목록</title>
 <style>
-:root{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
+:root{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--green:#00a56e;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
 --bad:#b45309;--bad-soft:#fbeee2;--warn:#8a6100;--warn-soft:#fde68a;--ok:#1e7d3c;--ok-soft:#e8f7ee;--mid:#004a52;--mid-soft:#e2f0f0;--none:#b6bcc6;--row-hover:#f8fbff;--dim-bg:#f6f7f9;--dim-ink:#b6bcc6;
 --display:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--body:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--mono:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.5}
 .wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 html,body{height:100%}
+/* ---- 앱 셸(biz_info 사업돋보기와 같은 구성): 그라데이션 테두리 · 히어로 띠 · 왼쪽 메뉴(rail) · 필터 패널 · KPI 카드 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;border:8px solid transparent;border-image:linear-gradient(135deg,var(--teal) 0%,var(--teal) 22%,var(--green) 100%) 1}
 .app{display:flex;flex-direction:column;min-height:100%}
-.topnav{position:sticky;top:0;z-index:6;background:var(--sheet);border-bottom:1px solid var(--line)}
-.row1{display:flex;align-items:center;gap:18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));height:56px}
-.brand{display:flex;align-items:center;gap:10px;flex:none}
-.brand .mark{width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.5px;flex:none}
-.brand b{display:block;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap} .brand span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap}
-.nav{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto;height:100%}
-.nav a,.nav button{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 12px;height:56px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.nav a:hover,.nav button:hover{color:var(--ink);text-decoration:none;background:var(--row-hover)}
-.nav .on{color:var(--teal-deep);border-bottom-color:var(--teal)}
-.nav .ic{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px} .nav .on .ic{background:var(--teal);color:#fff}
-.row1 .proto{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;flex:none}
-.row2{display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--head);border-top:1px solid var(--line-2);min-height:46px}
-.subnav{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none} .subnav::-webkit-scrollbar{display:none}
-.subnav a,.subnav button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.subnav a:hover,.subnav button:hover{background:var(--sheet);color:var(--ink);border-color:var(--line);text-decoration:none}
-.subnav .on{background:var(--teal-soft);color:var(--teal-deep)}
-.subnav .ic{width:16px;height:16px;flex:none;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--teal);background:var(--sheet);border:1px solid var(--line);border-radius:4px} .subnav .on .ic{background:var(--teal);color:#fff;border-color:var(--teal)}
-.row2 .crumb{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap;flex:none} .row2 .crumb b{color:var(--ink);font-weight:800}
-.content{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
-h2[id]{scroll-margin-top:120px}
-@media (max-width:900px){.row1{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px} .row1 .proto{display:none} .brand span{display:none}
- .nav{flex:1 1 100%;height:auto;overflow-x:auto;scrollbar-width:none} .nav a,.nav button{height:40px;padding:0 10px} .row2 .crumb{display:none}}
+.hero{background:radial-gradient(rgba(0,100,110,.075) 1.1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(120deg,#dcebf7 0%,#eaf3fa 50%,#e2f0ee 100%);border-bottom:3px solid var(--teal);padding:26px 0 24px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:360px;height:360px;left:-110px;top:-190px;border:44px solid rgba(0,100,110,.07)}
+.hero::after{width:300px;height:300px;right:-80px;bottom:-190px;border:38px solid rgba(0,165,110,.09)}
+.hero .htitle{position:relative;z-index:1;max-width:1720px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hero .tagline{font-size:13px;font-weight:800;color:var(--teal-deep);letter-spacing:.3px}
+.hero h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(92deg,#00646e 0%,#00646e 30%,#00a56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .who{position:absolute;right:22px;top:14px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);font-weight:700}
+.who a.guide{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.who a.guide:hover{border-color:var(--teal);color:var(--teal-deep);text-decoration:none}
+@media (max-width:640px){.hero::before,.hero::after{display:none}.hero h1{font-size:26px}.hero .who{position:static;display:flex;justify-content:flex-end;margin:0 22px 10px}}
+.frame{max-width:1400px;width:100%;margin:0 auto;padding:18px 22px 40px;display:flex;gap:18px;align-items:flex-start}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rail{flex:none;width:176px;display:flex;flex-direction:column;gap:16px;position:sticky;top:14px}
+.railgrp{display:flex;flex-direction:column;gap:4px}
+.rail .ghead{width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:800;padding:12px 14px;border-radius:11px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.12s;margin-bottom:2px}
+.rail .ghead[data-view="info"]{color:#00646e;border-color:#bfdada} .rail .ghead[data-view="info"]:hover{background:#eef5f5}
+.rail .ghead[data-view="eval"]{color:#00a56e;border-color:#bfe6d5} .rail .ghead[data-view="eval"]:hover{background:#eaf7f1}
+.rail .ghead[data-view="hist"]{color:var(--navy);border-color:#c9d3e3} .rail .ghead[data-view="hist"]:hover{background:#eef2f8}
+.rail .ghead.on[data-view="info"]{background:#00646e;border-color:#00646e;color:#fff;box-shadow:0 1px 3px rgba(0,74,82,.22)}
+.rail .ghead.on[data-view="eval"]{background:#00a56e;border-color:#00a56e;color:#fff;box-shadow:0 1px 3px rgba(0,110,74,.22)}
+.rail .ghead.on[data-view="hist"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(23,58,109,.22)}
+.rail .subs{display:none;flex-direction:column;gap:4px}
+.railgrp.on .subs{display:flex}
+.rail .rs{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:9px 12px 9px 22px;border-radius:9px;background:transparent;border:1px solid transparent;cursor:pointer;transition:.12s;position:relative;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .rs::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line-2)}
+.rail .rs:hover{background:#f1f5f7;color:var(--ink);text-decoration:none}
+.rail .railgrp[data-g="info"] .rs.on{background:#e9f2f2;border-color:#bfdada;color:#00646e}
+.rail .railgrp[data-g="eval"] .rs.on{background:#e8f7f0;border-color:#bfe6d5;color:#00805a}
+.rail .railgrp[data-g="hist"] .rs.on{background:#eef2f8;border-color:#c9d3e3;color:var(--navy)}
+.rail .rs.on::before{background:currentColor}
+@media (max-width:900px){
+  .frame{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 32px}
+  .rail{position:static;width:auto;align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .railgrp{display:contents}
+  .rail .ghead{order:1;margin:0;padding:10px 8px;text-align:center;font-size:13.5px}
+  .rail .subs{order:2;grid-column:1/-1;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
+  .rail .subs::-webkit-scrollbar{display:none}
+  .rail .rs{width:auto;flex:none;padding:6px 12px;border-color:var(--line);background:#fff;border-radius:999px}
+  .rail .rs::before{display:none}
+}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.filters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .fl{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.col3{grid-column:span 3} .col5{grid-column:span 5} .col4{grid-column:span 4}
+.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.f select:hover{border-color:var(--teal)}
+.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,100,110,.14)}
+.crumb{font-size:12.5px;color:var(--ink-2);line-height:1.5;padding-bottom:9px;overflow-wrap:anywhere}
+.crumb b{color:var(--teal-deep);font-weight:800}
+@media (max-width:860px){.col3,.col5,.col4{grid-column:span 12}.f.col4{display:none}}
+.single .pickf{display:none} .single .f.col4{grid-column:span 12}
+.trend th,.bt th,.sum th,.tone th{background:var(--dim-bg)!important;border-bottom:2px solid var(--line)!important;color:var(--ink-2);font-size:12px;font-weight:700}
+.trend td,.bt td,.sum td,.tone td{border-bottom-color:var(--line)}
+.trend tbody tr:hover,.bt tbody tr:hover,.tone tbody tr:hover{background:var(--line-2)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;flex:1 1 150px;min-width:140px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.kpi b{display:block;font-size:19px;font-weight:800;margin-top:2px;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b small{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.kpi span{font-size:11.5px;color:var(--ink-2);font-weight:700}
+.kpi.alert{border-color:#f1cfa9} .kpi.alert b{color:var(--bad)}
+.kpi .chip{font-size:12.5px}
+.foot{color:var(--ink-2);font-size:11.5px;line-height:1.7}
+.foot b{color:var(--ink);font-weight:700}
+h2[id]{scroll-margin-top:16px}
 
-header{border-bottom:2px solid var(--teal);padding-bottom:12px}
+.rail a.ghead{display:block;text-decoration:none}
+.head2{border-bottom:2px solid var(--teal);padding-bottom:12px;margin-bottom:12px}
 .eyebrow{font-size:11.5px;color:var(--teal);font-weight:700}
 h1{font-family:var(--display);font-size:28px;font-weight:900;letter-spacing:-0.5px;line-height:1.15;margin:4px 0 0}
 h1 small{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--ink-2);margin-top:4px}
@@ -47,13 +94,13 @@ h1 small{display:block;font-family:var(--body);font-size:13px;font-weight:400;co
 h2{font-size:16px;font-weight:800;margin:8px 0 0;display:flex;gap:10px;align-items:baseline}
 h2 .n{font-size:12px;color:var(--teal);font-weight:800}
 h2 .hint{font-size:12px;font-weight:400;color:var(--ink-3);margin-left:auto}
-.box{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:auto}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:980px}
 th,td{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:center;vertical-align:top;font-size:12.5px}
 td:last-child{max-width:9em}
-th{position:sticky;top:0;background:var(--head);color:var(--ink-2);font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;z-index:1;box-shadow:0 1px 0 var(--line)}
+th{position:sticky;top:0;background:var(--dim-bg);color:var(--ink-2);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;z-index:1;box-shadow:inset 0 -2px 0 var(--line)}
 th:hover{color:var(--teal)}
-tbody tr:hover td{background:var(--row-hover)}
+tbody tr:hover td{background:var(--line-2)}
 th.n,td.n,th.m,td.m{text-align:left}
 td.m{white-space:nowrap;color:var(--ink-2)}
 td.n{min-width:16em}
@@ -68,36 +115,37 @@ a{color:var(--teal);text-decoration:none;font-weight:700} a:hover{text-decoratio
 tr.hide{display:none}
 footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.7}
 </style></head><body><div class="app">
-<header class="topnav">
-  <div class="row1">
-    <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
-    <nav class="nav" aria-label="기본 메뉴">
-      <a class="on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
-      <a href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
-      <a href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력카드</a>
-    </nav>
-    <span class="proto">PROTOTYPE · 2026-10-25</span>
-  </div>
-  <div class="row2">
-    <nav class="subnav" aria-label="화면 구성">
-      <a class="on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
-      <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
-      <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
-      <a href="eval_history_card.html#p3612300-info"><span class="ic">1</span>기본 정보</a>
-    </nav>
-    <span class="crumb"><b>사업정보</b> › 전체 사업 목록</span>
-  </div>
-</header>
+<div class="hero">
+  <div class="htitle"><span class="tagline">중소기업 지원사업 성과평가</span><h1>2027년 성과평가 관리</h1></div>
+  <div class="who"><span>PROTOTYPE · 2026-10-25</span></div>
+</div>
+<div class="frame">
+<nav class="rail" id="nav" aria-label="기본 메뉴">
+  <div class="railgrp on" data-g="info"><a class="ghead on" data-view="info" href="#" onclick="return false">사업정보</a>
+    <div class="subs"><a class="rs on" href="#" onclick="return false">전체 사업 목록</a>
+      <button class="rs" data-sec="1">① 이력카드 수록 사업</button>
+      <button class="rs" data-sec="2">② 열린재정 중소기업평가</button>
+      <a class="rs" href="eval_history_card.html#p3612300-info">기본 정보</a></div></div>
+  <div class="railgrp" data-g="eval"><a class="ghead" data-view="eval" href="eval_history_card.html#p3612300-eval">사업평가</a></div>
+  <div class="railgrp" data-g="hist"><a class="ghead" data-view="hist" href="eval_history_card.html#p3612300-hist">평가이력카드</a></div>
+</nav>
 <div class="main">
-<div class="content"><div class="wrap">
-<header><div class="eyebrow">중소기업 지원사업 성과평가 · 계속평가 사업 평가이력제(안)</div>
-<h1>전체 평가사업 목록<small>① 이력카드 수록 사업 99개(’20~’26 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 338개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></header>
-
+<div class="panel">
+<div class="head2"><div class="eyebrow">사업정보 › 전체 사업 목록 · 계속평가 사업 평가이력제(안)</div>
+<h1>전체 평가사업 목록<small>① 이력카드 수록 사업 99개(’20~’26 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 338개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></div>
 <div class="ctl">
 <input id="q" type="search" placeholder="부처·사업명·세부사업ID 검색" aria-label="검색">
 <select id="m" aria-label="부처"><option value="">전체 부처</option><option>고용노동부</option><option>과학기술정보통신부</option><option>국토교통부</option><option>금융위원회</option><option>기획재정부</option><option>기후에너지환경부</option><option>농림축산식품부</option><option>문화체육관광부</option><option>산림청</option><option>산업통상부</option><option>산업통상자원부</option><option>식품의약품안전처</option><option>조달청</option><option>중소벤처기업부</option><option>지식재산처</option><option>특허청</option><option>해양수산부</option><option>행정안전부</option><option>환경부</option></select>
 <label><input type="checkbox" id="onlycard"> ②에서 카드 수록 사업만</label>
 <span class="cnt" id="cnt"></span>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>99<small> 개</small></b><span>이력카드 수록 사업</span></div>
+<div class="kpi alert"><b>91<small> 개</small></b><span>저성과 이력 ’20~’26</span></div>
+<div class="kpi"><b>41<small> 개</small></b><span>지적 원문 수합</span></div>
+<div class="kpi"><b>33<small> 개</small></b><span>이행조치 회신</span></div>
+<div class="kpi"><b>338<small> 개</small></b><span>열린재정 중소기업평가 사업 (카드 결합 109)</span></div>
 </div>
 
 <h2 id="sec1"><span class="n">①</span>이력카드 수록 사업<span class="hint">열 머리글을 누르면 정렬 · 등급은 중소기업지원사업평가, ’26 열린재정은 통합재정사업평가 결과</span></h2>
@@ -2254,8 +2302,8 @@ footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:
 </tr></tbody></table></div>
 <p class="note">열린재정 재정사업평가결과(openfiscaldata.go.kr, 2026-10-25 수집) 중 중소기업지원사업평가 636행과 ’26년 통합재정사업평가 중소기업 유형 108행을 소관·세부사업명으로 묶음. '개선'은 '개선필요'와 같은 등급. 한 연도에 복수 표기는 내역사업 또는 사업명 변경 전후 수록분. '카드' 표식은 ①의 사업과 결합된 행.</p>
 
-<footer><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</footer>
-</div></div></div></div>
+<div class="foot"><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</div>
+</div></div></div>
 <script>
 const q=document.getElementById('q'), m=document.getElementById('m'), oc=document.getElementById('onlycard'), cnt=document.getElementById('cnt');
 function norm(s){return (s||'').toLowerCase().replace(/\s/g,'');}
@@ -2266,7 +2314,7 @@ function apply(){
   cnt.textContent=`① ${n1}개 · ② ${n2}개`;
 }
 [q,m,oc].forEach(e=>e.addEventListener('input',apply)); apply();
-document.querySelectorAll('.subnav .sec').forEach(b=>b.addEventListener('click',()=>{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});}));
+document.querySelectorAll('#nav .rs[data-sec]').forEach(b=>b.addEventListener('click',()=>{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});}));
 // 열 정렬(문자 기준, 칩은 텍스트)
 document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{
   const tb=th.closest('table').tBodies[0], rows=[...tb.rows], idx=[...th.parentNode.children].indexOf(th), asc=th.dataset.asc!=='1';

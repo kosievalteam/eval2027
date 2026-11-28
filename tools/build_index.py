@@ -51,6 +51,15 @@ def chip(g):
     return f'<span class="chip {cls(g)}">{esc(g)}</span>' if g else '<span class="chip g-none">·</span>'
 
 
+# ---------- 앱 셸 CSS: card/template.html의 '앱 셸' 블록을 그대로 사용(biz_info 디자인, 카드와 동일)
+import os
+_tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'card', 'template.html'), encoding='utf-8').read()
+SHELL_CSS = _tpl[_tpl.index('/* ---- 앱 셸'):_tpl.index('/* ---- 사업정보 */')]
+n_low = sum(1 for p in progs if any(p['grade'].get(y) in ('미흡', '개선필요') for y in YEARS))
+n_find = sum(1 for p in progs if any(v and not v[0].get('sample') and y >= y_from for y, v in p['findings'].items()))
+n_act = sum(1 for p in progs if any(v and not v[0].get('sample') and y >= y_from for y, v in p['actions'].items()))
+n_link = sum(1 for (m, n), _ in uni_rows if (m, n) in link_of)
+
 ministries = sorted({mn(p['ministry']) for p in progs} | {k[0] for k, _ in uni_rows})
 
 rows1 = []
@@ -84,38 +93,16 @@ page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027년 성과평가 관리 · 전체 사업 목록</title>
 <style>
-:root{{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
+:root{{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--green:#00a56e;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
 --bad:#b45309;--bad-soft:#fbeee2;--warn:#8a6100;--warn-soft:#fde68a;--ok:#1e7d3c;--ok-soft:#e8f7ee;--mid:#004a52;--mid-soft:#e2f0f0;--none:#b6bcc6;--row-hover:#f8fbff;--dim-bg:#f6f7f9;--dim-ink:#b6bcc6;
 --display:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--body:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--mono:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.5}}
 .wrap{{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}}
 html,body{{height:100%}}
-.app{{display:flex;flex-direction:column;min-height:100%}}
-.topnav{{position:sticky;top:0;z-index:6;background:var(--sheet);border-bottom:1px solid var(--line)}}
-.row1{{display:flex;align-items:center;gap:18px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));height:56px}}
-.brand{{display:flex;align-items:center;gap:10px;flex:none}}
-.brand .mark{{width:30px;height:30px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.5px;flex:none}}
-.brand b{{display:block;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}} .brand span{{display:block;font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap}}
-.nav{{display:flex;align-items:center;gap:2px;min-width:0;flex:1 1 auto;height:100%}}
-.nav a,.nav button{{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 12px;height:56px;cursor:pointer;text-decoration:none;white-space:nowrap}}
-.nav a:hover,.nav button:hover{{color:var(--ink);text-decoration:none;background:var(--row-hover)}}
-.nav .on{{color:var(--teal-deep);border-bottom-color:var(--teal)}}
-.nav .ic{{width:18px;height:18px;flex:none;display:inline-grid;place-items:center;font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:5px}} .nav .on .ic{{background:var(--teal);color:#fff}}
-.row1 .proto{{font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;flex:none}}
-.row2{{display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--head);border-top:1px solid var(--line-2);min-height:46px}}
-.subnav{{display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}} .subnav::-webkit-scrollbar{{display:none}}
-.subnav a,.subnav button{{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);background:none;border:1px solid transparent;border-radius:999px;padding:4px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}}
-.subnav a:hover,.subnav button:hover{{background:var(--sheet);color:var(--ink);border-color:var(--line);text-decoration:none}}
-.subnav .on{{background:var(--teal-soft);color:var(--teal-deep)}}
-.subnav .ic{{width:16px;height:16px;flex:none;display:inline-grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--teal);background:var(--sheet);border:1px solid var(--line);border-radius:4px}} .subnav .on .ic{{background:var(--teal);color:#fff;border-color:var(--teal)}}
-.row2 .crumb{{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap;flex:none}} .row2 .crumb b{{color:var(--ink);font-weight:800}}
-.content{{padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}}
-h2[id]{{scroll-margin-top:120px}}
-@media (max-width:900px){{.row1{{height:auto;flex-wrap:wrap;gap:6px 12px;padding-block:8px}} .row1 .proto{{display:none}} .brand span{{display:none}}
- .nav{{flex:1 1 100%;height:auto;overflow-x:auto;scrollbar-width:none}} .nav a,.nav button{{height:40px;padding:0 10px}} .row2 .crumb{{display:none}}}}
-
-header{{border-bottom:2px solid var(--teal);padding-bottom:12px}}
+{SHELL_CSS}
+.rail a.ghead{{display:block;text-decoration:none}}
+.head2{{border-bottom:2px solid var(--teal);padding-bottom:12px;margin-bottom:12px}}
 .eyebrow{{font-size:11.5px;color:var(--teal);font-weight:700}}
 h1{{font-family:var(--display);font-size:28px;font-weight:900;letter-spacing:-0.5px;line-height:1.15;margin:4px 0 0}}
 h1 small{{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--ink-2);margin-top:4px}}
@@ -129,13 +116,13 @@ h1 small{{display:block;font-family:var(--body);font-size:13px;font-weight:400;c
 h2{{font-size:16px;font-weight:800;margin:8px 0 0;display:flex;gap:10px;align-items:baseline}}
 h2 .n{{font-size:12px;color:var(--teal);font-weight:800}}
 h2 .hint{{font-size:12px;font-weight:400;color:var(--ink-3);margin-left:auto}}
-.box{{background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:auto}}
+.box{{background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:auto}}
 table{{border-collapse:collapse;width:100%;min-width:980px}}
 th,td{{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:center;vertical-align:top;font-size:12.5px}}
 td:last-child{{max-width:9em}}
-th{{position:sticky;top:0;background:var(--head);color:var(--ink-2);font-weight:700;font-size:11.5px;cursor:pointer;white-space:nowrap;z-index:1;box-shadow:0 1px 0 var(--line)}}
+th{{position:sticky;top:0;background:var(--dim-bg);color:var(--ink-2);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;z-index:1;box-shadow:inset 0 -2px 0 var(--line)}}
 th:hover{{color:var(--teal)}}
-tbody tr:hover td{{background:var(--row-hover)}}
+tbody tr:hover td{{background:var(--line-2)}}
 th.n,td.n,th.m,td.m{{text-align:left}}
 td.m{{white-space:nowrap;color:var(--ink-2)}}
 td.n{{min-width:16em}}
@@ -150,36 +137,37 @@ a{{color:var(--teal);text-decoration:none;font-weight:700}} a:hover{{text-decora
 tr.hide{{display:none}}
 footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.7}}
 </style></head><body><div class="app">
-<header class="topnav">
-  <div class="row1">
-    <div class="brand"><div class="mark">27</div><div><b>2027년 성과평가 관리</b><span>중소기업 지원사업 성과평가</span></div></div>
-    <nav class="nav" aria-label="기본 메뉴">
-      <a class="on" href="#" onclick="return false"><span class="ic">ⓘ</span>사업정보</a>
-      <a href="eval_history_card.html#p3612300-eval"><span class="ic">✎</span>사업평가</a>
-      <a href="eval_history_card.html#p3612300-hist"><span class="ic">▣</span>평가이력카드</a>
-    </nav>
-    <span class="proto">PROTOTYPE · 2026-10-25</span>
-  </div>
-  <div class="row2">
-    <nav class="subnav" aria-label="화면 구성">
-      <a class="on" href="#" onclick="return false"><span class="ic">≡</span>전체 사업 목록</a>
-      <button class="sec" data-sec="1"><span class="ic">①</span>이력카드 수록 사업</button>
-      <button class="sec" data-sec="2"><span class="ic">②</span>열린재정 중소기업지원사업평가</button>
-      <a href="eval_history_card.html#p3612300-info"><span class="ic">1</span>기본 정보</a>
-    </nav>
-    <span class="crumb"><b>사업정보</b> › 전체 사업 목록</span>
-  </div>
-</header>
+<div class="hero">
+  <div class="htitle"><span class="tagline">중소기업 지원사업 성과평가</span><h1>2027년 성과평가 관리</h1></div>
+  <div class="who"><span>PROTOTYPE · 2026-10-25</span></div>
+</div>
+<div class="frame">
+<nav class="rail" id="nav" aria-label="기본 메뉴">
+  <div class="railgrp on" data-g="info"><a class="ghead on" data-view="info" href="#" onclick="return false">사업정보</a>
+    <div class="subs"><a class="rs on" href="#" onclick="return false">전체 사업 목록</a>
+      <button class="rs" data-sec="1">① 이력카드 수록 사업</button>
+      <button class="rs" data-sec="2">② 열린재정 중소기업평가</button>
+      <a class="rs" href="eval_history_card.html#p3612300-info">기본 정보</a></div></div>
+  <div class="railgrp" data-g="eval"><a class="ghead" data-view="eval" href="eval_history_card.html#p3612300-eval">사업평가</a></div>
+  <div class="railgrp" data-g="hist"><a class="ghead" data-view="hist" href="eval_history_card.html#p3612300-hist">평가이력카드</a></div>
+</nav>
 <div class="main">
-<div class="content"><div class="wrap">
-<header><div class="eyebrow">중소기업 지원사업 성과평가 · 계속평가 사업 평가이력제(안)</div>
-<h1>전체 평가사업 목록<small>① 이력카드 수록 사업 {len(progs)}개(’{YEARS[0][2:]}~’{YEARS[-1][2:]} 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 {len(uni_rows)}개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></header>
-
+<div class="panel">
+<div class="head2"><div class="eyebrow">사업정보 › 전체 사업 목록 · 계속평가 사업 평가이력제(안)</div>
+<h1>전체 평가사업 목록<small>① 이력카드 수록 사업 {len(progs)}개(’{YEARS[0][2:]}~’{YEARS[-1][2:]} 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 {len(uni_rows)}개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></div>
 <div class="ctl">
 <input id="q" type="search" placeholder="부처·사업명·세부사업ID 검색" aria-label="검색">
 <select id="m" aria-label="부처"><option value="">전체 부처</option>{''.join(f'<option>{esc(m)}</option>' for m in ministries)}</select>
 <label><input type="checkbox" id="onlycard"> ②에서 카드 수록 사업만</label>
 <span class="cnt" id="cnt"></span>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi"><b>{len(progs)}<small> 개</small></b><span>이력카드 수록 사업</span></div>
+<div class="kpi alert"><b>{n_low}<small> 개</small></b><span>저성과 이력 ’{YEARS[0][2:]}~’{YEARS[-1][2:]}</span></div>
+<div class="kpi"><b>{n_find}<small> 개</small></b><span>지적 원문 수합</span></div>
+<div class="kpi"><b>{n_act}<small> 개</small></b><span>이행조치 회신</span></div>
+<div class="kpi"><b>{len(uni_rows)}<small> 개</small></b><span>열린재정 중소기업평가 사업 (카드 결합 {n_link})</span></div>
 </div>
 
 <h2 id="sec1"><span class="n">①</span>이력카드 수록 사업<span class="hint">열 머리글을 누르면 정렬 · 등급은 중소기업지원사업평가, ’26 열린재정은 통합재정사업평가 결과</span></h2>
@@ -192,8 +180,8 @@ footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color
 <tbody>{''.join(rows2)}</tbody></table></div>
 <p class="note">열린재정 재정사업평가결과(openfiscaldata.go.kr, {esc(F['meta']['fetched_at'])} 수집) 중 중소기업지원사업평가 {len([r for r in F['rows'] if r['system']=='중소기업지원사업평가'])}행과 ’26년 통합재정사업평가 중소기업 유형 {len([r for r in F['rows'] if r['system']=='통합재정사업평가' and '중소기업' in (r['type'] or '')])}행을 소관·세부사업명으로 묶음. '개선'은 '개선필요'와 같은 등급. 한 연도에 복수 표기는 내역사업 또는 사업명 변경 전후 수록분. '카드' 표식은 ①의 사업과 결합된 행.</p>
 
-<footer><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</footer>
-</div></div></div></div>
+<div class="foot"><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</div>
+</div></div></div>
 <script>
 const q=document.getElementById('q'), m=document.getElementById('m'), oc=document.getElementById('onlycard'), cnt=document.getElementById('cnt');
 function norm(s){{return (s||'').toLowerCase().replace(/\\s/g,'');}}
@@ -204,7 +192,7 @@ function apply(){{
   cnt.textContent=`① ${{n1}}개 · ② ${{n2}}개`;
 }}
 [q,m,oc].forEach(e=>e.addEventListener('input',apply)); apply();
-document.querySelectorAll('.subnav .sec').forEach(b=>b.addEventListener('click',()=>{{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({{behavior:'smooth',block:'start'}});}}));
+document.querySelectorAll('#nav .rs[data-sec]').forEach(b=>b.addEventListener('click',()=>{{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({{behavior:'smooth',block:'start'}});}}));
 // 열 정렬(문자 기준, 칩은 텍스트)
 document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{{
   const tb=th.closest('table').tBodies[0], rows=[...tb.rows], idx=[...th.parentNode.children].indexOf(th), asc=th.dataset.asc!=='1';

@@ -5,7 +5,7 @@
 □ 계속 평가 사업의 연도별 지적·개선 여부를 한 장으로 보여 주는 평가이력카드를 중심으로, 사업정보·사업평가(보고서 작성)·평가이력카드 3개 화면을 갖춘 웹 프로토타입이 완성되어 게시 중
 
 ○ 산출물 위치
- - 게시본: https://claude.ai/artifact/WbQUCWX9rN9hpk3MeBY95r (v1, 2026.11.28 재게시, db·user 기능 선언). 비공개이며 Share 메뉴로 평가위원에게 공유해야 열람·공동 편집 가능
+ - 게시본: https://claude.ai/artifact/WbQUCWX9rN9hpk3MeBY95r (v2, 2026.11.28 재게시·biz_info 디자인 적용, db·user 기능 선언). 비공개이며 Share 메뉴로 평가위원에게 공유해야 열람·공동 편집 가능
   * 이전 게시본(DHms3Cyx7zpSSF9EJEZYh9, v10)은 현재 계정에서 열리지 않아 폐기. 내용은 같은 커밋(430b9ef)의 `card/eval_history_card.html`
   * 게시본은 단일 파일이라 상단 '전체 사업 목록' 링크(index.html)는 저장소 사본(`card/`)에서만 동작
  - 저장소: `card/eval_history_card.html`(99개 사업 내장 단일 파일), `card/index.html`(전체 사업 목록), `card/examples/`(단일 사업 카드 2종)
@@ -19,7 +19,7 @@
  - ’26년 재정지원 일자리사업 평가보고서 HWP 161개 → 2·4·5절
  - 열린재정(openfiscaldata.go.kr): 인증키 없이 화면 내부 JSON 엔드포인트로 수집. 서버가 연결을 자주 끊어 재시도·캐시 필수
 
-□ 화면 3개는 상단 내비게이션으로 전환하며, 링크 규칙은 `#p<세부사업ID>-<info|eval|hist>`
+□ 화면 3개는 왼쪽 메뉴(biz_info ‘사업돋보기’와 같은 디자인)로 전환하며, 링크 규칙은 `#p<세부사업ID>-<info|eval|hist>`
 
 ○ 사업정보: ① 기본 정보 ② 사업 분류·예산(열린재정) ③ ’27년 정부안 조치(부처 회신) ④ 사업 목적·내용
  - ②는 98/99개 사업에 예산 시계열, 62개에 분류 코드, 61개에 예산 총괄표가 반영됨. 같은 사업명 행이 여럿이면 연도별 합산하고 회계 변경 경로를 표시
@@ -37,7 +37,7 @@
 
 □ 재생성은 README의 명령 순서를 따르되, 열린재정 수집은 1~2시간이 걸리고 캐시는 세션 임시 폴더에 있어 새 세션에서는 처음부터 다시 수집해야 함
 
-○ 수집이 필요 없는 변경(서식·문구·렌더링 로직)은 `card/template.html`만 고치고 아래 3개 명령으로 재생성
+○ 수집이 필요 없는 변경(서식·문구·렌더링 로직)은 `card/template.html`만 고치고 아래 3개 명령으로 재생성(목록 페이지도 템플릿의 앱 셸 CSS를 읽으므로 함께 재생성)
  - `python3 -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html --budget data/openfiscal_budget.json`
  - `python3 -I tools/build_card.py ... card/examples/<ID>_<사업명>.html --only <ID> --budget data/openfiscal_budget.json` (2030200, 3633100)
  - `python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html`
