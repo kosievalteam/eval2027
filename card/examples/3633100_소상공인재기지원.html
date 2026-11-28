@@ -27,6 +27,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bor
 .hero h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(92deg,#00646e 0%,#00646e 30%,#00a56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero .who{position:absolute;right:22px;top:14px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);font-weight:700}
 .who a.guide{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.who button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.who button:hover{border-color:var(--teal);color:var(--teal-deep)}
 .who a.guide:hover{border-color:var(--teal);color:var(--teal-deep);text-decoration:none}
 @media (max-width:640px){.hero::before,.hero::after{display:none}.hero h1{font-size:26px}.hero .who{position:static;display:flex;justify-content:flex-end;margin:0 22px 10px}}
 .frame{max-width:1400px;width:100%;margin:0 auto;padding:18px 22px 40px;display:flex;gap:18px;align-items:flex-start}
@@ -287,7 +289,7 @@ a{color:var(--teal);font-weight:700;text-decoration:none} a:hover{text-decoratio
 
 <script id="data" type="application/json">{"years":["2020","2021","2022","2023","2024","2025","2026"],"programs":[{"id":"3633100","ministry":"중소벤처기업부","fund":"기금","name":"소상공인재기지원","start":"2015","end":"계속","budget_code":"4131-319","field":{"2020":null,"2021":"소상공인","2022":null,"2023":"소상공인","2024":"소상공인","2025":"소상공인","2026":"회복"},"grade":{"2020":null,"2021":"보통","2022":null,"2023":"보통","2024":"보통","2025":"개선필요","2026":"개선필요"},"first_low":2025,"low_count":2,"exclude":null,"findings":{"2025":[{"title":"중도 이탈자 관리 부족","issue":"'24년 성과지표는 목표를 초과 달성(109%)했으나 지원 이후 취업·재창업으로 연결되지 않고 중도 이탈하는 사례가 존재하고 탈락자·이탈자 사후관리가 부족","recommend":"이탈 사유 분석과 재참여 유도 방안(심리·재도전 교육 등 연계 프로그램 신설) 마련 등 사업관리 강화","detail":[]},{"title":"권역별 지원 편차","issue":"6개 권역별 지원 인프라와 전문인력(컨설턴트) 배치에 차이가 있어 지원 형평성 저해 우려","recommend":"권역별 지원수요 파악을 기반으로 한 자원배치 등 전략 수립","detail":[]},{"title":"성과 입증 보완","issue":"실적기반 비율 산정은 타당하나 추적관리·정성평가가 부족하고, 예산이 지속 증액되는 가운데 투입 대비 성과 향상 여부가 확인되지 않음","recommend":"추적관리·정성평가 보완 및 예산 투입 대비 성과 검토","detail":[]},{"title":"고용보험료 지원 비율 격차","issue":"일부 지역은 자영업자 고용보험료 자부담률이 0%가 되는 등 지역 간 격차가 커질 우려가 있고 고용보험 재정 전망에도 부정적 영향 가능","recommend":"지역별 적정 수준의 지원 비율 검토","detail":[]},{"title":"인지도·우수사례 확산","issue":"사업 인지도와 성과 확산 노력이 부족","recommend":"우수 재기사례 공모전·공유 플랫폼 구축, 로컬 브랜드화 등 성공사례 기반 지역 특화모델 확대","detail":[]}],"2026":[{"title":"정책 도달 범위 점검","issue":"폐업 소상공인의 정책수요 대비 재기지원의 도달 범위 충분성이 확인되지 않음","recommend":"재기지원 도달 범위에 대한 추가 점검","detail":[]},{"title":"제도인지도·상담품질","issue":"폐업 지원제도 인지도 부족으로 제도 활용에 제약이 있고, 담당자 연결·소통 어려움과 철거비용 기준·철거업체 수수료 관련 의견이 제기","recommend":"정책홍보·신청 안내 체계 강화, 상담 품질 개선과 철거업체 관리 검토","detail":[]},{"title":"질적·지속성과지표 보완","issue":"현 지표는 해당연도 측정치(취업성공률·재창업성공률)로 지원 이후의 지속성을 포착하지 못하고, 희망리턴패키지 내역사업 지표가 부족","recommend":"취업 유지율·재창업 후 생존율·매출 유지율 등 질적·지속 성과지표 보완, 내역사업 성과지표 발굴","detail":[]},{"title":"고용보험료 지원비율 적정성","issue":"지자체 지원과 결합될 경우 일부 구간에서 자부담이 낮아질 수 있고 '24년 국회에서도 적정 지원비율 재검토 필요성이 제기","recommend":"신규 지원자 등에 대한 지원비율 적정성 점검, 고용보험료 사전차감 부과 방식 전환 관련 검토 지속","detail":[]}]},"actions":{"2025":[{"action":"민간 위탁기관을 통해 중도 이탈자(서류제출 미비 등) 대상 재참여 유도 상담·안내 강화(‘26.3월)","done":"‘26.3월","detail":[]},{"action":"지역별 소상공인 사업체 수 분포를 근거(국세통계 및 기업생멸행정통계)로 6개 권역별(8개 기관) 지원 목표 안배(‘25.12월)","done":"‘25.12월","detail":[]},{"action":"워크숍·성과공유회·유공자 포상 등을 통해 우수 사례 적극 발굴·공유(~‘26.12, 보도자료 13건, 기획기사 6건, 유튜브 15건(우수사례 9건, 사업소개·홍보 6건), 방송 16회 등 홍보 실시)","done":"","detail":[]}],"2026":[{"action":"폐업 지원제도 인지도 향상 및 상담 품질 개선","done":"","detail":["→ 다양한 홍보매체(유튜브·방송 등)와 성과공유회 등을 통해 사업 성과 확산 및 정책 인지도 제고(~`26.12월)","→ 소상공인 종합상담 거점(소상공인 새출발지원센터) 대폭 확대(’26.1, 전국 30개소→80개소) 및 재기지원 상담 시 복합상담(채무조정·서민금융) 연계(연중)"]},{"action":"희망리턴패키지 성과지표 보완","done":"","detail":["→ 기존 성과지표(취업 성공률, 재창업 성공률) 외에 재창업 후 생존율 추적 관리를 보조지표로 활용하여 재기지원 성과 관리 체계 강화 검토(’27~)"]}]},"fiscal":{"2021":[{"system":"중소기업지원사업평가","result":"보통","type":"-","ministry":"중소벤처기업부","account":"소상공인시장진흥기금","program":"소상공인·전통시장지원","src_name":"소상공인재기지원"}],"2023":[{"system":"중소기업지원사업평가","result":"보통","type":"-","ministry":"중소벤처기업부","account":"소상공인시장진흥기금","program":"소상공인·전통시장지원","src_name":"소상공인재기지원"}],"2024":[{"system":"중소기업지원사업평가","result":"보통","type":"-","ministry":"중소벤처기업부","account":"소상공인시장진흥기금","program":"소상공인·전통시장지원","src_name":"소상공인재기지원"}],"2025":[{"system":"중소기업지원사업평가","result":"개선","type":"-","ministry":"중소벤처기업부","account":"소상공인시장진흥기금","program":"소상공인·전통시장지원","src_name":"소상공인재기지원"}],"2026":[{"system":"통합재정사업평가","result":"사업개선","type":"보조사업,일자리,중소기업","ministry":"중소벤처기업부","account":"소상공인시장진흥기금","program":"소상공인·전통시장지원","src_name":"소상공인재기지원"},{"system":"일자리사업평가","result":"개선필요","type":"창업지원","ministry":"중소벤처기업부","account":"평가보고서","program":"5.창업지원","src_name":"소상공인재기지원(희망리턴패키지(재기사업화지원))"},{"system":"일자리사업평가","result":"양호","type":"실업소득유지및지원","ministry":"중소벤처기업부","account":"평가보고서","program":"6.실업소득유지 및 지원","src_name":"소상공인재기지원"}]},"budget":[{"ministry":"중소벤처기업부","name":"소상공인재기지원","sub":"손실보상한시지원","years":"2025·2026","b26":"8,800","b27":"32,900","reason":["ㅇㅇㅇ"],"items":null,"matched":"3633100"},{"ministry":"중소벤처기업부","name":"소상공인재기지원","sub":"회복상담·채무조정제도운영","years":"2025·2026","b26":"4,569","b27":"4,569","reason":[""],"items":null,"matched":"3633100"},{"ministry":"중소벤처기업부","name":"소상공인재기지원","sub":"희망리턴패키지","years":"2025·2026","b26":"305,550","b27":"315,300","reason":[""],"items":null,"matched":"3633100"},{"ministry":"중소벤처기업부","name":"소상공인재기지원","sub":"소상공인사회보험료지원","years":"2025·2026","b26":"15,312","b27":"24,129","reason":[""],"items":null,"matched":"3633100"}],"other_findings":{"2026":[{"system":"일자리사업평가","grade":"개선필요","grade_raw":"개선필요","sub":"희망리턴패키지(재기사업화지원)","job_type":"창업지원","sub_type":"","summary":["사업경쟁력이 확보된 소상공인의 성공적인 재창업 및 업종전환을 목적으로 하는 동 사업은 주관기관 선정·운영을 통해 폐업(예정) 소상공인을 대상으로 [1] 재무·상권 분석 등의 필수 사전교육 및 마케팅‧홍보 등의 실전 교육으로 구성된‘재창업 교육’, [2] 교육·전담 PM 멘토링·자금지원으로 구성된‘재기사업화’를 패키지 방식의 1:1 밀착형으로 지원한다는 점에서 의의가 매우 큼 전 세계적인 저성장 기조와 경제위기 국면에 가장 빠르게 영향받는 소상공인 폐업 이슈와‘준비되지 않은 재창업으로 인한 회전문 창업’문제를 구조적으로 완화","사업의 실효성 제고를 목표로 작년의 권고사항을 반영한 최근의 운영체계 변화 역시 전반적으로 시의적절 주관 운영기관 수 축소, 재창업교육과 재기사업화 연계 강화, 성과 증진을 위한 인센티브 강화 등","하지만 사업 참여자의 수의 대폭 감소는 기대할 수 있는 일자리 관련 성과는 물론 사업의 목적 및 취지를 크게 제약 사업 참여자 수: ’24년 5,342명 → ’25년 4,056명","더불어 1:1 전담PM 코칭 및 밀착 멘토링, 교육 및 멘토링 강사의 전문성, 과거 실패 및 현실 역량에 대한 정확한 진단, 철저한 상권 분석 등 동 사업의 차별화된 특징에 대한 현장의 공통적인 문제 제기는 저조한 사업 만족도를 넘어 최하위 수준의 일자리 성과로 귀결되고 있는 양상 동 사업의 지속고용사업장 및 고용창출기업 비율: 40.9%, 16.9% 창업지원사업의 지속고용사업장 비율 및 고용창출기업 비율 평균: 70.3%, 74.7%"],"items":[{"title":"사업 참여자 수 확충·확대 방안의 모색이 긴요","detail":["소상공인 재기지원 사업의 취지를 고려할 때, 사업 참여자 수의 확충·확대가 그 무엇보다 중요한 과제인만큼, 현재의 홍보 노력을 넘어선 다각도의 사업 참여 독려 방안이 절실"]},{"title":"동 사업의 대표적 특장점인 1:1 전담PM 코칭 및 밀착 멘토링의 내실화 역시 요구됨","detail":["이를 위해 사업 참여자 수 대비 크게 부족한 전담PM 및 전담인력의 수를 확충할 수 있는 방안 모색이 무엇보다 절실"]},{"title":"소상공인 재창업에 전문성을 보유한 강사의 교육 및 멘토링, 철저한 상권 분석, 과거 실패에 대한 정확한 원인 진단에 기초한 소상공인의 재창업 지원 또한 긴요","detail":[]},{"title":"정책 대상만 다른‘중소기업 재기지원’사업을 참고하거나 연계하여, 소상공인에 특화된 차별화된 사업을 고민하고 소상공인이 중소기업으로 성장할 수 있는 방안을 모색할 필요","detail":[]},{"title":"사업 고유의 특성 및 당해 연도 성과를 반영하는 특성화 지표의 발굴과 해당 지표를 평가·환류에 고려하는 운영체계 또한 권고","detail":[]}],"file":"(창업지원) 13 (중기부)평가보고서_소상공인재기지원(희망리턴패키지(재기사업화지원)).hwpx"},{"system":"일자리사업평가","grade":"양호","grade_raw":"양호","sub":"","job_type":"실업소득유지및지원","sub_type":"","summary":["소상공인재기지원사업은 자영업자 고용보험 제도의 저변 확대에 실질적으로 기여하고 있으며, 중기부의 소상공인 정책 전문성과 네트워크 측면의 비교우위가 효과적으로 발현되고 있다고 판단됨 소상공인 대상 정책 인지도를 제고하고 신청주의 전달체계를 개선하였으며, 지자체의 재정지원을 유도하는 측면에서 긍정적 성과를 거두고 있음"],"items":[{"title":"(중기부 단독) 공단의 소상공인 대상 중기부 및 공단의 타사업과의 연계성을 강화하는 방안을 마련할 필요 존재","detail":["소상공인 대상의 여러 사업에의 신청·선정 결과를 토대로, 자영업자 실업급여 적용 우선 대상자 범위 판별이 가능할 수 있음","소상공인 관련 타정책 홍보시 자영업자 고용보험 제도의 인지도도 같이 제고할 수 있음","정책간 유사·중복성 외에, 정책의 사각지대 판별도 가능함"]},{"title":"(중기부-노동부 연계) 중기부는 노동부와 공통으로 다음의 사항에 초점을 맞추는 것을 제안함","detail":["① 지자체의 자영업자 고용보험 재정 기여 방식을 체계화하고, 고용노동부는 장기적으로 지자체의 고용보험료 지원 방식을 근로자·노무제공자 등 他자격 형태에도 적용하는 방안 검토 필요","② 소상공인의 폐업 후 경제활동 복귀 경로, 업종별·연령별 재기 성공률, 고용보험 수급 이후 노동시장 정착 여부 등을 측정할 수 있는 성과 지표를 고용노동부와 중기부가 공동으로 개발하고 관리함으로써 사업의 실효성을 제고하는 방향을 검토할 필요","③ 현행 사후지원 방식에서 차감부과 방식으로의 전환을 검토하되, 두루누리 사회보험료 지원사업의 정산 주기가 분기·반기 단위로 개편되면 이에 맞추어 동일한 주기를 따르는 것이 적절"]}],"file":"(실업소득유지및지원) 11 (중기부) 소상공인재기지원.hwpx"}]},"abolished":[],"info":{"series":{"2019":56460,"2020":171488,"2021":131920,"2022":169554,"2023":151400,"2024":179594,"2025":360455,"2026":376249,"2027":0},"biz_id":"201503041310319A","codes":{"pgm":"4100","actv":"4131","say":"319","fld":"110","sect":"119","acnt":"503"},"summary":{"name":"소상공인재기지원","settled":{"2024":179594.0},"budget":{"2025":274806.0,"2026":351649.0},"supp":{"2025":360455.0,"2026":351649.0},"growth":-2.4,"structure":"N"},"file":null,"src":{"ministry":"중소벤처기업부","name":"소상공인재기지원","account":"소상공인시장진흥기금","field":"산업·중소기업및에너지","sector":"중소기업및소상공인육성","program":"소상공인·전통시장지원","unit":"소상공인지원(기금)"},"accounts":["소상공인시장진흥기금"],"rows":2,"details":{"2026":{"file":null,"summary":{"name":"소상공인재기지원","settled":{"2024":179594.0},"budget":{"2025":274806.0,"2026":351649.0},"supp":{"2025":360455.0,"2026":351649.0},"growth":-2.4,"structure":"N"}},"2027":{"file":null,"summary":null}}}}],"fiscal_meta":{"source":"https://www.openfiscaldata.go.kr/op/ko/br/UOPKOBRA03","endpoint":"https://www.openfiscaldata.go.kr/op/ko/br/selectPgrvRsltList.do","fetched_at":"2026-10-25","years":["2019","2020","2021","2022","2023","2024","2025","2026"]},"fiscal_rows":7086,"coverage":{"default":["2023","2024","2025"],"중소벤처기업부":["2023","2024","2025","2026"]},"jobs_meta":{"year":"2026","source":"재정지원 일자리사업 평가보고서(사업별 HWP)","count":161},"budget_meta":{"source":"https://www.openfiscaldata.go.kr/op/ko/be/UOPKOBEA05 (예산 시계열), /op/ko/bs/UOPKOBSA02 (설명자료)","fetched_at":"2026-11-27","years":["2019","2020","2021","2022","2023","2024","2025","2026","2027"],"unit":"백만원"},"single":true}</script>
 <script>
-const D = JSON.parse(document.getElementById('data').textContent);
+function main(D){
 const YEARS = D.years;                       // 표시 연도(build_card.py --from, 기본 2020~)
 const Y0 = YEARS[0], Y1 = YEARS[YEARS.length-1];
 const NOW = {y:2026, m:10};
@@ -519,6 +521,11 @@ function applyReadonly(){ const ev=document.getElementById('eval'); if(!ev) retu
 (async () => {
   await Promise.resolve();                         // 스크립트 본문(CUR 선언 등)이 끝난 뒤 실행
   try{
+    if(window.SB && SB.user()){                      // Supabase(로그인) 모드: drafts 표를 공동 편집 저장소로
+      DB = sbDB(); USER = {profiles: async ids => Object.fromEntries(ids.map(i=>[i,{name:i}]))}; ME = {id: SB.user().email}; CAN_WRITE = true; DB_READY = true;
+      try{ UNSUB_LIST = DB.collection('drafts').onSnapshot(q => { DRAFT_IDS.clear(); q.docs.forEach(d => DRAFT_IDS.set(d.id, (d.data()||{}).grade||'')); markTree(); }, ()=>{}); }catch(e){}
+      if(CUR) loadDraft(CUR); return;
+    }
     if(!(window.claude && typeof window.claude.use==='function')){ DB_READY=true; if(CUR) loadDraft(CUR); return; }
     const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
     DB=db||null; USER=user||null; DB_READY=true;
@@ -528,6 +535,30 @@ function applyReadonly(){ const ev=document.getElementById('eval'); if(!ev) retu
     if(CUR) loadDraft(CUR);
   }catch(e){ DB=null; DB_READY=true; if(CUR) loadDraft(CUR); }
 })();
+// Supabase drafts 어댑터(실시간 대신 15초·30초 폴링). 내 저장분은 seen으로 걸러 편집 중 화면을 다시 그리지 않음
+function sbDB(){
+  const seen = {};
+  const snap = row => ({exists: !!row, metadata: {fromCache: false, hasPendingWrites: false},
+    data: () => row ? Object.assign({}, row.data, {updatedAt: row.updated_at, updatedBy: row.updated_by_email}) : null});
+  return {
+    doc(path){ const id = path.split('/')[1]; return {
+      onSnapshot(cb, err){ let stop = false, first = true;
+        const tick = async () => { if(stop) return;
+          try{ const rows = await SB.rest('drafts?program_id=eq.' + encodeURIComponent(id) + '&select=data,updated_at,updated_by_email');
+            const row = rows[0] || null, k = row ? row.updated_at : 'none';
+            if(first || k !== seen[id]){ first = false; seen[id] = k; cb(snap(row)); } }
+          catch(e){ stop = true; if(err) err({code: e.code || 'unavailable'}); } };
+        tick(); const h = setInterval(tick, 15000); return () => { stop = true; clearInterval(h); }; },
+      async set(body){ const data = Object.assign({}, body); delete data.updatedAt; delete data.updatedBy; delete data.programId;
+        try{ const rows = await SB.rest('drafts?on_conflict=program_id', {method: 'POST', headers: {Prefer: 'resolution=merge-duplicates,return=representation'}, body: {program_id: id, data}});
+          if(rows && rows[0]) seen[id] = rows[0].updated_at; }
+        catch(e){ throw {code: e.code === '42501' ? 'invalid_argument' : (e.code || 'unavailable'), message: e.message}; } }
+    }; },
+    collection(){ return { onSnapshot(cb){ let stop = false;
+      const tick = async () => { if(stop) return; try{ const rows = await SB.rest('drafts?select=program_id,grade'); cb({docs: rows.map(r => ({id: r.program_id, data: () => ({grade: r.grade || ''})}))}); }catch(e){} };
+      tick(); const h = setInterval(tick, 30000); return () => { stop = true; clearInterval(h); }; } }; }
+  };
+}
 function markTree(){ document.querySelectorAll('#pick option').forEach(o => { const p=D.programs.find(x=>x.id===o.value); if(!p) return; o.textContent = p.name + (lowYears(p).length ? ' ●' : '') + (DRAFT_IDS.has(p.id) ? ' ✎' : ''); }); }
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1600); }
 
@@ -839,4 +870,23 @@ function show(id){
 window.addEventListener('hashchange', () => { const id=pickFromHash(), v=viewFromHash(); if(id && id!==CUR){ if(v) VIEW=v; show(id); } else if(v && v!==VIEW) setView(v); });
 window.addEventListener('pagehide', () => { if(DIRTY){ clearTimeout(saveT); flush(); } });
 buildTree(); VIEW = viewFromHash() || 'hist'; show(pickFromHash() || SAMPLE);
+}
+// ===== 시작: 자료가 내장되어 있으면 바로, 아니면(Supabase 배포본) 로그인 후 자료를 받아서 =====
+{
+  const raw = JSON.parse(document.getElementById('data').textContent);
+  if(raw) main(raw);
+  else if(window.SB){
+    const card = document.getElementById('card');
+    SB.ready().then(async user => {
+      card.textContent = '자료를 불러오는 중…';
+      const who = document.querySelector('.hero .who');
+      if(who){ const s = document.createElement('span'); s.textContent = user.email || ''; const b = document.createElement('button'); b.type = 'button'; b.textContent = '로그아웃'; b.onclick = () => SB.logout(); who.prepend(s); who.append(b); }
+      const [meta, progs] = await Promise.all([SB.rest('app_meta?select=key,value'), SB.rest('programs?select=data&order=id')]);
+      const D = {single: false}; meta.forEach(m => { if(m.key !== 'index_body') D[m.key] = m.value; });
+      D.programs = progs.map(r => r.data);
+      if(!D.programs.length) throw new Error('이 계정으로 읽을 수 있는 자료가 없습니다(구성원 이메일인지 확인)');
+      main(D);
+    }).catch(e => { card.textContent = '자료를 불러오지 못했습니다: ' + (e && e.message || e); });
+  } else document.getElementById('card').textContent = '자료가 없습니다(config.js·supa.js를 찾지 못함).';
+}
 </script>

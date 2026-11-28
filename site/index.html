@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027년 성과평가 관리 · 전체 사업 목록</title>
+<style>
+:root{--paper:#f4f7f9;--sheet:#fff;--head:#f8fafc;--ink:#1f2a37;--ink-2:#63707e;--ink-3:#8a8d8f;--line:#e3e8ee;--line-2:#eef5f5;--teal:#00646e;--teal-deep:#004a52;--green:#00a56e;--teal-soft:#e2f0f0;--navy:#173a6d;--navy-soft:#e2f0f0;
+--bad:#b45309;--bad-soft:#fbeee2;--warn:#8a6100;--warn-soft:#fde68a;--ok:#1e7d3c;--ok-soft:#e8f7ee;--mid:#004a52;--mid-soft:#e2f0f0;--none:#b6bcc6;--row-hover:#f8fbff;--dim-bg:#f6f7f9;--dim-ink:#b6bcc6;
+--display:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--body:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--mono:"KoPubWorldDotum","Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:13.5px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+html,body{height:100%}
+/* ---- 앱 셸(biz_info 사업돋보기와 같은 구성): 그라데이션 테두리 · 히어로 띠 · 왼쪽 메뉴(rail) · 필터 패널 · KPI 카드 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;border:8px solid transparent;border-image:linear-gradient(135deg,var(--teal) 0%,var(--teal) 22%,var(--green) 100%) 1}
+.app{display:flex;flex-direction:column;min-height:100%}
+.hero{background:radial-gradient(rgba(0,100,110,.075) 1.1px,transparent 1.6px) 0 0/18px 18px,linear-gradient(120deg,#dcebf7 0%,#eaf3fa 50%,#e2f0ee 100%);border-bottom:3px solid var(--teal);padding:26px 0 24px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:360px;height:360px;left:-110px;top:-190px;border:44px solid rgba(0,100,110,.07)}
+.hero::after{width:300px;height:300px;right:-80px;bottom:-190px;border:38px solid rgba(0,165,110,.09)}
+.hero .htitle{position:relative;z-index:1;max-width:1720px;margin:0 auto;padding:0 22px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hero .tagline{font-size:13px;font-weight:800;color:var(--teal-deep);letter-spacing:.3px}
+.hero h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(92deg,#00646e 0%,#00646e 30%,#00a56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .who{position:absolute;right:22px;top:14px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);font-weight:700}
+.who a.guide{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.who button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.who button:hover{border-color:var(--teal);color:var(--teal-deep)}
+.who a.guide:hover{border-color:var(--teal);color:var(--teal-deep);text-decoration:none}
+@media (max-width:640px){.hero::before,.hero::after{display:none}.hero h1{font-size:26px}.hero .who{position:static;display:flex;justify-content:flex-end;margin:0 22px 10px}}
+.frame{max-width:1400px;width:100%;margin:0 auto;padding:18px 22px 40px;display:flex;gap:18px;align-items:flex-start}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.rail{flex:none;width:176px;display:flex;flex-direction:column;gap:16px;position:sticky;top:14px}
+.railgrp{display:flex;flex-direction:column;gap:4px}
+.rail .ghead{width:100%;text-align:left;font:inherit;font-size:14.5px;font-weight:800;padding:12px 14px;border-radius:11px;background:#fff;border:1px solid var(--line);cursor:pointer;transition:.12s;margin-bottom:2px}
+.rail .ghead[data-view="info"]{color:#00646e;border-color:#bfdada} .rail .ghead[data-view="info"]:hover{background:#eef5f5}
+.rail .ghead[data-view="eval"]{color:#00a56e;border-color:#bfe6d5} .rail .ghead[data-view="eval"]:hover{background:#eaf7f1}
+.rail .ghead[data-view="hist"]{color:var(--navy);border-color:#c9d3e3} .rail .ghead[data-view="hist"]:hover{background:#eef2f8}
+.rail .ghead.on[data-view="info"]{background:#00646e;border-color:#00646e;color:#fff;box-shadow:0 1px 3px rgba(0,74,82,.22)}
+.rail .ghead.on[data-view="eval"]{background:#00a56e;border-color:#00a56e;color:#fff;box-shadow:0 1px 3px rgba(0,110,74,.22)}
+.rail .ghead.on[data-view="hist"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(23,58,109,.22)}
+.rail .subs{display:none;flex-direction:column;gap:4px}
+.railgrp.on .subs{display:flex}
+.rail .rs{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:9px 12px 9px 22px;border-radius:9px;background:transparent;border:1px solid transparent;cursor:pointer;transition:.12s;position:relative;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .rs::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line-2)}
+.rail .rs:hover{background:#f1f5f7;color:var(--ink);text-decoration:none}
+.rail .railgrp[data-g="info"] .rs.on{background:#e9f2f2;border-color:#bfdada;color:#00646e}
+.rail .railgrp[data-g="eval"] .rs.on{background:#e8f7f0;border-color:#bfe6d5;color:#00805a}
+.rail .railgrp[data-g="hist"] .rs.on{background:#eef2f8;border-color:#c9d3e3;color:var(--navy)}
+.rail .rs.on::before{background:currentColor}
+@media (max-width:900px){
+  .frame{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px 32px}
+  .rail{position:static;width:auto;align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .railgrp{display:contents}
+  .rail .ghead{order:1;margin:0;padding:10px 8px;text-align:center;font-size:13.5px}
+  .rail .subs{order:2;grid-column:1/-1;flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}
+  .rail .subs::-webkit-scrollbar{display:none}
+  .rail .rs{width:auto;flex:none;padding:6px 12px;border-color:var(--line);background:#fff;border-radius:999px}
+  .rail .rs::before{display:none}
+}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.filters{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:end}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .fl{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.col3{grid-column:span 3} .col5{grid-column:span 5} .col4{grid-column:span 4}
+.f select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.f select:hover{border-color:var(--teal)}
+.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,100,110,.14)}
+.crumb{font-size:12.5px;color:var(--ink-2);line-height:1.5;padding-bottom:9px;overflow-wrap:anywhere}
+.crumb b{color:var(--teal-deep);font-weight:800}
+@media (max-width:860px){.col3,.col5,.col4{grid-column:span 12}.f.col4{display:none}}
+.single .pickf{display:none} .single .f.col4{grid-column:span 12}
+.trend th,.bt th,.sum th,.tone th{background:var(--dim-bg)!important;border-bottom:2px solid var(--line)!important;color:var(--ink-2);font-size:12px;font-weight:700}
+.trend td,.bt td,.sum td,.tone td{border-bottom-color:var(--line)}
+.trend tbody tr:hover,.bt tbody tr:hover,.tone tbody tr:hover{background:var(--line-2)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;flex:1 1 150px;min-width:140px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.kpi b{display:block;font-size:19px;font-weight:800;margin-top:2px;color:var(--navy);line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi b small{font-size:11.5px;color:var(--ink-2);font-weight:600}
+.kpi span{font-size:11.5px;color:var(--ink-2);font-weight:700}
+.kpi.alert{border-color:#f1cfa9} .kpi.alert b{color:var(--bad)}
+.kpi .chip{font-size:12.5px}
+.foot{color:var(--ink-2);font-size:11.5px;line-height:1.7}
+.foot b{color:var(--ink);font-weight:700}
+h2[id]{scroll-margin-top:16px}
+
+.rail a.ghead{display:block;text-decoration:none}
+.head2{border-bottom:2px solid var(--teal);padding-bottom:12px;margin-bottom:12px}
+.eyebrow{font-size:11.5px;color:var(--teal);font-weight:700}
+h1{font-family:var(--display);font-size:28px;font-weight:900;letter-spacing:-0.5px;line-height:1.15;margin:4px 0 0}
+h1 small{display:block;font-family:var(--body);font-size:13px;font-weight:400;color:var(--ink-2);margin-top:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--ink-2);font-size:13px}
+.ctl input,.ctl select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--sheet);color:var(--ink)}
+.ctl input:focus,.ctl select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.ctl input[type=checkbox]{accent-color:var(--teal)}
+.ctl input{flex:1 1 240px;min-width:0}
+.ctl label{display:flex;gap:6px;align-items:center;white-space:nowrap}
+.ctl .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+h2{font-size:16px;font-weight:800;margin:8px 0 0;display:flex;gap:10px;align-items:baseline}
+h2 .n{font-size:12px;color:var(--teal);font-weight:800}
+h2 .hint{font-size:12px;font-weight:400;color:var(--ink-3);margin-left:auto}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line-2);text-align:center;vertical-align:top;font-size:12.5px}
+td:last-child{max-width:9em}
+th{position:sticky;top:0;background:var(--dim-bg);color:var(--ink-2);font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;z-index:1;box-shadow:inset 0 -2px 0 var(--line)}
+th:hover{color:var(--teal)}
+tbody tr:hover td{background:var(--line-2)}
+th.n,td.n,th.m,td.m{text-align:left}
+td.m{white-space:nowrap;color:var(--ink-2)}
+td.n{min-width:16em}
+td.c{font-variant-numeric:tabular-nums;font-weight:700}
+.sub{font-size:11px;color:var(--ink-3)}
+a{color:var(--teal);text-decoration:none;font-weight:700} a:hover{text-decoration:underline}
+.chip{display:inline-block;min-width:3.6em;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.3;border:1px solid transparent;margin:1px 0;white-space:nowrap}
+.g-bad{background:var(--bad-soft);color:var(--bad)} .g-ok{background:var(--ok-soft);color:var(--ok)} .g-mid{background:var(--mid-soft);color:var(--mid)}
+.g-warn{background:var(--warn-soft);color:var(--ink)} .g-cut{background:var(--bad);color:#fff} .g-none{color:var(--dim-ink);border:1px dashed var(--dim-ink);min-width:0;font-weight:400}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:6px;background:var(--teal-soft);color:var(--teal-deep);font-weight:700;vertical-align:1px}
+.note{font-size:12px;color:var(--ink-3);line-height:1.6}
+tr.hide{display:none}
+footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+</style></head><body><div class="app">
+<div class="hero">
+  <div class="htitle"><span class="tagline">중소기업 지원사업 성과평가</span><h1>2027년 성과평가 관리</h1></div>
+  <div class="who"><span>PROTOTYPE · 2026-10-25</span></div>
+</div>
+<div class="frame">
+<nav class="rail" id="nav" aria-label="기본 메뉴">
+  <div class="railgrp on" data-g="info"><a class="ghead on" data-view="info" href="#" onclick="return false">사업정보</a>
+    <div class="subs"><a class="rs on" href="#" onclick="return false">전체 사업 목록</a>
+      <button class="rs" data-sec="1">① 이력카드 수록 사업</button>
+      <button class="rs" data-sec="2">② 열린재정 중소기업평가</button>
+      <a class="rs" href="eval_history_card.html#p3612300-info">기본 정보</a></div></div>
+  <div class="railgrp" data-g="eval"><a class="ghead" data-view="eval" href="eval_history_card.html#p3612300-eval">사업평가</a></div>
+  <div class="railgrp" data-g="hist"><a class="ghead" data-view="hist" href="eval_history_card.html#p3612300-hist">평가이력카드</a></div>
+</nav>
+<div class="main">
+<div class="panel" id="idxbody">자료를 불러오는 중…</div>
+</div></div></div>
+<script src="config.js"></script><script src="supa.js"></script>
+<script>
+function init(){
+const q=document.getElementById('q'), m=document.getElementById('m'), oc=document.getElementById('onlycard'), cnt=document.getElementById('cnt');
+function norm(s){return (s||'').toLowerCase().replace(/\s/g,'');}
+function apply(){
+  const t=norm(q.value), mm=m.value; let n1=0,n2=0;
+  document.querySelectorAll('#t1 tbody tr').forEach(r=>{const ok=(!mm||r.dataset.m===mm)&&(!t||norm(r.dataset.t).includes(t)); r.classList.toggle('hide',!ok); if(ok)n1++;});
+  document.querySelectorAll('#t2 tbody tr').forEach(r=>{const ok=(!mm||r.dataset.m===mm)&&(!t||norm(r.dataset.t).includes(t))&&(!oc.checked||r.dataset.c==='1'); r.classList.toggle('hide',!ok); if(ok)n2++;});
+  cnt.textContent=`① ${n1}개 · ② ${n2}개`;
+}
+[q,m,oc].forEach(e=>e.addEventListener('input',apply)); apply();
+document.querySelectorAll('#nav .rs[data-sec]').forEach(b=>b.addEventListener('click',()=>{const h=document.getElementById('sec'+b.dataset.sec); if(h) h.scrollIntoView({behavior:'smooth',block:'start'});}));
+// 열 정렬(문자 기준, 칩은 텍스트)
+document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>{
+  const tb=th.closest('table').tBodies[0], rows=[...tb.rows], idx=[...th.parentNode.children].indexOf(th), asc=th.dataset.asc!=='1';
+  th.parentNode.querySelectorAll('th').forEach(h=>delete h.dataset.asc); th.dataset.asc=asc?'1':'0';
+  rows.sort((a,b)=>a.cells[idx].textContent.trim().localeCompare(b.cells[idx].textContent.trim(),'ko',{numeric:true})*(asc?1:-1));
+  rows.forEach(r=>tb.appendChild(r));
+}));
+}
+SB.ready().then(async user => {
+  const who = document.querySelector('.hero .who');
+  if(who){ const s = document.createElement('span'); s.textContent = user.email || ''; const b = document.createElement('button'); b.type = 'button'; b.textContent = '로그아웃'; b.onclick = () => SB.logout(); who.prepend(s); who.append(b); }
+  const r = await SB.rest('app_meta?key=eq.index_body&select=value');
+  if(!r.length) throw new Error('이 계정으로 읽을 수 있는 자료가 없습니다(구성원 이메일인지 확인)');
+  document.getElementById('idxbody').outerHTML = r[0].value; init();
+}).catch(e => { document.getElementById('idxbody').textContent = '자료를 불러오지 못했습니다: ' + (e && e.message || e); });
+</script></body></html>

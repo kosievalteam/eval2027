@@ -30,6 +30,27 @@
  - 목록 페이지(index.html)는 같은 히어로·왼쪽 메뉴에서 사업정보 › 전체 사업 목록이 활성이고, 목록 KPI 카드(수록 사업·저성과 이력·지적 원문·이행 회신·열린재정 사업)를 둠. 앱 셸 CSS는 `build_index.py`가 `card/template.html`의 '앱 셸' 블록을 그대로 읽어 씀(두 화면 디자인 동기화). 단일 카드(--only)는 사업 선택기 없이 기본 메뉴로 3개 화면 전환
 ○ 화면 디자인: biz_info와 같은 KOSI CI 디자인(틸 `#00646e`·그린 `#00a56e`·네이비 `#173a6d`, 바탕 `#f4f7f9`, 화면 가장자리 틸→그린 그라데이션 테두리, 점무늬 그라데이션 히어로, 흰 패널 radius 14, 표 머리글 옅은 회색 + 2px 선, KoPubWorld 돋움 → 맑은 고딕 폴백) 적용. 외부 폰트·스크립트 없이 완전 오프라인. 등급 칩은 저성과 = 경고 앰버, 사업개선 = 하이라이트 노랑, 우수·양호 = 그린 태그, 보통 = 기본 태그
 
+## Supabase 연동(로그인 배포본)
+
+□ 공개 웹(GitHub Pages)에는 자료 없는 화면만 두고, 자료와 평가보고서 초안은 Supabase 프로젝트 `eval2027`(oiarkjdhzriqwehwsdqv)에 둠. biz_info와 같은 방식(외부 라이브러리 없이 fetch로 REST 호출)
+
+○ 배포본 `site/`: `eval_history_card.html`·`index.html`(자료 없음), `config.js`(주소·publishable 키, 공개되어도 되는 값), `supa.js`(로그인·회원가입 화면과 REST), `.nojekyll`
+ - 로그인하면 `app_meta`(연도·메타·목록 본문)와 `programs`(99개 사업 자료)를 받아 화면을 그림. 초안은 `drafts` 표에 저장(15초마다 현재 사업, 30초마다 전체 초안 목록을 다시 읽어 다른 평가위원의 수정을 반영)
+ - `card/`의 자료 내장본(Claude 게시본·오프라인용)은 그대로이며, 내장본의 초안은 Supabase가 아닌 Claude 공유 저장소 또는 브라우저에 저장됨
+○ 접근 통제(RLS, `supabase/migrations/`): 로그인한 구성원만 읽기·초안 쓰기. 구성원은 `@kosi.re.kr` 이메일 또는 `allowed_emails` 표에 등록된 이메일이며, 그 밖의 이메일은 가입 자체가 거부됨. 비로그인(anon)은 모든 표 접근 불가
+ - 허용 명단 추가(SQL 편집기): `insert into public.allowed_emails(email, note) values ('이름@example.com', '외부 평가위원');`
+ - 초안 저장 시 수정자·시각은 서버 트리거가 기록
+○ 자료 갱신: 카드·목록 재생성 후 적재
+```bash
+python3 -I tools/build_card.py card/template.html data/history.json site/eval_history_card.html --budget data/openfiscal_budget.json --supabase --dump-json /tmp/slim.json
+python3 -I tools/build_index.py data/history.json data/openfiscal_results.json site/index.html --supabase --dump-body /tmp/index_body.html
+cp card/config.js card/supa.js site/
+# supabase/seed_upload.sql 의 <TOKEN>을 바꿔 SQL 편집기에서 실행한 뒤
+SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp/slim.json /tmp/index_body.html
+# 끝나면 seed_upload.sql 맨 아래 drop 두 줄 실행
+```
+○ Supabase 대시보드에서 할 일: Authentication → URL Configuration의 Site URL·Redirect URLs에 배포 주소(예: GitHub Pages의 `/eval_history_card.html`) 등록. 가입 확인 메일 링크가 이 주소로 돌아옴. 기본 메일 발송은 시간당 몇 통으로 제한되어 있어 사용자가 많으면 SMTP 설정 필요
+
 ## 파일
 
 | 경로 | 내용 |
@@ -40,6 +61,10 @@
 | `card/examples/3633100_소상공인재기지원.html` | 중소벤처기업부 소상공인재기지원 단일 카드(웹 배포용, ’25·’26 지적·이행 원문과 ’26 일자리사업평가 의견 포함) |
 | `docs/2030200_고용유지지원금.png` | 위 카드 화면 |
 | `docs/HANDOVER.md` | 인수인계: 산출물 위치·원본 자료·화면 구조·재생성 절차·미결 과제·운영 주의 |
+| `site/` | Supabase 로그인 배포본(자료 없음): 카드·목록 화면, `config.js`, `supa.js` |
+| `card/supa.js`·`card/config.js` | Supabase 로그인·REST 모듈과 접속 정보(publishable 키) |
+| `supabase/migrations/`·`supabase/seed_upload.sql` | DB 구조·RLS 정책, 자료 적재용 1회성 함수 |
+| `tools/push_supabase.py` | 카드 자료·목록 본문을 Supabase에 적재 |
 | `card/template.html` | 카드 서식·렌더링 로직(`__DATA__` 자리에 데이터 삽입) |
 | `data/history.json` | xlsx 등급 + hwp 지적·권고·이행조치를 세부사업 단위로 결합한 데이터 |
 | `tools/hwp_tables.py` | HWP 5.0 바이너리 표 → 셀(행·열·병합) JSON |

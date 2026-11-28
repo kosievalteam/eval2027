@@ -1,5 +1,7 @@
 """history.json + openfiscal_results.json -> card/index.html (전체 평가사업 목록)
-Usage: python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html [--from 2020]
+Usage: python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html [--from 2020] [--supabase --dump-body body.html]
+--supabase: 표 없이 화면만 만든 배포본(로그인 후 Supabase app_meta.index_body를 받아 그림, 같은 폴더의 config.js·supa.js 필요)
+--dump-body: 목록 본문(패널·KPI·표·각주) HTML 조각을 파일로 저장(tools/push_supabase.py 적재용)
 
 ① 이력카드 수록 사업: xlsx(개선필요사업 등급추이) 99개. 등급 추이·저성과 횟수·원문 수합·이행 회신·열린재정 ’26 결과, 카드 링크
 ② 열린재정 수록 중소기업지원사업평가 전체 사업: ’21~’25 중소기업지원사업평가 결과 + ’26 통합재정사업평가 중 평가유형에 '중소기업'이 포함된 사업
@@ -8,6 +10,10 @@ import sys, json, re, html, collections
 args = sys.argv[1:]
 y_from = args.pop(args.index('--from') + 1) if '--from' in args else '2020'
 if '--from' in args: args.remove('--from')
+supa = '--supabase' in args
+if supa: args.remove('--supabase')
+dump_body = args.pop(args.index('--dump-body') + 1) if '--dump-body' in args else None
+if '--dump-body' in args: args.remove('--dump-body')
 hist_path, fiscal_path, out = args[:3]
 H = json.load(open(hist_path, encoding='utf-8'))
 F = json.load(open(fiscal_path, encoding='utf-8'))
@@ -89,7 +95,14 @@ for (m, n), v in uni_rows:
 {''.join('<td>' + (''.join(chip(x) for x in v['years'].get(y, [])) or '<span class="chip g-none">·</span>') + '</td>' for y in UYEARS)}
 </tr>''')
 
-page = f'''<!doctype html>
+BOOT_SB = '''SB.ready().then(async user => {
+  const who = document.querySelector('.hero .who');
+  if(who){ const s = document.createElement('span'); s.textContent = user.email || ''; const b = document.createElement('button'); b.type = 'button'; b.textContent = '로그아웃'; b.onclick = () => SB.logout(); who.prepend(s); who.append(b); }
+  const r = await SB.rest('app_meta?key=eq.index_body&select=value');
+  if(!r.length) throw new Error('이 계정으로 읽을 수 있는 자료가 없습니다(구성원 이메일인지 확인)');
+  document.getElementById('idxbody').outerHTML = r[0].value; init();
+}).catch(e => { document.getElementById('idxbody').textContent = '자료를 불러오지 못했습니다: ' + (e && e.message || e); });'''
+HEAD = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2027년 성과평가 관리 · 전체 사업 목록</title>
 <style>
@@ -152,7 +165,8 @@ footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color
   <div class="railgrp" data-g="hist"><a class="ghead" data-view="hist" href="eval_history_card.html#p3612300-hist">평가이력카드</a></div>
 </nav>
 <div class="main">
-<div class="panel">
+'''
+BODY = f'''<div class="panel">
 <div class="head2"><div class="eyebrow">사업정보 › 전체 사업 목록 · 계속평가 사업 평가이력제(안)</div>
 <h1>전체 평가사업 목록<small>① 이력카드 수록 사업 {len(progs)}개(’{YEARS[0][2:]}~’{YEARS[-1][2:]} 저성과 이력) · ② 열린재정 수록 중소기업지원사업평가 전체 사업 {len(uni_rows)}개(’21~’26) · 사업명을 누르면 이력카드로 이동</small></h1></div>
 <div class="ctl">
@@ -181,8 +195,11 @@ footer{{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color
 <p class="note">열린재정 재정사업평가결과(openfiscaldata.go.kr, {esc(F['meta']['fetched_at'])} 수집) 중 중소기업지원사업평가 {len([r for r in F['rows'] if r['system']=='중소기업지원사업평가'])}행과 ’26년 통합재정사업평가 중소기업 유형 {len([r for r in F['rows'] if r['system']=='통합재정사업평가' and '중소기업' in (r['type'] or '')])}행을 소관·세부사업명으로 묶음. '개선'은 '개선필요'와 같은 등급. 한 연도에 복수 표기는 내역사업 또는 사업명 변경 전후 수록분. '카드' 표식은 ①의 사업과 결합된 행.</p>
 
 <div class="foot"><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</div>
-</div></div></div>
+'''
+TAIL = f'''</div></div></div>
+{'<script src="config.js"></script><script src="supa.js"></script>' if supa else ''}
 <script>
+function init(){{
 const q=document.getElementById('q'), m=document.getElementById('m'), oc=document.getElementById('onlycard'), cnt=document.getElementById('cnt');
 function norm(s){{return (s||'').toLowerCase().replace(/\\s/g,'');}}
 function apply(){{
@@ -200,6 +217,11 @@ document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>
   rows.sort((a,b)=>a.cells[idx].textContent.trim().localeCompare(b.cells[idx].textContent.trim(),'ko',{{numeric:true}})*(asc?1:-1));
   rows.forEach(r=>tb.appendChild(r));
 }}));
+}}
+{BOOT_SB if supa else 'init();'}
 </script></body></html>'''
+if dump_body:
+    open(dump_body, 'w', encoding='utf-8').write(BODY)
+page = HEAD + ('<div class="panel" id="idxbody">자료를 불러오는 중…</div>\n' if supa else BODY) + TAIL
 open(out, 'w', encoding='utf-8').write(page)
 print(out, len(page.encode()) // 1024, 'KB', '| 카드 수록', len(progs), '| 열린재정 중소기업 전체', len(uni_rows), '| 그중 카드 결합', sum(1 for (m, n), _ in uni_rows if (m, n) in link_of))

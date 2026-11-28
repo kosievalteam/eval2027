@@ -21,6 +21,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bor
 .hero h1{margin:0;font-size:40px;font-weight:900;letter-spacing:-.5px;line-height:1.1;background:linear-gradient(92deg,#00646e 0%,#00646e 30%,#00a56e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .hero .who{position:absolute;right:22px;top:14px;z-index:2;display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--ink-2);font-weight:700}
 .who a.guide{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:700;text-decoration:none;line-height:1.5}
+.who button{border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:5px 11px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.who button:hover{border-color:var(--teal);color:var(--teal-deep)}
 .who a.guide:hover{border-color:var(--teal);color:var(--teal-deep);text-decoration:none}
 @media (max-width:640px){.hero::before,.hero::after{display:none}.hero h1{font-size:26px}.hero .who{position:static;display:flex;justify-content:flex-end;margin:0 22px 10px}}
 .frame{max-width:1400px;width:100%;margin:0 auto;padding:18px 22px 40px;display:flex;gap:18px;align-items:flex-start}
@@ -2304,7 +2306,9 @@ footer{border-top:1px solid var(--line);padding-top:10px;font-size:11.5px;color:
 
 <div class="foot"><b>자료</b> ① (’19~’26년) 개선필요사업 등급추이 xlsx, (2026.10.12) 저성과 사업 개선사항 파악 수합본 hwp ② 열린재정 재정사업평가결과 API(POST /op/ko/br/selectPgrvRsltList.do). 생성 tools/build_index.py</div>
 </div></div></div>
+
 <script>
+function init(){
 const q=document.getElementById('q'), m=document.getElementById('m'), oc=document.getElementById('onlycard'), cnt=document.getElementById('cnt');
 function norm(s){return (s||'').toLowerCase().replace(/\s/g,'');}
 function apply(){
@@ -2322,4 +2326,6 @@ document.querySelectorAll('th').forEach((th,i)=>th.addEventListener('click',()=>
   rows.sort((a,b)=>a.cells[idx].textContent.trim().localeCompare(b.cells[idx].textContent.trim(),'ko',{numeric:true})*(asc?1:-1));
   rows.forEach(r=>tb.appendChild(r));
 }));
+}
+init();
 </script></body></html>
