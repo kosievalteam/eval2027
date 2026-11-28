@@ -1,11 +1,13 @@
 # 인수인계: 2027년 성과평가 관리 프로토타입 (평가이력카드)
 
-작성 2026.11.28 · 저장소 `kosievalteam/eval2027` · 작업 브랜치 `claude/dazzling-turing-8xd3k3` · 최종 커밋 430b9ef
+작성 2026.11.28 · 저장소 `kosievalteam/eval2027` · 작업 브랜치 `ccr-3b9372c9-dt5anv`(이전 `claude/dazzling-turing-8xd3k3`) · 산출물 기준 커밋 430b9ef
 
 □ 계속 평가 사업의 연도별 지적·개선 여부를 한 장으로 보여 주는 평가이력카드를 중심으로, 사업정보·사업평가(보고서 작성)·평가이력카드 3개 화면을 갖춘 웹 프로토타입이 완성되어 게시 중
 
 ○ 산출물 위치
- - 게시본: https://claude.ai/artifact/DHms3Cyx7zpSSF9EJEZYh9 (v10, 2026.11.27). 비공개이며 Share 메뉴로 평가위원에게 공유해야 열람·공동 편집 가능
+ - 게시본: https://claude.ai/artifact/WbQUCWX9rN9hpk3MeBY95r (v1, 2026.11.28 재게시, db·user 기능 선언). 비공개이며 Share 메뉴로 평가위원에게 공유해야 열람·공동 편집 가능
+  * 이전 게시본(DHms3Cyx7zpSSF9EJEZYh9, v10)은 현재 계정에서 열리지 않아 폐기. 내용은 같은 커밋(430b9ef)의 `card/eval_history_card.html`
+  * 게시본은 단일 파일이라 상단 '전체 사업 목록' 링크(index.html)는 저장소 사본(`card/`)에서만 동작
  - 저장소: `card/eval_history_card.html`(99개 사업 내장 단일 파일), `card/index.html`(전체 사업 목록), `card/examples/`(단일 사업 카드 2종)
  - 데이터: `data/history.json`(등급·지적·권고·이행조치 결합), `data/openfiscal_results.json`(열린재정 재정사업평가결과 7,086행), `data/openfiscal_budget.json`(예산 시계열·분류 코드·총괄표), `data/jobs_eval_2026.json`(’26 일자리사업평가 162건)
  - 설명서: `README.md`(구성·한계·재생성 명령·적용 례), 본 문서(인수인계)
