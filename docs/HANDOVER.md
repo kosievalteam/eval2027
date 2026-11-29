@@ -13,7 +13,9 @@
  - 설명서: `README.md`(구성·한계·재생성 명령·적용 례), 본 문서(인수인계)
 
  - Supabase 로그인 배포본: `site/`(자료 없음) + Supabase 프로젝트 eval2027(oiarkjdhzriqwehwsdqv). 자료 99개 사업·메타 7건 적재 완료(2026.11.28), 초안 표는 비어 있음. 구성·갱신 절차는 README 'Supabase 연동'
-  * 공개 웹: https://kosievalteam.github.io/eval2027-web/ (공개 저장소 `kosievalteam/eval2027-web`, `main` 브랜치, `site/` 내용만 복사). 로그인 화면 → 구성원만 자료 열람. 옛 주소(kosievalteam.github.io/eval2027)는 2026.11.28 내림
+  * 공개 웹(같은 저장소 `kosievalteam/eval2027-web` `main`을 두 곳이 배포): Vercel https://eval2027-web.vercel.app (Vercel 프로젝트 eval2027-web, 2026.11.29 eval2027 → eval2027-web으로 Git 연결 변경, 옛 eval2027.vercel.app 은 404) · GitHub Pages https://kosievalteam.github.io/eval2027-web/
+  * 이전 Vercel 배포(옛 브랜치, 자료 내장본)는 배포별 주소로 남을 수 있으므로 Vercel Deployments에서 삭제 필요
+  * eval2027-web 저장소에는 `site/` 내용만 복사. 두 주소 모두 로그인 화면 → 구성원만 자료 열람. 옛 주소(kosievalteam.github.io/eval2027)는 2026.11.28 내림
   * 화면을 고치면 `site/`를 다시 만든 뒤 eval2027-web 저장소에 복사해 푸시
 
 ○ 원본 자료(저장소 미포함, 사용자 보관)
