@@ -361,11 +361,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none} a.btn:hover{t
       <button class="listbtn" id="listbtn" type="button"><span class="ic">≡</span>전체 사업 목록</button>
       <label class="pick"><span class="pl">사업</span><select id="pick" aria-label="사업 선택"></select></label>
       <nav class="subnav" id="subnav" aria-label="화면 구성">
-        <button class="sec" data-view="info" data-sec="in-1"><span class="ic">1</span>기본 정보</button>
-        <button class="sec" data-view="info" data-sec="in-2"><span class="ic">2</span>사업 분류·예산</button>
-        <button class="sec" data-view="info" data-sec="in-3"><span class="ic">3</span>’27년 정부안 조치</button>
-        <button class="sec" data-view="info" data-sec="in-4"><span class="ic">4</span>사업 목적·내용</button>
-        <button class="sec" data-view="info" data-sec="dc-list"><span class="ic">5</span>기초자료 목록</button>
         <button class="sec" data-view="write" data-grp="mg"><span class="ic">1</span>평가보고서 입력</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-up"><span class="ic">2</span>평가보고서 제출</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-list"><span class="ic">3</span>제출 이력</button>
@@ -382,7 +377,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none} a.btn:hover{t
     <div class="content"><div class="wrap">
       <article class="view home" data-view="home" id="homeView"></article>
       <article class="sheet view" data-view="list" id="listView"></article>
-      <article class="sheet view" data-view="info" id="info"></article>
       <article class="sheet view" data-view="info" id="docs"></article>
       <article class="sheet view ev" data-view="write" id="write"></article>
       <article class="sheet view" data-view="report" id="report"></article>
@@ -483,89 +477,8 @@ function headHtml(p, eyebrow){
   </header>`;
 }
 
-// ===== 사업정보 =====
+// ===== 숫자 표시 =====
 const fmtN = v => (v===null||v===undefined||v==='') ? '-' : Number(v).toLocaleString('ko-KR');
-function budgetChart(series, years){
-  const vals = years.map(y => series[y]);
-  const max = Math.max(...vals.filter(v=>v!==null&&v!==undefined), 1);
-  const W=560, H=170, padL=8, padR=8, padT=22, padB=28, n=years.length, bw=(W-padL-padR)/n, bar=bw*0.58;
-  const ticks=[0,0.5,1].map(f=>Math.round(max*f));
-  let g=''; ticks.forEach(t=>{ const y=padT+(H-padT-padB)*(1-t/max); g+=`<line x1="${padL}" x2="${W-padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line-2)" stroke-width="1"/>`; });
-  let bars='';
-  years.forEach((y,i)=>{ const v=vals[i]; const x=padL+bw*i+(bw-bar)/2;
-    if(v===null||v===undefined||v===0){ bars+=`<rect x="${x.toFixed(1)}" y="${(H-padB-4).toFixed(1)}" width="${bar.toFixed(1)}" height="4" fill="var(--none)" rx="1"/><text x="${(x+bar/2).toFixed(1)}" y="${H-padB-9}" text-anchor="middle" font-size="9" fill="var(--ink-3)">미반영</text>`; }
-    else { const h=(H-padT-padB)*v/max, yy=H-padB-h; bars+=`<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${bar.toFixed(1)}" height="${h.toFixed(1)}" fill="${i===n-2?'var(--teal)':'var(--mid-soft)'}" stroke="${i===n-2?'var(--teal)':'var(--teal)'}" stroke-width="${i===n-2?0:1}" rx="2"/>
-      <text x="${(x+bar/2).toFixed(1)}" y="${(yy-5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${fmtN(v)}</text>`; }
-    bars+=`<text x="${(x+bar/2).toFixed(1)}" y="${H-padB+15}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">’${y.slice(2)}</text>`; });
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 예산">${g}${bars}</svg>`;
-}
-function renderInfo(p){
-  const lows = lowYears(p), I = p.info || null, BY = (D.budget_meta && D.budget_meta.years) || ['2019','2020','2021','2022','2023','2024','2025','2026','2027'];
-  const src = I && I.src, codes = I && I.codes, sm = I && I.summary, ser = I && I.series;
-  const f26 = (p.fiscal['2026']||[]).filter(r=>r.system==='통합재정사업평가');
-  // 2 사업 분류·예산
-  let clsHtml = src ? `<dl class="cls">
-      <div><dt>분야</dt><dd>${esc(src.field||'-')}<span class="cd">${esc(codes?codes.fld:'')}</span></dd></div>
-      <div><dt>부문</dt><dd>${esc(src.sector||'-')}<span class="cd">${esc(codes?codes.sect:'')}</span></dd></div>
-      <div><dt>프로그램</dt><dd>${esc(src.program||'-')}<span class="cd">${esc(codes?codes.pgm:'')}</span></dd></div>
-      <div><dt>단위사업</dt><dd>${esc(src.unit||'-')}<span class="cd">${esc(codes?codes.actv:'')}</span></dd></div>
-      <div><dt>세부사업</dt><dd>${esc(src.name||p.name)}<span class="cd">${esc(codes?codes.say:'')}${I.biz_id?' · 사업ID '+esc(I.biz_id):''}</span></dd></div>
-      <div><dt>회계·기금</dt><dd>${esc(((I.accounts&&I.accounts.length>1)?I.accounts:[src.account||'-']).join(' → '))}${I.rows>1?`<span class="cd">시계열 ${I.rows}행 합산(회계 변경·코드 재부여)</span>`:''}</dd></div></dl>`
-    : `<div class="empty">열린재정 예산 시계열에서 동일 세부사업명을 찾지 못함(사업명 변경·통폐합 또는 미수집).</div>`;
-  let budHtml = '';
-  if(ser){
-    const last = BY.filter(y=>ser[y]).slice(-1)[0], prev = BY.filter(y=>ser[y]).slice(-2)[0];
-    const chg = last && prev && ser[prev] ? ((ser[last]-ser[prev])/ser[prev]*100) : null;
-    const sumRows = sm ? `<table><thead><tr><th>구분</th>${Object.keys(sm.settled).map(y=>`<th style="text-align:right">’${y.slice(2)} 결산</th>`).join('')}${Object.keys(sm.budget).map(y=>`<th style="text-align:right">’${y.slice(2)} 본예산</th><th style="text-align:right">’${y.slice(2)} 추경</th>`).join('')}<th style="text-align:right">증감률</th></tr></thead>
-      <tbody><tr><td>${esc(sm.name)}</td>${Object.values(sm.settled).map(v=>`<td>${fmtN(v)}</td>`).join('')}${Object.keys(sm.budget).map(y=>`<td>${fmtN(sm.budget[y])}</td><td>${fmtN(sm.supp[y])}</td>`).join('')}<td>${sm.growth===null?'-':sm.growth+'%'}</td></tr></tbody></table>` : '<div class="empty">예산 총괄표 없음</div>';
-    budHtml = `<div class="bud"><div class="chart">${budgetChart(ser, BY)}<div class="cap">열린재정 재정사업별 예산 시계열(백만원) · ${last?`최근 ’${last.slice(2)} ${fmtN(ser[last])}백만원`:''}${chg!==null?` (전년 대비 ${chg>=0?'+':''}${chg.toFixed(1)}%)`:''}${ser['2027']?'':' · ’27은 국회 확정 전으로 미반영'}</div></div>
-      <div class="sum"><table><thead><tr><th>예산 총괄표</th><th style="text-align:right">백만원</th></tr></thead><tbody>
-        ${sm?Object.keys(sm.settled).map(y=>`<tr><td>’${y.slice(2)}년 결산</td><td>${fmtN(sm.settled[y])}</td></tr>`).join('')+Object.keys(sm.budget).map(y=>`<tr><td>’${y.slice(2)}년 본예산 / 추경</td><td>${fmtN(sm.budget[y])} / ${fmtN(sm.supp[y])}</td></tr>`).join('')+`<tr><td>증감률 · 사업구조 변경</td><td>${sm.growth===null?'-':sm.growth+'%'} · ${esc(sm.structure||'-')}</td></tr>`:'<tr><td colspan="2">총괄표 없음</td></tr>'}
-      </tbody></table></div></div>
-      <p class="note">시계열은 열린재정 ‘재정사업별 예산 시계열’, 총괄표는 ‘재정사업별 설명자료’ 세부사업정보의 값으로 기준 시점(본예산·수정예산)이 달라 같은 연도의 금액이 다를 수 있음.</p>`;
-  } else budHtml = '';
-  // 3 ’27년 정부안 조치(부처 회신)
-  const B = p.budget||[], A = p.abolished||[];
-  let govHtml = '';
-  if(B.length||A.length){
-    const rows = B.map(b=>`<tr><td class="l"><b>${esc(b.sub||'-')}</b>${b.years?`<br><span class="sub">’${String(b.years).slice(2)} 평가분</span>`:''}</td><td class="r">${esc(b.b26||'-')}</td><td class="r ${(parseFloat(String(b.b27).replace(/,/g,''))>parseFloat(String(b.b26).replace(/,/g,'')))?'up':''}">${esc(b.b27||'-')}</td><td class="l t">${(b.reason||[]).map(esc).join('<br>')}${(b.items||[]).map(esc).join('<br>')}</td></tr>`).join('')
-      + A.map(a=>`<tr><td class="l"><b>${esc(a.sub||'-')}</b>${a.years?`<br><span class="sub">’${String(a.years).slice(2)} 평가분</span>`:''}</td><td class="r">${esc(a.b26||'-')}</td><td class="r cut">${esc((a.status||[]).join(' · ')||'폐지')}</td><td class="l t">${(a.items||[]).map(esc).join('<br>')}</td></tr>`).join('');
-    govHtml = `<div class="bt" style="padding:0"><table><thead><tr><th class="n">내역사업</th><th>’26 예산(백만원)</th><th>’27 정부안</th><th class="t">조치 내용·사유</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="note">${esc(mnS(p.ministry))} 회신(’26.9.28): 성과평가 결과를 반영한 ’27년 정부안의 내역사업별 증액·동액·폐지 현황.</p>`;
-  } else govHtml = `<div class="empty">${mnS(p.ministry)==='중소벤처기업부' ? '중기부 회신(’26.9.28)에 이 사업의 ’27년 정부안 내역사업 조치가 없음.' : '부처 회신 미수합. 성과평가 결과의 ’27년 예산 반영 내역은 부처 회신 수합 후 표시.'}</div>`;
-  // 4 사업 목적·내용
-  const descHtml = `<div class="todo"><b>설명자료 원문 입력 대기</b>
-      <ul><li>사업 목적·내용, 내역사업 구성과 지원 대상·방식</li><li>추진체계(주관부처·전문기관), 법적 근거·국정과제·상위계획</li><li>성과지표와 목표·실적 추이</li></ul>
-      <p style="margin:4px 0 0"><a href="#p${p.id}-info" data-jump="dc-list">아래 5절 기초자료의 <span id="in4-docs">예산설명서</span> 보기 →</a></p>
-      <span class="note">열린재정 세부사업정보 화면은 분류 코드와 예산 총괄표만 제공하고, 설명자료 원문(PDF)은 연도별 일괄 파일로만 내려받을 수 있음${I&&I.file?` (세부사업 파일명 ${esc(I.file)})`:''}. 부처 사업설명자료 PDF를 CSV DB(세부사업·내역사업·예산집행·성과지표)로 정형화하면 이 칸에 자동 반영.</span></div>`;
-  document.getElementById('info').innerHTML = headHtml(p, '평가기초자료') + `
-  <section>
-    <h2 id="in-1"><span class="n">1</span>기본 정보<span class="hint">등급추이 xlsx · 열린재정 평가결과</span></h2>
-    <dl class="meta">
-      <div><dt>소관 부처</dt><dd>${esc(p.ministry)}</dd></div>
-      <div><dt>회계·기금</dt><dd>${esc(p.fund)}</dd></div>
-      <div><dt>사업 기간</dt><dd class="mono">${esc(p.start||'-')} ~ ${esc(p.end||'-')}</dd></div>
-      <div><dt>예산서 코드</dt><dd class="mono">${esc(p.budget_code||'-')}</dd></div>
-      <div><dt>세부사업 ID</dt><dd class="mono">${esc(p.id)}</dd></div>
-      <div><dt>현행 평가 분야</dt><dd>${esc([...YEARS].reverse().map(y=>p.field[y]).find(Boolean)||'-')}</dd></div>
-      <div><dt>최근 등급</dt><dd>${chip([...YEARS].reverse().map(y=>p.grade[y]).find(Boolean))} <span class="note">저성과 ${lows.length}회${lows.length?` (${lows.join('·')})`:''}</span></dd></div>
-      <div><dt>’26 통합재정사업평가</dt><dd>${f26.length ? f26.map(r=>`<span class="chip ${fisClass(r.result)}">${esc(r.result)}</span> <span class="note">${esc(r.type&&r.type!=='-'?r.type:'')}</span>`).join(' ') : '<span class="note">미수록</span>'}</dd></div>
-    </dl>
-  </section>
-  <section>
-    <h2 id="in-2"><span class="n">2</span>사업 분류·예산<span class="hint">열린재정 재정사업별 설명자료·예산 시계열${D.budget_meta?` · ${esc(D.budget_meta.fetched_at)} 수집`:''}</span></h2>
-    ${clsHtml}
-    ${budHtml}
-  </section>
-  <section>
-    <h2 id="in-3"><span class="n">3</span>’27년 정부안 조치<span class="hint">성과평가 결과의 예산 반영 · 부처 회신</span></h2>
-    ${govHtml}
-  </section>
-  <section>
-    <h2 id="in-4"><span class="n">4</span>사업 목적·내용<span class="hint">사업설명자료</span></h2>
-    ${descHtml}
-  </section>`;
-}
 
 // ===== 공유 저장소: 기초자료(materials)·평가보고서(reports) 등록 정보 + 업로드 파일(assets) =====
 // 파일 본문은 업로드 저장소(assets, 파일당 20MB), 등록 정보는 공유 데이터 저장소(db) 컬렉션에 한 건씩 둔다.
@@ -746,7 +659,6 @@ function refresh(){
   const k=[CUR,LINKED,CAN_WRITE,!!ASSETS,CAN_ADMIN,CONN].join('|');
   if(k!==FORM_KEY){ FORM_KEY=k; renderDocForm(p); renderRepForm(p); }
   renderDocList(p); renderRepList(p);
-  const n=document.getElementById('in4-docs'); if(n){ const c=rowsOf(MATS,p.id).filter(r=>tOf(r)==='예산설명서').length; n.textContent = LINKED ? `예산설명서 ${c}건` : '예산설명서'; }
 }
 function fileActs(r){
   let a='';
@@ -760,9 +672,9 @@ const delBtn = (k, r) => canDel(r) ? `<button class="btn sm warn" type="button" 
 // ===== 기초자료 =====
 let DC_TYPE='전체';
 function renderDocs(p){
-  document.getElementById('docs').innerHTML = `
+  document.getElementById('docs').innerHTML = headHtml(p, '평가기초자료') + `
   <section>
-    <h2 id="dc-list"><span class="n">5</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료 · 대면평가 추가 제출자료</span></h2>
+    <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료 · 대면평가 추가 제출자료</span></h2>
     <div class="typebar" id="dc-types"></div>
     <div id="dc-body"></div>
     <p class="note">기초자료는 정책평가팀이 일괄 등록합니다.</p>
@@ -1715,7 +1627,7 @@ function setView(v, sec){
   REQ = {v, sec};
   if((SCOPED.has(v) && noAccess()) || (v==='admin' && ROLE.role==='loading')){ v='join'; sec=null; }   // 권한 없음·확인 중 → 가입 안내
   VIEW = v;
-  document.querySelector('.topnav .row2').hidden = GLOBAL_VIEWS.has(v);   // 사업 선택 줄은 사업 화면에서만
+  document.querySelector('.topnav .row2').hidden = GLOBAL_VIEWS.has(v) || v==='info';   // 평가기초자료는 절 이동이 없어 줄 전체를 숨김
   document.getElementById('listbtn').hidden = document.querySelector('.topnav .row2 .pick').hidden = (v!=='hist');   // 전체 사업 목록·사업 선택은 평가이력에서만
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view!==v; });
   document.querySelectorAll('#nav .top').forEach(b => b.classList.toggle('on', b.dataset.view===v || (!!GRP[v] && b.dataset.grp===GRP[v])));
@@ -1729,7 +1641,6 @@ function setView(v, sec){
 }
 document.getElementById('nav').addEventListener('click', e => { const b=e.target.closest('button[data-view]'); if(b) setView(b.dataset.view); });
 document.getElementById('subnav').addEventListener('click', e => { const b=e.target.closest('button[data-view]'); if(b) setView(b.dataset.view, b.dataset.sec); });
-document.getElementById('info').addEventListener('click', e => { const a=e.target.closest('[data-jump]'); if(a){ e.preventDefault(); setView('info', a.dataset.jump); } });
 document.getElementById('listbtn').addEventListener('click', () => { setLS({}); setView('list'); });   // ‘전체’ 목록: 필터 초기화
 
 const SAMPLE = D.programs.some(x=>x.id==='3612300') ? '3612300' : (D.programs[0] && D.programs[0].id); // 기본: 중소벤처기업부 마케팅지원사업
@@ -1747,11 +1658,11 @@ function show(id, view, sec){
   IN_SHOW=true;
   try{
     if(!p){   // 열람 가능한 사업 없음: 사업 화면을 비움
-      CUR=null; for(const i of ['info','card','docs','write','report']) document.getElementById(i).innerHTML='';
+      CUR=null; for(const i of ['card','docs','write','report']) document.getElementById(i).innerHTML='';
       crumb.textContent=''; refresh();
     } else {
       CUR = p.id;
-      renderInfo(p); render(p); renderDocs(p); renderWrite(p); renderReport(p); refresh();
+      render(p); renderDocs(p); renderWrite(p); renderReport(p); refresh();
       sel.value = p.id;
       crumb.innerHTML = `${esc(mnS(p.ministry))} · ${esc(fieldOf(p)||'분야 미지정')} · ${esc(p.id)} · <span id="vt">${VIEWS[VIEW]}</span>`;
     }
