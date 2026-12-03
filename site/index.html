@@ -466,7 +466,7 @@ const fmtN = v => (v===null||v===undefined||v==='') ? '-' : Number(v).toLocaleSt
 // ===== 공유 저장소: 기초자료(materials)·평가보고서(reports) 등록 정보 + 업로드 파일(assets) =====
 // 파일 본문은 업로드 저장소(assets, 파일당 20MB), 등록 정보는 공유 데이터 저장소(db) 컬렉션에 한 건씩 둔다.
 // 업로드 저장소는 HWP·HWPX·오피스 파일을 받지 않으므로 PDF로 변환해 올린다.
-const DOC_TYPES = ['지난 평가보고서','타 평가보고서','예산설명서','국회자료','언론보도자료','대면평가 추가 제출자료','기타'];
+const DOC_TYPES = ['기초자료보고서','지난 평가보고서','타 평가보고서','예산설명서','국회자료','언론보도자료','대면평가 추가 제출자료','기타'];
 const PAST_YEARS = ['2026','2025','2024'];                 // 지난 평가보고서: 최근 3개년 평가분
 const REPORT_YEAR = '2027';                                   // 평가연도(’26년 실적)
 const RP_YEARS = ['2027','2026','2025','2024','2023','2022','2021','2020'];
@@ -658,7 +658,7 @@ function renderDocs(p){
   document.getElementById('docs').innerHTML = `
   <div class="fbar dc-pick" id="dc-pick"></div>
   <section>
-    <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료</span></h2>
+    <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">기초자료보고서 · 지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료</span></h2>
     <div class="typebar" id="dc-types"></div>
     <div id="dc-body"></div>
   </section>
@@ -1297,6 +1297,7 @@ function guessProgram(name){
 }
 function guessType(n){
   if(/대면/.test(n)) return '대면평가 추가 제출자료';
+  if(/기초자료|기초조사/.test(n)) return '기초자료보고서';
   if(/예산/.test(n)) return '예산설명서';
   if(/국회|국정감사|국감|예결|상임위/.test(n)) return '국회자료';
   if(/언론|보도|기사|뉴스/.test(n)) return '언론보도자료';
