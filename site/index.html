@@ -672,7 +672,7 @@ const delBtn = (k, r) => canDel(r) ? `<button class="btn sm warn" type="button" 
 // ===== 기초자료 =====
 let DC_TYPE='전체';
 function renderDocs(p){
-  document.getElementById('docs').innerHTML = headHtml(p, '평가기초자료') + `
+  document.getElementById('docs').innerHTML = `
   <section>
     <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료 · 대면평가 추가 제출자료</span></h2>
     <div class="typebar" id="dc-types"></div>
