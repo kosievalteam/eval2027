@@ -301,6 +301,9 @@ a.brand{color:var(--ink);text-decoration:none} a.brand:hover{text-decoration:non
 .lt.bulk select,.lt.bulk input{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet);color:var(--ink);width:100%;min-width:0}
 .lt.bulk td:nth-child(2){min-width:14em} .lt.bulk td:nth-child(3){min-width:11em} .lt.bulk td:nth-child(4){min-width:7.4em} .lt.bulk td:nth-child(5){min-width:13em} .lt.bulk td.fn{max-width:16em;overflow-wrap:anywhere;font-weight:700}
 .lt.bulk tr.ok{background:var(--ok-soft)}
+.dc-pick{align-items:flex-end;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--line-2)}
+.dc-pick label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink-2);min-width:0}
+.dc-pick label.grow{flex:1 1 320px} .dc-pick select{font-weight:700}
 /* ---- 전체 사업 목록 버튼·목록 화면 */
 .listbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--teal-deep);background:var(--sheet);border:1px solid var(--line);border-radius:var(--pill);padding:5px 12px;cursor:pointer;white-space:nowrap;flex:none}
 .listbtn:hover{background:var(--teal-soft)} .listbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)} .listbtn .ic{font-weight:800}
@@ -361,6 +364,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none} a.btn:hover{t
       <button class="listbtn" id="listbtn" type="button"><span class="ic">≡</span>전체 사업 목록</button>
       <label class="pick"><span class="pl">사업</span><select id="pick" aria-label="사업 선택"></select></label>
       <nav class="subnav" id="subnav" aria-label="화면 구성">
+        <button class="sec" data-view="info" data-sec="dc-list"><span class="ic">1</span>기초자료 목록</button>
+        <button class="sec" data-view="info" data-sec="dc-f2f"><span class="ic">2</span>대면평가 추가 제출자료</button>
         <button class="sec" data-view="write" data-grp="mg"><span class="ic">1</span>평가보고서 입력</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-up"><span class="ic">2</span>평가보고서 제출</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-list"><span class="ic">3</span>제출 이력</button>
@@ -658,7 +663,7 @@ function refresh(){
   const p=D.programs.find(x=>x.id===CUR); if(!p) return;
   const k=[CUR,LINKED,CAN_WRITE,!!ASSETS,CAN_ADMIN,CONN].join('|');
   if(k!==FORM_KEY){ FORM_KEY=k; renderDocForm(p); renderRepForm(p); }
-  renderDocList(p); renderRepList(p);
+  renderDocList(p); renderRepList(p); renderDocPick(p);
 }
 function fileActs(r){
   let a='';
@@ -673,30 +678,64 @@ const delBtn = (k, r) => canDel(r) ? `<button class="btn sm warn" type="button" 
 let DC_TYPE='전체';
 function renderDocs(p){
   document.getElementById('docs').innerHTML = `
+  <div class="fbar dc-pick" id="dc-pick"></div>
   <section>
-    <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료 · 대면평가 추가 제출자료</span></h2>
+    <h2 id="dc-list"><span class="n">1</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료</span></h2>
     <div class="typebar" id="dc-types"></div>
     <div id="dc-body"></div>
-    <p class="note">기초자료는 정책평가팀이 일괄 등록합니다.</p>
+  </section>
+  <section>
+    <h2 id="dc-f2f"><span class="n">2</span>대면평가 추가 제출자료<span class="hint">대면평가 때 부처가 추가로 낸 자료</span></h2>
+    <div id="dc-f2f-body"></div>
+    <p class="note">기초자료와 대면평가 추가 제출자료는 정책평가팀이 일괄 등록합니다.</p>
   </section>`;
+  DC_PICK_KEY=''; renderDocPick(p);
   FORM_KEY='';
 }
+// 평가분야 → 평가사업 선택(평가위원은 소관 분야·사업만)
+let DC_FIELD=null, DC_PICK_KEY='';           // DC_FIELD: null = 지금 사업의 분야를 따름, '' = 전체 분야
+function renderDocPick(p){
+  const el=document.getElementById('dc-pick'); if(!el || !p) return;
+  const P=scopedPrograms();
+  let f = DC_FIELD===null ? (fieldOf(p)||'-') : DC_FIELD;
+  const inF = q => f==='' || (f==='-' ? !fieldOf(q) : fieldOf(q)===f);
+  if(!inF(p)){ DC_FIELD=null; f=fieldOf(p)||'-'; }          // 다른 경로로 들어온 사업이면 그 사업의 분야로
+  const k=JSON.stringify([p.id, f, P.length, SETTINGS.map]); if(k===DC_PICK_KEY) return; DC_PICK_KEY=k;
+  const fields=FIELDS.filter(x=>P.some(q=>fieldOf(q)===x)), un=P.some(q=>!fieldOf(q));
+  let opts='';
+  for(const [m, ps] of groups){ const list=ps.filter(q=>isAllowed(q.id) && inF(q)); if(list.length) opts+=`<optgroup label="${esc(m)}">${list.map(q=>`<option value="${esc(q.id)}"${q.id===p.id?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`; }
+  el.innerHTML = `<label><span>평가분야</span><select id="dc-field" aria-label="평가분야">
+      ${fields.length>1||un?`<option value=""${f===''?' selected':''}>전체 분야</option>`:''}${fields.map(x=>`<option value="${esc(x)}"${x===f?' selected':''}>${esc(x)}</option>`).join('')}${un?`<option value="-"${f==='-'?' selected':''}>분야 미지정</option>`:''}</select></label>
+    <label class="grow"><span>평가사업</span><select id="dc-prog" aria-label="평가사업">${opts}</select></label>`;
+}
+document.getElementById('docs').addEventListener('change', e => {
+  if(e.target.id==='dc-field'){
+    DC_FIELD=e.target.value; const cur=D.programs.find(x=>x.id===CUR);
+    const inF = q => DC_FIELD==='' || (DC_FIELD==='-' ? !fieldOf(q) : fieldOf(q)===DC_FIELD);
+    if(cur && inF(cur)){ DC_PICK_KEY=''; renderDocPick(cur); return; }
+    const first=sorted.find(q=>isAllowed(q.id) && inF(q)); if(first) show(first.id, 'info');
+  } else if(e.target.id==='dc-prog' && e.target.value){ show(e.target.value, 'info'); }
+});
 function docItem(r){
   const meta=[r.year?`’${String(r.year).slice(2)}년`:'', r.source, r.date, r.fileName?`${r.fileName} ${fmtB(r.size)}`:(isHttps(r.url)?'링크':''), `등록 ${who(r.uploadedBy)} ${fmtT(r.uploadedAt)}`].filter(Boolean).map(esc).join(' · ');
   return `<div class="fi"><div><div class="t">${esc(r.title||'(제목 없음)')}</div><div class="m">${meta}</div>${r.memo?`<div class="memo">${esc(r.memo)}</div>`:''}</div>
     <div class="acts">${fileActs(r)}${delBtn('m', r)}</div></div>`;
 }
+const F2F='대면평가 추가 제출자료';
+const MAIN_TYPES = DOC_TYPES.filter(t=>t!==F2F);          // 1절: 기초자료 목록, 2절: 대면평가 추가 제출자료
+const byNew = (a,b)=> String(b.year||'').localeCompare(String(a.year||'')) || String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||''));
 function renderDocList(p){
-  const types=document.getElementById('dc-types'), body=document.getElementById('dc-body'); if(!types||!body) return;
-  const R=rowsOf(MATS,p.id);
-  types.innerHTML = ['전체',...DOC_TYPES].map(t=>`<button type="button" data-t="${esc(t)}" class="${t===DC_TYPE?'on':''}">${esc(t)} ${LINKED?(t==='전체'?R.length:R.filter(r=>tOf(r)===t).length):''}</button>`).join('');
-  if(!LINKED){ body.innerHTML = connNote(); return; }
+  const types=document.getElementById('dc-types'), body=document.getElementById('dc-body'), f2f=document.getElementById('dc-f2f-body'); if(!types||!body) return;
+  const R=rowsOf(MATS,p.id), M=R.filter(r=>tOf(r)!==F2F), F=R.filter(r=>tOf(r)===F2F).sort(byNew);
+  types.innerHTML = ['전체',...MAIN_TYPES].map(t=>`<button type="button" data-t="${esc(t)}" class="${t===DC_TYPE?'on':''}">${esc(t)} ${LINKED?(t==='전체'?M.length:M.filter(r=>tOf(r)===t).length):''}</button>`).join('');
+  if(!LINKED){ body.innerHTML = connNote(); if(f2f) f2f.innerHTML=''; return; }
   let h='';
-  for(const t of DOC_TYPES.filter(t => DC_TYPE==='전체' || t===DC_TYPE)){
-    const items=R.filter(r=>tOf(r)===t).sort((a,b)=> String(b.year||'').localeCompare(String(a.year||'')) || String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||'')));
+  for(const t of MAIN_TYPES.filter(t => DC_TYPE==='전체' || t===DC_TYPE)){
+    const items=M.filter(r=>tOf(r)===t).sort(byNew);
     if(items.length) h+=`<div class="files"><div class="gh">${esc(t)}<span class="note">${items.length}건</span></div>${items.map(docItem).join('')}</div>`;
   }
-  body.innerHTML = h || `<div class="empty">${DC_TYPE==='전체' ? '이 사업에 등록된 기초자료가 없습니다.' : esc(DC_TYPE)+' 자료가 없습니다.'}${DC_TYPE==='전체' ? ' 정책평가팀이 일괄 등록하면 여기에 표시됩니다.' : ''}</div>`;
+  body.innerHTML = h || `<div class="empty">${DC_TYPE==='전체' ? '이 사업에 등록된 기초자료가 없습니다. 정책평가팀이 일괄 등록하면 여기에 표시됩니다.' : esc(DC_TYPE)+' 자료가 없습니다.'}</div>`;
+  if(f2f) f2f.innerHTML = F.length ? `<div class="files">${F.map(docItem).join('')}</div>` : '<div class="empty">이 사업의 대면평가 추가 제출자료가 없습니다.</div>';
 }
 function renderDocForm(p){
   const el=document.getElementById('dc-form'); if(!el) return;
@@ -952,13 +991,9 @@ function repItem(r, n){
 function renderRepList(p){
   const body=document.getElementById('rp-body'); if(!body) return;
   if(!LINKED){ body.innerHTML = connNote(); return; }
-  const R=rowsOf(REPS,p.id);
-  const years=[...new Set([REPORT_YEAR, ...R.map(r=>String(r.year))])].filter(y=>/^\d{4}$/.test(y)).sort().reverse();
-  body.innerHTML = years.map(y => {
-    const items=R.filter(r=>String(r.year)===y).sort((a,b)=> String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||'')));
-    return `<div class="pair"><div class="yr"><span class="mono">${y}</span>${y in p.grade?' '+chip(p.grade[y]):''} <span>${+y-1}년 실적 평가 · ${items.length}회 제출</span><span class="st">${stBadge(repStatus(p.id,y))}</span></div>
-      ${items.length ? items.map(r=>repItem(r, seqOf(R, r))).join('') : `<div class="fi"><div class="m">제출된 보고서가 없습니다.</div></div>`}</div>`;
-  }).join('') + `<p class="note">최근 제출이 위에 옴. 차수는 같은 연도 안의 제출 순서이며, 최종본을 바꾸면 이전 최종본은 이력으로 남음.</p>`;
+  const R=rowsOf(REPS,p.id), items=[...R].sort((a,b)=> String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||'')));
+  body.innerHTML = (items.length ? `<div class="files">${items.map(r=>repItem(r, seqOf(R, r))).join('')}</div>` : '<div class="empty">제출된 보고서가 없습니다.</div>')
+    + `<p class="note">최근 제출이 위에 옴. 최종본을 바꾸면 이전 최종본은 이력으로 남음.</p>`;
 }
 function renderRepForm(p){
   const el=document.getElementById('rp-form'); if(!el) return;
@@ -966,10 +1001,8 @@ function renderRepForm(p){
   if(!canLink()){ el.innerHTML = '<div class="empty">읽기 전용 계정입니다. 보고서를 제출하려면 Contributor 이상 권한이 필요합니다.</div>'; return; }
   if(!ASSETS){ el.innerHTML = '<div class="empty">이 계정은 파일 업로드 권한이 없습니다. 평가보고서 입력(웹 작성)으로 제출하거나 파일을 정책평가팀에 보내 주세요.</div>'; return; }
   el.innerHTML = `<form class="up" id="rp-f" autocomplete="off">
-    <label>평가연도<select name="year">${RP_YEARS.map(y=>`<option value="${y}">${y} (’${String(+y-1).slice(2)} 실적)</option>`).join('')}</select></label>
-    <label>작성자<input name="author" maxlength="60" placeholder="평가위원 이름"></label>
     <label class="w2">파일(${SUPA?'PDF·HWP·HWPX·DOCX':'PDF'})<input type="file" name="file" accept="${SUPA?'.pdf,.hwp,.hwpx,.doc,.docx':'.pdf,application/pdf'}"></label>
-    <label class="w4">제출 메모(선택)<input name="memo" maxlength="500" placeholder="예) 정책평가팀 검토 의견 반영본"></label>
+    <label class="w2">제출 메모(선택)<input name="memo" maxlength="500" placeholder="예) 정책평가팀 검토 의견 반영본"></label>
     <div class="w4 ev-actions"><button class="btn pri" type="submit">제출</button><span class="note">같은 연도에 다시 제출하면 다음 차수로 쌓이고 이전 제출본은 남습니다.</span><span class="st" id="rp-st" role="status"></span></div>
   </form>`;
 }
@@ -983,7 +1016,7 @@ async function submitRep(f){
   try{
     const asset=await uploadFile(file, chk, st); if(!asset) return;
     st('제출 정보 저장 중…');
-    const row={programId:pid, year:v('year').value, kind:'file', author:v('author').value.trim(), memo:v('memo').value.trim(), final:false, finalBy:null, finalAt:null,
+    const row={programId:pid, year:REPORT_YEAR, kind:'file', author:'', memo:v('memo').value.trim(), final:false, finalBy:null, finalAt:null,
       assetId:asset.id, fileName:file.name, size:asset.sizeBytes, contentType:asset.contentType, uploadedBy:(ME&&ME.id)||null, uploadedAt:new Date().toISOString()};
     if(SUPA){
       try{ await sbPost('reports', {program_id:pid, year:row.year, kind:'file', author:row.author||null, memo:row.memo||null, file_path:asset.id, file_name:file.name, file_size:asset.sizeBytes, content_type:asset.contentType});
@@ -1627,7 +1660,7 @@ function setView(v, sec){
   REQ = {v, sec};
   if((SCOPED.has(v) && noAccess()) || (v==='admin' && ROLE.role==='loading')){ v='join'; sec=null; }   // 권한 없음·확인 중 → 가입 안내
   VIEW = v;
-  document.querySelector('.topnav .row2').hidden = GLOBAL_VIEWS.has(v) || v==='info';   // 평가기초자료는 절 이동이 없어 줄 전체를 숨김
+  document.querySelector('.topnav .row2').hidden = GLOBAL_VIEWS.has(v);   // 사업 선택 줄은 사업 화면에서만
   document.getElementById('listbtn').hidden = document.querySelector('.topnav .row2 .pick').hidden = (v!=='hist');   // 전체 사업 목록·사업 선택은 평가이력에서만
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view!==v; });
   document.querySelectorAll('#nav .top').forEach(b => b.classList.toggle('on', b.dataset.view===v || (!!GRP[v] && b.dataset.grp===GRP[v])));
