@@ -294,6 +294,13 @@ a.brand{color:var(--ink);text-decoration:none} a.brand:hover{text-decoration:non
 .sf-t{font-size:11.5px;color:var(--ink-3)}
 @media print{.sitefoot{display:none}}
 .brand img.mark.sym{background:none;border-radius:0;width:34px;height:34px;display:block}
+/* ---- 기초자료 일괄 등록 */
+.drop{border:2px dashed var(--line);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--head)}
+.drop.on{border-color:var(--teal);background:var(--teal-soft)} .drop label.btn{cursor:pointer}
+.lt.bulk table{min-width:980px} .lt.bulk td{white-space:normal;vertical-align:top} .lt.bulk tbody tr{cursor:default}
+.lt.bulk select,.lt.bulk input{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--sheet);color:var(--ink);width:100%;min-width:0}
+.lt.bulk td:nth-child(2){min-width:14em} .lt.bulk td:nth-child(3){min-width:11em} .lt.bulk td:nth-child(4){min-width:7.4em} .lt.bulk td:nth-child(5){min-width:13em} .lt.bulk td.fn{max-width:16em;overflow-wrap:anywhere;font-weight:700}
+.lt.bulk tr.ok{background:var(--ok-soft)}
 /* ---- 전체 사업 목록 버튼·목록 화면 */
 .listbtn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:700;color:var(--teal-deep);background:var(--sheet);border:1px solid var(--line);border-radius:var(--pill);padding:5px 12px;cursor:pointer;white-space:nowrap;flex:none}
 .listbtn:hover{background:var(--teal-soft)} .listbtn.on{background:var(--teal);color:#fff;border-color:var(--teal)} .listbtn .ic{font-weight:800}
@@ -1345,20 +1352,22 @@ function renderAdmin(){
       <div class="acts"><button class="btn sm pri" type="button" data-act="approve">${ap&&ap.status==='approved'?'분야 반영':'승인'}</button>${ap&&ap.status==='approved'?'<button class="btn sm warn" type="button" data-act="revoke">승인 취소</button>':'<button class="btn sm warn" type="button" data-act="reject">반려</button>'}</div></div>`; };
   const progs=D.programs.filter(p=>!AD_UNASSIGNED || !fieldOf(p)).sort((a,b)=> (fieldOf(a)||'').localeCompare(fieldOf(b)||'','ko') || a.name.localeCompare(b.name,'ko'));
   const rawLatest = p => { const f=p.field||{}; for(const y of Object.keys(f).sort().reverse()) if(f[y]) return `${f[y]} (’${y.slice(2)})`; return '-'; };
-  el.innerHTML = `<header class="head"><div><div class="eyebrow">정책평가팀 전용</div><h1>회원·분야 관리<small>평가분야별 가입 허용, 평가위원 가입 승인, 사업별 평가분야 지정</small></h1></div>
+  el.innerHTML = `<header class="head"><div><div class="eyebrow">정책평가팀 전용</div><h1>회원·분야 관리<small>기초자료 일괄 등록, 평가분야별 가입 허용, 평가위원 가입 승인, 사업별 평가분야 지정</small></h1></div>
       <div class="stamp">평가위원 ${appr.length}명 승인<b>신청 ${APPS.filter(a=>['대기','재신청','변경 신청'].includes(appStatus(a)[0])).length}건 처리 대기</b>분야 미지정 사업 ${cnt['미지정']||0}개</div></header>
-    <section><h2 id="ad-fields"><span class="n">1</span>평가분야 설정<span class="hint">가입 중지한 분야는 새 가입 신청에서 고를 수 없음(기존 위원은 그대로 이용)</span></h2>
+    <section><h2 id="ad-bulk-h"><span class="n">1</span>기초자료 일괄 등록<span class="hint">등록한 자료는 평가기초자료 › 기초자료 목록에 바로 표시</span></h2><div id="ad-bulk"></div></section>
+    <section><h2 id="ad-fields"><span class="n">2</span>평가분야 설정<span class="hint">가입 중지한 분야는 새 가입 신청에서 고를 수 없음(기존 위원은 그대로 이용)</span></h2>
       <div class="bt" style="padding:0"><table><thead><tr><th class="n">평가분야</th><th>배정 사업</th><th>승인 위원</th><th>처리 대기</th><th>상태</th><th></th></tr></thead><tbody>${fieldRows}</tbody></table></div></section>
-    <section><h2 id="ad-apps"><span class="n">2</span>가입 신청·승인<span class="hint">분야를 고친 뒤 승인하면 고친 분야로 승인됨</span></h2>
+    <section><h2 id="ad-apps"><span class="n">3</span>가입 신청·승인<span class="hint">분야를 고친 뒤 승인하면 고친 분야로 승인됨</span></h2>
       <div class="files" id="ad-applist">${apps.length?apps.map(appRow).join(''):'<div class="fi"><div class="m">가입 신청이 없습니다.</div></div>'}</div></section>
-    <section><h2 id="ad-progs"><span class="n">3</span>사업별 평가분야 지정<span class="hint">최근 평가 분야가 8개 분야에 없는 사업(인프라·경영판로·소상공인 등)은 미지정</span></h2>
+    <section><h2 id="ad-progs"><span class="n">4</span>사업별 평가분야 지정<span class="hint">최근 평가 분야가 8개 분야에 없는 사업(인프라·경영판로·소상공인 등)은 미지정</span></h2>
       <div class="typebar"><button type="button" data-unas="1" class="${AD_UNASSIGNED?'on':''}">미지정 ${cnt['미지정']||0}</button><button type="button" data-unas="0" class="${AD_UNASSIGNED?'':'on'}">전체 ${D.programs.length}</button></div>
       <div class="lt"><table><thead><tr><th>부처</th><th>사업명</th><th>최근 평가 분야(원자료)</th><th>2027 평가분야</th></tr></thead><tbody>
         ${progs.map(p=>`<tr><td>${esc(mnS(p.ministry))}</td><td class="nm">${esc(p.name)}</td><td>${esc(rawLatest(p))}</td><td><select data-pf="${esc(p.id)}" aria-label="${esc(p.name)} 평가분야"><option value="">미지정</option>${FIELDS.map(f=>`<option${fieldOf(p)===f?' selected':''}>${esc(f)}</option>`).join('')}</select>${SETTINGS.map[p.id]?' <span class="note">지정</span>':''}</td></tr>`).join('') || '<tr><td colspan="4" class="empty-row">미지정 사업이 없습니다.</td></tr>'}
       </tbody></table></div></section>
-    ${SUPA ? `<section><h2 id="ad-mails"><span class="n">4</span>가입 허용 이메일<span class="hint">@kosi.re.kr 밖의 평가위원은 여기에 등록해야 회원가입할 수 있음</span></h2>
+    ${SUPA ? `<section><h2 id="ad-mails"><span class="n">5</span>가입 허용 이메일<span class="hint">@kosi.re.kr 밖의 평가위원은 여기에 등록해야 회원가입할 수 있음</span></h2>
       <div class="up"><label class="w2">이메일<input name="mail" type="email" maxlength="120" placeholder="reviewer@example.com"></label><label>메모<input name="mailnote" maxlength="60" placeholder="예) 수출 분야 평가위원"></label><div class="ev-actions" style="align-self:end"><button class="btn pri" type="button" data-addmail>등록</button></div></div>
       <div class="files">${ALLOWED_EMAILS.length ? ALLOWED_EMAILS.map(m=>`<div class="fi"><div><div class="t">${esc(m.email)}</div><div class="m">${esc([m.note, '등록 '+fmtT(m.added_at)].filter(Boolean).join(' · '))}</div></div><div class="acts"><button class="btn sm warn" type="button" data-delmail="${esc(m.email)}">삭제</button></div></div>`).join('') : '<div class="fi"><div class="m">등록된 이메일이 없습니다.</div></div>'}</div></section>` : ''}`;
+  renderBulk();
 }
 async function saveSettings(next){ try{ await DB.collection('settings').doc('fields').set(next); return true; }catch(e){ toast(dbErr(e)); return false; } }
 async function sbAdmin(fn, okMsg){ try{ await fn(); if(okMsg) toast(okMsg); await SUPA_TICK(); return true; }catch(e){ toast('실패: '+sbErr(e)); return false; } }
@@ -1389,6 +1398,103 @@ document.getElementById('adminView').addEventListener('change', async e => {
   const map=Object.assign({}, SETTINGS.map); if(s.value) map[s.dataset.pf]=s.value; else delete map[s.dataset.pf];
   if(await saveSettings({active:SETTINGS.active, map})) toast('평가분야를 지정했습니다');
 });
+
+// ---- 기초자료 일괄 등록(정책평가팀): 여러 파일을 고르면 파일명으로 사업·유형·연도를 미리 채우고, 확인 후 한 건씩 등록
+let BULK=[], BULK_BUSY=false, BULK_SEQ=0;
+const progById = id => D.programs.find(p=>p.id===id);
+function guessProgram(name){
+  const n=name.replace(/\s+/g,'');
+  for(const id of (n.match(/(?<!\d)\d{7}(?!\d)/g)||[])) if(progById(id)) return id;
+  let best=null;
+  for(const p of D.programs){ const pn=p.name.replace(/\s+/g,'').replace(/_\(과거\).*$/,''); if(pn.length>=3 && n.includes(pn) && (!best || pn.length>best[1])) best=[p.id, pn.length]; }
+  return best ? best[0] : '';
+}
+function guessType(n){
+  if(/대면/.test(n)) return '대면평가 추가 제출자료';
+  if(/예산/.test(n)) return '예산설명서';
+  if(/국회|국정감사|국감|예결|상임위/.test(n)) return '국회자료';
+  if(/언론|보도|기사|뉴스/.test(n)) return '언론보도자료';
+  if(/일자리|통합재정|재정사업|타\s*평가|균형발전/.test(n)) return '타 평가보고서';
+  if(/평가보고서|평가결과|성과평가/.test(n)) return '지난 평가보고서';
+  return '기타';
+}
+function guessYear(n){ const m=n.match(/(?<!\d)(20[12]\d)(?!\d)/); return m && DOC_YEARS.includes(m[1]) ? m[1] : '2026'; }
+function bulkAdd(files){
+  for(const file of files){
+    const chk=fileCheck(file), base=file.name.replace(/\.[^.]+$/,'');
+    BULK.push({k:++BULK_SEQ, file, pid:guessProgram(file.name), type:guessType(file.name), year:guessYear(file.name), title:base.slice(0,200), st:chk&&chk.err?'err':'ready', msg:chk&&chk.err||'', ctype:chk&&chk.type});
+  }
+  renderBulk();
+}
+function bulkProgOptions(sel){
+  let h='<option value="">(사업 선택)</option>';
+  for(const [m, ps] of groups) h+=`<optgroup label="${esc(m)}">${ps.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.name)} (${esc(p.id)})</option>`).join('')}</optgroup>`;
+  return h;
+}
+function renderBulk(){
+  const el=document.getElementById('ad-bulk'); if(!el) return;
+  const ready=BULK.filter(b=>b.st==='ready'||b.st==='err'&&b.file&&!fileCheck(b.file)?.err).length, done=BULK.filter(b=>b.st==='done').length;
+  const stTxt = b => b.st==='done' ? `<span class="badge b-done">등록됨</span> <a href="#p${esc(b.pid)}-info">보기</a>` : b.st==='up' ? '<span class="badge b-plan">올리는 중…</span>' : b.st==='err' ? `<span class="badge b-none">확인</span> <span class="note">${esc(b.msg)}</span>` : '<span class="note">대기</span>';
+  el.innerHTML = `<div class="drop" id="bulk-drop"><b>파일을 여기에 끌어다 놓거나</b> <label class="btn sm">파일 고르기<input type="file" id="bulk-file" multiple accept="${SUPA?'.pdf,.hwp,.hwpx,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.csv,.txt,.md,.json,.zip':'.pdf,.png,.jpg,.jpeg,.gif,.webp,.csv,.txt,.md,.json'}" hidden></label>
+      <div class="note">파일명에 세부사업ID(7자리)나 사업명이 있으면 사업을, ‘예산·국회·보도·대면·평가보고서’ 같은 낱말로 유형을, 2025 같은 연도를 읽어 미리 채웁니다. ${FILE_HINT()}</div></div>
+    ${BULK.length ? `<div class="lt bulk"><table><thead><tr><th>파일</th><th>사업</th><th>유형</th><th>연도</th><th>제목</th><th>상태</th><th></th></tr></thead><tbody>
+      ${BULK.map(b=>{ const lock=b.st==='done'||b.st==='up'||BULK_BUSY; return `<tr data-bk="${b.k}"${b.st==='done'?' class="ok"':''}>
+        <td class="fn">${esc(b.file.name)}<br><span class="note">${fmtB(b.file.size)}</span></td>
+        <td><select data-bf="pid"${lock?' disabled':''}>${bulkProgOptions(b.pid)}</select></td>
+        <td><select data-bf="type"${lock?' disabled':''}>${DOC_TYPES.map(t=>`<option value="${esc(t)}"${t===b.type?' selected':''}>${esc(t)}</option>`).join('')}</select></td>
+        <td><select data-bf="year"${lock?' disabled':''}>${DOC_YEARS.map(y=>`<option${y===b.year?' selected':''}>${y}</option>`).join('')}</select></td>
+        <td><input data-bf="title" value="${esc(b.title)}" maxlength="200"${lock?' disabled':''}></td>
+        <td class="bst">${stTxt(b)}</td>
+        <td>${lock?'':`<button class="x" type="button" data-bulkdel="${b.k}" title="목록에서 빼기">×</button>`}</td></tr>`; }).join('')}
+      </tbody></table></div>
+      <div class="ev-actions"><button class="btn pri" type="button" data-bulkgo${BULK_BUSY||!BULK.some(b=>b.st!=='done')?' disabled':''}>${BULK_BUSY?'등록 중…':BULK.some(b=>b.st!=='done')?`${BULK.filter(b=>b.st!=='done').length}건 등록`:'모두 등록됨'}</button><button class="btn" type="button" data-bulkclear${BULK_BUSY?' disabled':''}>목록 비우기</button><span class="st">${done?`${done}건 등록됨`:''}</span></div>` : ''}`;
+}
+async function addMaterial(b){
+  const meta={type:b.type, year:b.year, title:b.title.trim(), source:null, doc_date:null, memo:null, url:null};
+  if(SUPA){
+    const asset=await sbUpload(b.file, b.pid);
+    try{ await sbPost('materials', Object.assign({program_id:b.pid, file_path:asset.id, file_name:b.file.name, file_size:asset.sizeBytes, content_type:asset.contentType}, meta), 'return=minimal'); }
+    catch(e){ try{ await SB.storage('DELETE', SB_BUCKET, asset.id); }catch(_){} throw e; }
+    return;
+  }
+  if(!ASSETS || !DB) throw new Error('파일 저장소에 연결되지 않았습니다');
+  const asset=await ASSETS.upload(b.file, {type:b.ctype});
+  try{ await DB.collection('materials').add({programId:b.pid, type:b.type, year:b.year, title:meta.title, source:'', date:'', memo:'', url:null, assetId:asset.id, fileName:b.file.name, size:asset.sizeBytes, contentType:asset.contentType, uploadedBy:(ME&&ME.id)||null, uploadedAt:new Date().toISOString()}); }
+  catch(e){ try{ await ASSETS.delete(asset.id); }catch(_){} throw e; }
+}
+async function bulkGo(){
+  if(BULK_BUSY) return; BULK_BUSY=true;
+  for(const b of BULK){
+    if(b.st==='done') continue;
+    const chk=fileCheck(b.file);
+    const why = chk&&chk.err ? chk.err : !progById(b.pid) ? '사업을 고르세요' : !b.title.trim() ? '제목을 입력하세요'
+      : (b.type==='지난 평가보고서' && !PAST_YEARS.includes(b.year)) ? `지난 평가보고서는 최근 3개년(${PAST_YEARS.slice().reverse().join('·')})만` : '';
+    if(why){ b.st='err'; b.msg=why; continue; }
+    b.st='up'; b.msg=''; renderBulk();
+    try{ await addMaterial(b); b.st='done'; }
+    catch(e){ b.st='err'; b.msg = SUPA ? sbErr(e) : (e&&e.code ? upErr(e) : (e&&e.message)||'실패'); }
+    renderBulk();
+  }
+  BULK_BUSY=false; renderBulk();
+  const n=BULK.filter(b=>b.st==='done').length, bad=BULK.filter(b=>b.st==='err').length;
+  toast(bad ? `${n}건 등록, ${bad}건 확인 필요` : `${n}건 등록했습니다`);
+  if(SUPA) await SUPA_TICK();
+}
+document.getElementById('adminView').addEventListener('change', e => {
+  if(e.target.id==='bulk-file'){ bulkAdd([...e.target.files]); e.target.value=''; return; }
+  const f=e.target.dataset.bf, tr=e.target.closest('tr[data-bk]'); if(!f || !tr) return;
+  const b=BULK.find(x=>x.k===+tr.dataset.bk); if(!b) return; b[f]=e.target.value; if(b.st==='err' && !(fileCheck(b.file)||{}).err){ b.st='ready'; b.msg=''; renderBulk(); }
+});
+document.getElementById('adminView').addEventListener('input', e => { const tr=e.target.closest('tr[data-bk]'); if(tr && e.target.dataset.bf==='title'){ const b=BULK.find(x=>x.k===+tr.dataset.bk); if(b) b.title=e.target.value; } });
+document.getElementById('adminView').addEventListener('click', e => {
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.bulkdel){ BULK=BULK.filter(x=>x.k!==+b.dataset.bulkdel); renderBulk(); }
+  else if(b.dataset.bulkgo!==undefined) bulkGo();
+  else if(b.dataset.bulkclear!==undefined){ BULK=[]; renderBulk(); }
+});
+for(const ev of ['dragover','dragenter']) document.getElementById('adminView').addEventListener(ev, e => { const d=e.target.closest('#bulk-drop'); if(d){ e.preventDefault(); d.classList.add('on'); } });
+document.getElementById('adminView').addEventListener('dragleave', e => { const d=e.target.closest('#bulk-drop'); if(d) d.classList.remove('on'); });
+document.getElementById('adminView').addEventListener('drop', e => { const d=e.target.closest('#bulk-drop'); if(!d) return; e.preventDefault(); d.classList.remove('on'); if(!BULK_BUSY) bulkAdd([...(e.dataTransfer&&e.dataTransfer.files||[])]); });
 
 // ===== 전체 사업 목록 =====
 const LS={q:'',m:'',f:'',g:'',r:'',d:'',k:'m',dir:1};
