@@ -238,7 +238,7 @@ a.brand{color:var(--ink);text-decoration:none} a.brand:hover{text-decoration:non
 .hp-r.off .hp-l,.hp-r.off .hp-n{color:var(--ink-3);font-weight:500} .hp-r.off .hp-t i{background:var(--none)}
 .hp-f{font-size:11.5px;color:var(--ink-3)}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.hero .tx{padding:28px 20px}.hero h1{font-size:28px}.hero .art{border-left:0;border-top:1px solid var(--line);padding:20px}}
-.quick{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px 24px}
+.quick{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px 24px}
 .quick .lab{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.6px;padding-right:16px;white-space:nowrap}
 .quick a{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;text-align:center}
 .quick a:hover{text-decoration:none} .quick .qi{width:64px;height:64px;border-radius:50%;background:var(--teal-soft);display:grid;place-items:center;transition:background .15s}
@@ -358,7 +358,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none} a.btn:hover{t
         <button class="sec" data-view="info" data-sec="in-3"><span class="ic">3</span>’27년 정부안 조치</button>
         <button class="sec" data-view="info" data-sec="in-4"><span class="ic">4</span>사업 목적·내용</button>
         <button class="sec" data-view="info" data-sec="dc-list"><span class="ic">5</span>기초자료 목록</button>
-        <button class="sec" data-view="info" data-sec="dc-up"><span class="ic">6</span>기초자료 올리기</button>
         <button class="sec" data-view="write" data-grp="mg"><span class="ic">1</span>평가보고서 입력</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-up"><span class="ic">2</span>평가보고서 제출</button>
         <button class="sec" data-view="report" data-grp="mg" data-sec="rp-list"><span class="ic">3</span>제출 이력</button>
@@ -473,7 +472,6 @@ function headHtml(p, eyebrow){
   return `<header class="head">
     <div><div class="eyebrow">${esc(eyebrow)}</div>
       <h1>${esc(p.name)}<small>${esc(p.ministry)} · ${esc(p.fund)} · 세부사업 ${esc(p.id)} · 예산서 ${esc(p.budget_code||'-')}</small></h1></div>
-    <div class="stamp">2027년도 평가용 (’26년 실적)<b>HIST-${esc(p.id)}-2027</b>작성 2026.10.25 · 수합본 ’26.10.23 기준</div>
   </header>`;
 }
 
@@ -564,7 +562,7 @@ function renderInfo(p){
 // ===== 공유 저장소: 기초자료(materials)·평가보고서(reports) 등록 정보 + 업로드 파일(assets) =====
 // 파일 본문은 업로드 저장소(assets, 파일당 20MB), 등록 정보는 공유 데이터 저장소(db) 컬렉션에 한 건씩 둔다.
 // 업로드 저장소는 HWP·HWPX·오피스 파일을 받지 않으므로 PDF로 변환해 올린다.
-const DOC_TYPES = ['지난 평가보고서','타 평가보고서','예산설명서','국회자료','언론보도자료','기타'];
+const DOC_TYPES = ['지난 평가보고서','타 평가보고서','예산설명서','국회자료','언론보도자료','대면평가 추가 제출자료','기타'];
 const PAST_YEARS = ['2026','2025','2024'];                 // 지난 평가보고서: 최근 3개년 평가분
 const REPORT_YEAR = '2027';                                   // 평가연도(’26년 실적)
 const RP_YEARS = ['2027','2026','2025','2024','2023','2022','2021','2020'];
@@ -756,13 +754,10 @@ let DC_TYPE='전체';
 function renderDocs(p){
   document.getElementById('docs').innerHTML = `
   <section>
-    <h2 id="dc-list"><span class="n">5</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료</span></h2>
+    <h2 id="dc-list"><span class="n">5</span>기초자료 목록<span class="hint">지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료 · 대면평가 추가 제출자료</span></h2>
     <div class="typebar" id="dc-types"></div>
     <div id="dc-body"></div>
-  </section>
-  <section>
-    <h2 id="dc-up"><span class="n">6</span>기초자료 올리기<span class="hint">${FILE_HINT()} · 언론보도자료는 링크만 등록 가능</span></h2>
-    <div id="dc-form"></div>
+    <p class="note">기초자료는 정책평가팀이 일괄 등록합니다.</p>
   </section>`;
   FORM_KEY='';
 }
@@ -781,7 +776,7 @@ function renderDocList(p){
     const items=R.filter(r=>tOf(r)===t).sort((a,b)=> String(b.year||'').localeCompare(String(a.year||'')) || String(b.uploadedAt||'').localeCompare(String(a.uploadedAt||'')));
     if(items.length) h+=`<div class="files"><div class="gh">${esc(t)}<span class="note">${items.length}건</span></div>${items.map(docItem).join('')}</div>`;
   }
-  body.innerHTML = h || `<div class="empty">${DC_TYPE==='전체' ? '이 사업에 등록된 기초자료가 없습니다.' : esc(DC_TYPE)+' 자료가 없습니다.'}${canLink()?' 아래 ‘자료 올리기’에서 등록하세요.':''}</div>`;
+  body.innerHTML = h || `<div class="empty">${DC_TYPE==='전체' ? '이 사업에 등록된 기초자료가 없습니다.' : esc(DC_TYPE)+' 자료가 없습니다.'}${DC_TYPE==='전체' ? ' 정책평가팀이 일괄 등록하면 여기에 표시됩니다.' : ''}</div>`;
 }
 function renderDocForm(p){
   const el=document.getElementById('dc-form'); if(!el) return;
@@ -1185,11 +1180,11 @@ function renderHome(){
   </section>
   <nav class="quick" aria-label="퀵메뉴">
     <span class="lab">QUICK MENU</span>
-    ${q('list','list','전체 사업 목록')}${q('info','info','평가기초자료')}${q('docs','docs','기초자료 올리기')}${q('write','report','평가보고서관리')}${q('hist','hist','평가이력')}${q('join','guide','내 정보')}
+    ${q('list','list','전체 사업 목록')}${q('info','info','평가기초자료')}${q('write','report','평가보고서관리')}${q('hist','hist','평가이력')}${q('join','guide','내 정보')}
   </nav>
   <div class="cards">
     ${card('c1','low','저성과 사업 점검',`’26 개선필요 <em id="hm-low" style="font-style:normal;font-weight:800">${D.programs.filter(p=>p.grade['2026']==='개선필요').length}개</em> 사업의 지적·이행 이력을 확인합니다.`,'search')}
-    ${card('c2','hasdocs','기초자료 모아보기',`지난·타 평가보고서·예산설명서·국회자료·언론보도 <em id="hm-docs" style="font-style:normal;font-weight:800">-</em>`,'docs')}
+    ${card('c2','hasdocs','기초자료 모아보기',`지난·타 평가보고서·예산설명서·국회·언론·대면평가 추가자료 <em id="hm-docs" style="font-style:normal;font-weight:800">-</em>`,'docs')}
     ${card('c3','repstat','평가보고서 제출 현황',`’27 보고서 <em id="hm-rep" style="font-style:normal;font-weight:800">-</em>`,'chart')}
     ${card('c4','join','평가위원 가입·내 정보','담당 평가분야를 정해 가입을 신청하고, 승인된 소관 분야를 확인합니다.','guide')}
   </div>
@@ -1209,7 +1204,7 @@ function homeGo(go){
   else if(go==='low'){ setLS({g:'개선필요'}); setView('list'); }
   else if(go==='hasdocs'){ setLS({d:'y'}); setView('list'); }
   else if(go==='repstat'){ setLS({}); LS.k='rep'; LS.dir=-1; setView('list'); }
-  else if(go==='docs') setView('info','dc-up');
+  else if(go==='docs') setView('info','dc-list');
   else setView(go);
 }
 function renderHomeStats(){
@@ -1531,7 +1526,6 @@ function render(p){
   <header class="head">
     <div><div class="eyebrow">평가이력 · 계속평가 사업 평가이력카드</div>
       <h1>${esc(p.name)}<small>${esc(p.ministry)} · ${esc(p.fund)} · 세부사업 ${esc(p.id)} · 예산서 ${esc(p.budget_code||'-')}</small></h1></div>
-    <div class="stamp">2027년도 평가용 (’26년 실적)<b>HIST-${esc(p.id)}-2027</b>수합본 ’26.10.23 기준</div>
   </header>
 
   <section id="s1">
