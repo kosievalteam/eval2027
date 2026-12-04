@@ -685,7 +685,7 @@ function renderDocs(p){
   DC_PICK_KEY=''; renderDocPick(p);
   FORM_KEY='';
 }
-// 평가분야 → 평가사업 선택(평가기초자료 두 화면 공용, 평가위원은 소관 분야·사업만)
+// 평가분야 → 평가사업 선택(평가기초자료 2개·평가보고서관리 3개 화면 공용, 평가위원은 소관 분야·사업만)
 let DC_FIELD=null, DC_PICK_KEY='';           // DC_FIELD: null = 지금 사업의 분야를 따름, '' = 전체 분야
 function renderDocPick(p){
   const els=document.querySelectorAll('.dc-pick'); if(!els.length || !p) return;
@@ -703,7 +703,7 @@ function renderDocPick(p){
   els.forEach(el => { el.innerHTML = html; });
 }
 function onDocPick(e){
-  const v = VIEW==='f2f' ? 'f2f' : 'info';
+  const v = ['f2f','write','report','subs'].includes(VIEW) ? VIEW : 'info';   // 지금 보는 화면을 유지한 채 사업만 바꿈
   if(e.target.dataset.pick==='field'){
     DC_FIELD=e.target.value; const cur=D.programs.find(x=>x.id===CUR);
     const inF = q => DC_FIELD==='' || (DC_FIELD==='-' ? !fieldOf(q) : fieldOf(q)===DC_FIELD);
@@ -712,7 +712,7 @@ function onDocPick(e){
   } else if(e.target.dataset.pick==='prog' && e.target.value){ show(e.target.value, v); }
 }
 document.getElementById('docs').addEventListener('change', onDocPick);
-document.getElementById('f2f').addEventListener('change', onDocPick);
+['f2f','write','report','subs'].forEach(id => document.getElementById(id).addEventListener('change', e => { if(e.target.dataset.pick) onDocPick(e); }));
 function docItem(r){
   const meta=[r.year?`’${String(r.year).slice(2)}년`:'', r.source, r.date, r.fileName?`${r.fileName} ${fmtB(r.size)}`:(isHttps(r.url)?'링크':''), `등록 ${who(r.uploadedBy)} ${fmtT(r.uploadedAt)}`].filter(Boolean).map(esc).join(' · ');
   return `<div class="fi"><div><div class="t">${esc(r.title||'(제목 없음)')}</div><div class="m">${meta}</div>${r.memo?`<div class="memo">${esc(r.memo)}</div>`:''}</div>
@@ -870,7 +870,7 @@ function renderWrite(p){
   const refHtml = lastLow ? `<div class="ref"><b>참고 · 직전 저성과 판정 ${lastLow}년 ${esc(p.grade[lastLow])}</b> — 권고 ${prevF.length}건${prevF.length?': '+prevF.map(f=>esc(f.title)).join(' · '):''}. 동일 주제의 재지적 여부를 사업환류에 기재. <a href="#p${esc(p.id)}-hist">평가이력카드에서 보기</a></div>`
                          : `<div class="ref"><b>참고</b> — ${Y0}~${Y1}년 저성과 판정 이력 없음.</div>`;
   const tone = toneCheck(), canSubmit = canLink();
-  document.getElementById('write').innerHTML = headHtml(p, '평가보고서관리 · 평가보고서 입력') + `
+  document.getElementById('write').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 평가보고서 입력') + `
   <div class="ev-actions"><button class="btn pri" type="button" data-act="submitweb"${canSubmit?'':' disabled'}>평가보고서 제출</button><button class="btn" type="button" data-act="preview">템플릿 양식으로 보기</button><button class="btn" type="button" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" type="button" data-act="reset">초기화</button><span class="st" id="ev-st">작성 중인 내용은 이 브라우저에 자동 저장됨 · 제출할 때마다 제출 이력에 새 차수로 쌓임</span></div>
   ${refHtml}
   <section>
@@ -908,6 +908,7 @@ function renderWrite(p){
     <div class="st" id="ev-subst" role="status" style="font-size:12.5px;color:var(--bad);font-weight:700"></div>
     <p class="note">제출 이력·최종본 지정은 <a href="#p${esc(p.id)}-subs">제출 이력</a>에서 확인.</p>
   </section>`;
+  DC_PICK_KEY=''; renderDocPick(p);
 }
 const toneHtml = tone => tone.length ? `<table><thead><tr><th>위치</th><th>표현</th><th>권장 변환</th></tr></thead><tbody>${tone.map(r=>`<tr><td>${esc(r.where)}</td><td>${esc(r.txt).replace(esc(r.hit),'<mark>'+esc(r.hit)+'</mark>')}</td><td>${esc(r.fix)}</td></tr>`).join('')}</tbody></table>` : '<div class="ok">점검 대상 표현 없음</div>';
 async function submitWeb(btn){
@@ -963,21 +964,22 @@ document.getElementById('write').addEventListener('change', e => { if(e.target.t
 
 // ---- 평가보고서 제출(파일) + 제출 이력
 function renderReport(p){
-  document.getElementById('report').innerHTML = headHtml(p, '평가보고서관리 · 평가보고서 제출') + `
+  document.getElementById('report').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 평가보고서 제출') + `
   <section>
     <h2 id="rp-up"><span class="n">1</span>평가보고서 제출(파일)<span class="hint">${SUPA?'PDF·한글(HWP·HWPX)·워드 · 파일당 50MB':'PDF · 파일당 20MB · 한글 파일은 PDF로 변환'} · 웹에서 작성하려면 <a href="#p${esc(p.id)}-write">평가보고서 입력</a></span></h2>
     <div id="rp-form"></div>
     <p class="note">제출한 보고서는 <a href="#p${esc(p.id)}-subs">제출 이력</a>에서 확인합니다.</p>
   </section>`;
-  FORM_KEY='';
+  FORM_KEY=''; DC_PICK_KEY=''; renderDocPick(p);
 }
 // ---- 제출 이력(별도 화면): 웹 작성·파일 제출본을 제출일시 순으로, 최종본 지정
 function renderSubs(p){
-  document.getElementById('subs').innerHTML = headHtml(p, '평가보고서관리 · 제출 이력') + `
+  document.getElementById('subs').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 제출 이력') + `
   <section>
     <h2 id="rp-list">제출 이력<span class="hint">웹 작성·파일 제출본을 제출일시 순으로 · 정책평가팀이 최종본 지정</span></h2>
     <div id="rp-body"></div>
   </section>`;
+  DC_PICK_KEY=''; renderDocPick(p);
 }
 const seqOf = (R, r) => R.filter(x=>String(x.year)===String(r.year)).sort((a,b)=>String(a.uploadedAt||'').localeCompare(String(b.uploadedAt||''))).indexOf(r)+1;
 function repItem(r, n){
@@ -1191,7 +1193,7 @@ function applyRole(){
   renderHomeGate();
   if(!REQ || IN_SHOW) return;
   if(noAccess()){ if(CUR) show(null, REQ.v, REQ.sec); else setView(REQ.v, REQ.sec); }
-  else if(!CUR || !isAllowed(CUR)) show(null, REQ.v, REQ.sec);
+  else if(!CUR || !isAllowed(CUR) || (WANT && WANT!==CUR && isAllowed(WANT))) show(WANT, REQ.v, REQ.sec);   // 주소로 요청한 사업이 권한 확인 뒤 열리면 그 사업으로
   else if(VIEW!==REQ.v) setView(REQ.v, REQ.sec);
 }
 const fieldChips = fs => (fs||[]).length ? fs.map(f=>`<span class="tag">${esc(f)}</span>`).join('') : '<span class="note">없음</span>';
@@ -1686,8 +1688,9 @@ function parseHash(){
   const m=/^#p(\d+)(?:-(info|f2f|docs|write|report|subs|hist|eval))?$/.exec(h); if(!m || !D.programs.some(p=>p.id===m[1])) return {};
   const r={id:m[1], view:m[2]||'info'}; if(LEGACY[r.view]){ r.sec=LEGACY[r.view][1]; r.view=LEGACY[r.view][0]; } return r;
 }
-let IN_SHOW=false;
+let IN_SHOW=false, WANT=null;   // WANT: 주소로 요청했지만 권한 확인 전이라 아직 못 연 사업
 function show(id, view, sec){
+  if(id) WANT = (isAllowed(id) || !D.programs.some(x=>x.id===id)) ? null : id;
   const p = D.programs.find(x=>x.id===id && isAllowed(x.id)) || D.programs.find(x=>x.id===CUR && isAllowed(x.id))
          || D.programs.find(x=>x.id===SAMPLE && isAllowed(x.id)) || D.programs.find(x=>isAllowed(x.id));
   IN_SHOW=true;
