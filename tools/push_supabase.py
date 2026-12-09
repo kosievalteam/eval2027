@@ -36,7 +36,7 @@ def rpc(kind, payload):
             print('  재시도', kind, e)
 
 
-meta = {k: slim.get(k) for k in ('years', 'fiscal_meta', 'fiscal_rows', 'coverage', 'jobs_meta', 'budget_meta')}
+meta = {k: slim.get(k) for k in ('years', 'fiscal_meta', 'fiscal_rows', 'coverage', 'jobs_meta', 'budget_meta', 'targets_meta')}
 meta['index_body'] = body
 print('app_meta', rpc('meta', meta), '행')
 P = slim['programs']

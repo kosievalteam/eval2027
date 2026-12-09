@@ -48,7 +48,7 @@ for f in args[3:]:
         if not p['actions'].get(y):
             p['actions'][y] = [dict(i, sample=True) for i in items]
     p['sample_note'] = S.get('_comment', '')
-slim = {'years': [str(y) for y in D['years']], 'programs': D['programs'], 'fiscal_meta': D.get('fiscal_meta'), 'fiscal_rows': D.get('fiscal_rows'), 'coverage': D.get('coverage'), 'jobs_meta': D.get('jobs_meta'), 'budget_meta': D.get('budget_meta'), 'single': bool(only)}   # hwp 원표(raw)는 카드에 불필요
+slim = {'years': [str(y) for y in D['years']], 'programs': D['programs'], 'fiscal_meta': D.get('fiscal_meta'), 'fiscal_rows': D.get('fiscal_rows'), 'coverage': D.get('coverage'), 'jobs_meta': D.get('jobs_meta'), 'budget_meta': D.get('budget_meta'), 'targets_meta': D.get('targets_meta'), 'single': bool(only)}   # hwp 원표(raw)는 카드에 불필요
 js = json.dumps(slim, ensure_ascii=False, separators=(',', ':')).replace('</', '<' + chr(92) + '/')
 if dump:
     open(dump, 'w', encoding='utf-8').write(json.dumps(slim, ensure_ascii=False, separators=(',', ':')))

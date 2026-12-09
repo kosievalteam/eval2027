@@ -9,6 +9,13 @@
  - 반복 지적은 연도 간 지적 제목·내용의 문자 2-gram 유사도(0.28 이상) 또는 공통 핵심어로 자동 탐지한 후보를 제시
  * 샘플: 중소벤처기업부 마케팅지원사업(세부사업 3612300) — ’21 미흡, ’25 개선필요(표시 범위 밖 ’19 미흡 포함 시 3회). ’25년 지적·권고·이행조치는 중기부 회신 원문
 
+○ 사업 범위(2026-12 변경): 사업정보·사업평가 = 2027년 평가대상 162개, 평가이력카드 = 개선필요사업 등급추이 99개
+ - 평가대상: 「’27년 중소기업지원사업 성과평가 대상사업 선정안(9월말, 162ver)」 xlsx(’26년 기준 세부사업 162개·내역사업 305개, 13개 부처, ’26 예산 15.4조원). `tools/build_targets.py`가 history.json(99개)과 결합해 `target`·`card` 표식과 `t27`(연번·SIMS 분야·’26 예산·회계·내역사업)을 붙임
+ - 겹치는 사업 43개는 세 화면 모두, 평가대상에만 있는 119개는 사업정보·사업평가만(평가이력카드 화면은 '미작성' 안내), 이력카드에만 있는 56개는 평가이력카드만(사업정보·사업평가 화면 상단에 '평가대상 아님' 안내)
+ - 신규 119개의 등급은 열린재정 중소기업지원사업평가 결과(’21~’25)에서 사업명(정규화) 일치분으로 채움(57개). ’26 등급·지적·이행 원문은 없음
+ - 사업 선택기는 현재 화면 범위의 사업만 나열(사업정보·사업평가 162개, 평가이력카드 99개), 대상이 아닌 메뉴는 흐리게 '(대상 아님)' 표시. 기본 화면은 사업정보
+ - 목록: ① ’27 평가대상 162(연번·부처·세부사업·SIMS 분야·’26 예산·등급·저성과, 사업명 → 사업정보, '이력카드' 표시 → 평가이력카드) ② 평가이력카드 99 ③ 열린재정 중소기업평가 338
+
 ○ 자료 범위와 한계
  - 등급·분야·미흡횟수: 「(’19~’26년) 개선필요사업_등급추이_노란음영수정」 xlsx(99개 사업)
  - 지적·권고 및 이행조치·완료일: 「(2026.10.12) 저성과 사업_개선사항 파악_부처별정리_261023수합본」 hwp(34개 사업·연도, ’23~’25 평가분)
@@ -35,15 +42,15 @@
 □ 공개 웹(GitHub Pages)에는 자료 없는 화면만 두고, 자료와 평가보고서 초안은 Supabase 프로젝트 `eval2027`(oiarkjdhzriqwehwsdqv)에 둠. biz_info와 같은 방식(외부 라이브러리 없이 fetch로 REST 호출)
 
 ○ 배포본 `site/`: `eval_history_card.html`·`index.html`(자료 없음), `config.js`(주소·publishable 키, 공개되어도 되는 값), `supa.js`(로그인·회원가입 화면과 REST), `.nojekyll`
- - 로그인하면 `app_meta`(연도·메타·목록 본문)와 `programs`(99개 사업 자료)를 받아 화면을 그림. 초안은 `drafts` 표에 저장(15초마다 현재 사업, 30초마다 전체 초안 목록을 다시 읽어 다른 평가위원의 수정을 반영)
+ - 로그인하면 `app_meta`(연도·메타·목록 본문)와 `programs`(평가대상 162 ∪ 이력카드 99 = 218개 사업 자료)를 받아 화면을 그림. 초안은 `drafts` 표에 저장(15초마다 현재 사업, 30초마다 전체 초안 목록을 다시 읽어 다른 평가위원의 수정을 반영)
  - `card/`의 자료 내장본(Claude 게시본·오프라인용)은 그대로이며, 내장본의 초안은 Supabase가 아닌 Claude 공유 저장소 또는 브라우저에 저장됨
 ○ 접근 통제(RLS, `supabase/migrations/`): 로그인한 구성원만 읽기·초안 쓰기. 구성원은 `@kosi.re.kr` 이메일 또는 `allowed_emails` 표에 등록된 이메일이며, 그 밖의 이메일은 가입 자체가 거부됨. 비로그인(anon)은 모든 표 접근 불가
  - 허용 명단 추가(SQL 편집기): `insert into public.allowed_emails(email, note) values ('이름@example.com', '외부 평가위원');`
  - 초안 저장 시 수정자·시각은 서버 트리거가 기록
 ○ 자료 갱신: 카드·목록 재생성 후 적재
 ```bash
-python3 -I tools/build_card.py card/template.html data/history.json site/eval_history_card.html --budget data/openfiscal_budget.json --supabase --dump-json /tmp/slim.json
-python3 -I tools/build_index.py data/history.json data/openfiscal_results.json site/index.html --supabase --dump-body /tmp/index_body.html
+python3 -I tools/build_card.py card/template.html data/history_2027.json site/eval_history_card.html --budget data/openfiscal_budget.json --supabase --dump-json /tmp/slim.json
+python3 -I tools/build_index.py data/history_2027.json data/openfiscal_results.json site/index.html --supabase --dump-body /tmp/index_body.html
 cp card/config.js card/supa.js site/
 # supabase/seed_upload.sql 의 <TOKEN>을 바꿔 SQL 편집기에서 실행한 뒤
 SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp/slim.json /tmp/index_body.html
@@ -71,6 +78,8 @@ SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp
 | `tools/hwp_tables.py` | HWP 5.0 바이너리 표 → 셀(행·열·병합) JSON |
 | `tools/parse_jobs_reports.py` | 일자리사업 평가보고서 폴더(HWP 5.0 OLE 또는 hwpx) → `data/jobs_eval_2026.json` (파일명에서 부처·세부사업·내역사업, Ⅲ절에서 등급·종합의견·권고) |
 | `data/jobs_eval_2026.json` | ’26년 일자리사업평가 162개 내역의 등급·종합의견·권고 |
+| `tools/build_targets.py` | 평가대상 선정안 xlsx + history.json(+열린재정 결과, +일자리 JSON) → `history_2027.json`(218개, target·card 표식, t27) |
+| `data/history_2027.json` | 화면용 결합 데이터(평가대상 162 ∪ 이력카드 99) |
 | `tools/build_dataset.py` | xlsx + 표 JSON(+열린재정, +`--reply 부처=표 JSON`, +`--jobs 일자리 JSON`) → `history.json` |
 | `tools/build_card.py` | 템플릿 + 데이터(+예시 문안 파일) → 카드 HTML |
 | `tools/build_index.py` | history.json + openfiscal_results.json → `card/index.html` |
@@ -88,10 +97,11 @@ python3 -I tools/hwp_tables.py <중기부 회신.hwp> /tmp/reply_mss.json
 python3 -I tools/parse_jobs_reports.py <일자리사업 평가보고서 폴더(zip 해제)> data/jobs_eval_2026.json 2026
 python3 -I tools/fetch_openfiscal.py 2019 2026 data/openfiscal_results.json /tmp/openfiscal_cache
 python3 -I tools/build_dataset.py <등급추이.xlsx> /tmp/tables.json data/history.json data/openfiscal_results.json --reply 중소벤처기업부=/tmp/reply_mss.json --jobs data/jobs_eval_2026.json
-python3 -I tools/fetch_openfiscal_budget.py data/history.json data/openfiscal_results.json data/openfiscal_budget.json /tmp/openfiscal_cache
-python3 -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html --budget data/openfiscal_budget.json
+python3 -I tools/build_targets.py <평가대상 선정안.xlsx> data/history.json data/openfiscal_results.json data/history_2027.json --jobs data/jobs_eval_2026.json   # 162 평가대상 + 99 이력카드 결합(218개)
+python3 -I tools/fetch_openfiscal_budget.py data/history_2027.json data/openfiscal_results.json data/openfiscal_budget.json /tmp/openfiscal_cache
+python3 -I tools/build_card.py card/template.html data/history_2027.json card/eval_history_card.html --budget data/openfiscal_budget.json
 python3 -I tools/build_card.py card/template.html data/history.json card/examples/2030200_고용유지지원금.html --only 2030200   # 단일 사업 카드
-python3 -I tools/build_index.py data/history.json data/openfiscal_results.json card/index.html   # 전체 사업 목록
+python3 -I tools/build_index.py data/history_2027.json data/openfiscal_results.json card/index.html   # 전체 사업 목록
 ```
 
 ## 실제 데이터 적용 례: 고용노동부 고용유지지원금 (세부사업 2030200)

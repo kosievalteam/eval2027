@@ -42,6 +42,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;bor
 .rail .ghead.on[data-view="info"]{background:#00646e;border-color:#00646e;color:#fff;box-shadow:0 1px 3px rgba(0,74,82,.22)}
 .rail .ghead.on[data-view="eval"]{background:#00a56e;border-color:#00a56e;color:#fff;box-shadow:0 1px 3px rgba(0,110,74,.22)}
 .rail .ghead.on[data-view="hist"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 1px 3px rgba(23,58,109,.22)}
+.rail .ghead.na:not(.on){opacity:.5} .rail .ghead.na::after{content:' (대상 아님)';font-size:11px;font-weight:500}
 .rail .subs{display:none;flex-direction:column;gap:4px}
 .railgrp.on .subs{display:flex}
 .rail .rs{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink-2);padding:9px 12px 9px 22px;border-radius:9px;background:transparent;border:1px solid transparent;cursor:pointer;transition:.12s;position:relative;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -297,6 +298,15 @@ const LOW = new Set(['미흡','개선필요','감액']);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const gradeClass = g => !g ? 'g-none' : g==='감액' ? 'g-cut' : LOW.has(g) ? 'g-bad' : g==='우수' ? 'g-ok' : 'g-mid';
 const chip = g => `<span class="chip ${gradeClass(g)}">${g ? esc(g) : '미평가'}</span>`;
+// 화면별 대상: 사업정보·사업평가 = 2027년 평가대상(target), 평가이력카드 = 개선필요사업 등급추이 수록(card). 표식이 없으면(옛 자료) 모두 대상
+const inScope = (p, v) => v==='hist' ? p.card!==false : p.target!==false;
+const TM = D.targets_meta || null;
+function scopeNote(p, v){
+  if(inScope(p, v)) return '';
+  return v==='hist'
+    ? `<div class="empty"><b>평가이력카드 미작성 사업.</b> 평가이력카드는 ’19~’26년 개선필요사업 등급추이에 오른 사업(99개)만 작성함. 이 사업은 2027년 평가대상${p.t27?`(선정안 연번 ${esc(p.t27.seq)})`:''}으로, 성과평가 등급 이력은 <a href="#p${esc(p.id)}-info">사업정보 ①</a>에서 확인.</div>`
+    : `<div class="banner"><b>2027년 평가대상 아님.</b> ’27년 평가대상 선정안(’26년 기준 ${TM?TM.count:162}개 세부사업)에 없는 사업으로, 평가이력카드 열람용으로만 수록됨.</div>`;
+}
 
 // 완료일 문자열 "’24.2월" → {y,m}
 function parseDone(s){ s=s||''; let m = /(\d{2})\.\s*(\d{1,2})월?/.exec(s); if(m) return {y:2000+ +m[1], m:+m[2]};
@@ -383,6 +393,13 @@ function budgetChart(series, years){
     bars+=`<text x="${(x+bar/2).toFixed(1)}" y="${H-padB+15}" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">’${y.slice(2)}</text>`; });
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="연도별 예산">${g}${bars}</svg>`;
 }
+function subsHtml(p){
+  const t = p.t27; if(!t || !t.subs.length) return '';
+  const tot = t.subs.reduce((a,b)=>a+(b.budget26||0),0);
+  return `<div class="bt" style="padding:0;margin-top:12px"><table><thead><tr><th class="n">내역사업(’27 평가대상 선정안)</th><th>내역사업 ID</th><th>’26 예산(백만원)</th><th>비중</th></tr></thead><tbody>`
+    + t.subs.map(x=>`<tr><td class="l">${esc(x.name)}</td><td class="mono">${esc(x.id)}</td><td class="r">${fmtN(x.budget26)}</td><td class="r">${tot&&x.budget26!=null?(x.budget26/tot*100).toFixed(1)+'%':'-'}</td></tr>`).join('')
+    + `</tbody></table></div><p class="note">’27년 중소기업지원사업 성과평가 대상사업 선정안(’26년 예산 기준). 세부사업 ’26 예산 ${fmtN(t.budget26)}백만원 · ${esc(t.account||'-')} · ${esc(t.start||'-')}~${esc(t.end||'-')}.</p>`;
+}
 function renderInfo(p){
   const lows = lowYears(p), I = p.info || null, BY = (D.budget_meta && D.budget_meta.years) || ['2019','2020','2021','2022','2023','2024','2025','2026','2027'];
   const src = I && I.src, codes = I && I.codes, sm = I && I.summary, ser = I && I.series;
@@ -421,16 +438,18 @@ function renderInfo(p){
   const descHtml = `<div class="todo"><b>설명자료 원문 입력 대기</b>
       <ul><li>사업 목적·내용, 내역사업 구성과 지원 대상·방식</li><li>추진체계(주관부처·전문기관), 법적 근거·국정과제·상위계획</li><li>성과지표와 목표·실적 추이</li></ul>
       <span class="note">열린재정 세부사업정보 화면은 분류 코드와 예산 총괄표만 제공하고, 설명자료 원문(PDF)은 연도별 일괄 파일로만 내려받을 수 있음${I&&I.file?` (세부사업 파일명 ${esc(I.file)})`:''}. 부처 사업설명자료 PDF를 CSV DB(세부사업·내역사업·예산집행·성과지표)로 정형화하면 이 칸에 자동 반영.</span></div>`;
-  document.getElementById('info').innerHTML = headHtml(p, '사업정보') + `
+  document.getElementById('info').innerHTML = headHtml(p, '사업정보') + scopeNote(p, 'info') + `
   <section>
-    <h2 id="in-1"><span class="n">1</span>기본 정보<span class="hint">등급추이 xlsx · 열린재정 평가결과</span></h2>
+    <h2 id="in-1"><span class="n">1</span>기본 정보<span class="hint">’27 평가대상 선정안 · 등급추이 xlsx · 열린재정 평가결과</span></h2>
     <dl class="meta">
       <div><dt>소관 부처</dt><dd>${esc(p.ministry)}</dd></div>
       <div><dt>회계·기금</dt><dd>${esc(p.fund)}</dd></div>
       <div><dt>사업 기간</dt><dd class="mono">${esc(p.start||'-')} ~ ${esc(p.end||'-')}</dd></div>
       <div><dt>예산서 코드</dt><dd class="mono">${esc(p.budget_code||'-')}</dd></div>
       <div><dt>세부사업 ID</dt><dd class="mono">${esc(p.id)}</dd></div>
-      <div><dt>현행 평가 분야</dt><dd>${esc([...YEARS].reverse().map(y=>p.field[y]).find(Boolean)||'-')}</dd></div>
+      <div><dt>현행 평가 분야</dt><dd>${esc([...YEARS].reverse().map(y=>p.field[y]).find(Boolean)||(p.t27&&p.t27.field)||'-')}</dd></div>
+      <div><dt>’27 평가대상</dt><dd>${p.t27?`선정 <span class="note">연번 ${esc(p.t27.seq)} · SIMS 분야 ${esc(p.t27.field||'-')} · ’26 예산 ${fmtN(p.t27.budget26)}백만원 · 내역사업 ${p.t27.subs.length}개</span>`:'<span class="note">대상 아님</span>'}</dd></div>
+      <div><dt>등급 추이</dt><dd>${YEARS.filter(y=>p.grade[y]).map(y=>`<span class="note">’${y.slice(2)}</span> ${chip(p.grade[y])}`).join(' ')||'<span class="note">평가 이력 미수록</span>'}</dd></div>
       <div><dt>최근 등급</dt><dd>${chip([...YEARS].reverse().map(y=>p.grade[y]).find(Boolean))} <span class="note">저성과 ${lows.length}회${lows.length?` (${lows.join('·')})`:''}</span></dd></div>
       <div><dt>’26 통합재정사업평가</dt><dd>${f26.length ? f26.map(r=>`<span class="chip ${fisClass(r.result)}">${esc(r.result)}</span> <span class="note">${esc(r.type&&r.type!=='-'?r.type:'')}</span>`).join(' ') : '<span class="note">미수록</span>'}</dd></div>
     </dl>
@@ -439,6 +458,7 @@ function renderInfo(p){
     <h2 id="in-2"><span class="n">2</span>사업 분류·예산<span class="hint">열린재정 재정사업별 설명자료·예산 시계열${D.budget_meta?` · ${esc(D.budget_meta.fetched_at)} 수집`:''}</span></h2>
     ${clsHtml}
     ${budHtml}
+    ${subsHtml(p)}
   </section>
   <section>
     <h2 id="in-3"><span class="n">3</span>’27년 정부안 조치<span class="hint">성과평가 결과의 예산 반영 · 부처 회신</span></h2>
@@ -600,7 +620,7 @@ function renderEval(p){
   const refHtml = lastLow ? `<div class="ref"><b>참고 · 직전 저성과 판정 ${lastLow}년 ${esc(p.grade[lastLow])}</b> — 권고 ${prevF.length}건${prevA.length?`, 이행조치 ${prevA.length}건 회신`:' (이행조치 미회신)'}${prevF.length?': '+prevF.map(f=>esc(f.title)).join(' · '):''}. 금년 평가에서 동일 주제의 재지적 여부를 사업환류 단계에 기재. <a href="#" data-go="hist">평가이력에서 상세 보기</a></div>`
                            : `<div class="ref"><b>참고</b> — ${Y0}~${Y1}년 저성과 판정 이력 없음. 최근 등급 ${esc([...YEARS].reverse().map(y=>p.grade[y]).find(Boolean)||'미평가')}.</div>`;
   const tone = toneCheck();
-  document.getElementById('eval').innerHTML = headHtml(p, '사업평가 · 평가보고서 작성') + `
+  document.getElementById('eval').innerHTML = headHtml(p, '사업평가 · 평가보고서 작성') + scopeNote(p, 'eval') + `
   <div class="ev-actions"><button class="btn pri" data-act="copy">초안 텍스트 복사</button><button class="btn" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" data-act="tone">표현 점검</button><button class="btn" data-act="reset">초기화</button><span class="st" id="ev-st">${esc(SAVE_ST)}</span></div>
   <div id="ev-remote"></div>
   ${refHtml}
@@ -669,6 +689,7 @@ document.getElementById('eval').addEventListener('click', e => {
 });
 
 function render(p){
+  if(!inScope(p, 'hist')){ document.getElementById('card').innerHTML = headHtml(p, '평가이력카드') + scopeNote(p, 'hist'); return; }
   const lows = lowYears(p); const evalYears = YEARS.filter(y=>p.grade[y]);
   const lastLow = lows.length ? lows[lows.length-1] : null;
   const cons = consecutive(p);
@@ -810,20 +831,32 @@ function render(p){
 // ---- 상단바 사업 선택기(부처별 그룹)
 const mnS = m => (m||'').replace(/\s*\(.*?\)\s*/g,'').trim();
 const sorted = [...D.programs].sort((a,b)=> (mnS(a.ministry)===mnS(b.ministry) ? a.name.localeCompare(b.name,'ko') : mnS(a.ministry).localeCompare(mnS(b.ministry),'ko')));
-const groups = new Map(); for(const p of sorted){ const k=mnS(p.ministry); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(p); }
 const sel = document.getElementById('pick'), crumb = document.getElementById('crumb'), mf = document.getElementById('mfilter');
-let CUR = null, MF = '';
-mf.innerHTML = `<option value="">전체 (${D.programs.length}개 사업)</option>` + [...groups].map(([m,ps])=>`<option value="${esc(m)}">${esc(m)} (${ps.length})</option>`).join('');
+let CUR = null, MF = '', SCOPE = null, groups = new Map();
+const scopeLabel = v => v==='hist' ? '평가이력카드 사업' : '’27 평가대상';
+function buildGroups(v){
+  groups = new Map(); for(const p of sorted){ if(!inScope(p, v)) continue; const k=mnS(p.ministry); if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(p); }
+  const n = [...groups.values()].reduce((a,b)=>a+b.length,0);
+  if(MF && !groups.has(MF)) MF = '';
+  mf.innerHTML = `<option value="">전체 (${scopeLabel(v)} ${n}개)</option>` + [...groups].map(([m,ps])=>`<option value="${esc(m)}">${esc(m)} (${ps.length})</option>`).join('');
+  mf.value = MF; SCOPE = v==='hist' ? 'hist' : 'target';
+}
 function buildTree(){
   sel.innerHTML = '';
+  const cur = D.programs.find(x=>x.id===CUR);
+  if(cur && (!inScope(cur, VIEW) || (MF && mnS(cur.ministry)!==MF))){   // 현재 사업이 이 화면 대상이 아니면 맨 위에 따로 표시
+    const o=document.createElement('option'); o.value=cur.id; o.dataset.name=cur.name; o.textContent = cur.name + (inScope(cur, VIEW) ? '' : ' (이 화면 대상 아님)'); sel.appendChild(o);
+  }
+  let n = 0;
   for(const [m, ps] of groups){
     if(MF && m!==MF) continue;
     const og = document.createElement('optgroup'); og.label = `${m} (${ps.length})`;
-    for(const p of ps){ const o=document.createElement('option'); o.value=p.id; o.dataset.name=p.name; o.textContent = p.name + (lowYears(p).length ? ' ●' : ''); og.appendChild(o); }
+    for(const p of ps){ const o=document.createElement('option'); o.value=p.id; o.dataset.name=p.name; o.textContent = p.name + (lowYears(p).length ? ' ●' : ''); og.appendChild(o); n++; }
     sel.appendChild(og);
   }
   markTree();
-  sel.title = `사업 ${D.programs.length}개 · 부처 ${groups.size}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✎는 사업평가 초안 있음`;
+  sel.title = `${scopeLabel(VIEW)} ${n}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✎는 사업평가 초안 있음`;
+  if(CUR) sel.value = CUR;
 }
 sel.addEventListener('change', e => show(e.target.value));
 mf.addEventListener('change', () => { MF = mf.value; buildTree(); const cur = D.programs.find(x=>x.id===CUR);
@@ -841,9 +874,11 @@ function renderKpis(p){
     `<div class="kpi"><b>${f26.length?f26.map(r=>`<span class="chip ${fisClass(r.result)}">${esc(r.result)}</span>`).join(' '):'<small>미수록</small>'}</b><span>’26 통합재정사업평가</span></div>`].join('');
 }
 // 화면(사업정보·사업평가·평가이력) 전환 + 절 이동: 왼쪽 메뉴(rail)
-const VIEWS = {info:'사업정보', eval:'사업평가', hist:'평가이력카드'}; let VIEW = 'hist';
+const VIEWS = {info:'사업정보', eval:'사업평가', hist:'평가이력카드'}; let VIEW = 'info';
 function setView(v, sec){
-  if(!VIEWS[v]) v='hist'; VIEW = v;
+  if(!VIEWS[v]) v='info'; VIEW = v;
+  if(SCOPE !== (v==='hist' ? 'hist' : 'target')){ buildGroups(v); buildTree(); }
+  document.querySelectorAll('#nav .ghead').forEach(b => { const cur = D.programs.find(x=>x.id===CUR); b.classList.toggle('na', !!cur && !inScope(cur, b.dataset.view)); });
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.view!==v; });
   document.querySelectorAll('#nav .ghead').forEach(b => b.classList.toggle('on', b.dataset.view===v));
   document.querySelectorAll('#nav .railgrp').forEach(g => g.classList.toggle('on', g.dataset.g===v));
@@ -862,14 +897,14 @@ function show(id){
   if(CUR && DIRTY){ clearTimeout(saveT); flush(); }
   const p = D.programs.find(x=>x.id===id) || D.programs.find(x=>x.id===SAMPLE); CUR = p.id;
   loadDraft(p.id); renderInfo(p); renderEval(p); render(p);
-  if(MF && mnS(p.ministry)!==MF){ MF=''; mf.value=''; buildTree(); }
-  sel.value = p.id; renderKpis(p);
+  if(MF && mnS(p.ministry)!==MF){ MF=''; mf.value=''; }
+  buildTree(); sel.value = p.id; renderKpis(p);
   crumb.innerHTML = `<b id="vt">${VIEWS[VIEW]}</b> · ${esc(p.name)}<br>${esc(p.fund)} · 세부사업 ${esc(p.id)}`;
   setView(VIEW);
 }
 window.addEventListener('hashchange', () => { const id=pickFromHash(), v=viewFromHash(); if(id && id!==CUR){ if(v) VIEW=v; show(id); } else if(v && v!==VIEW) setView(v); });
 window.addEventListener('pagehide', () => { if(DIRTY){ clearTimeout(saveT); flush(); } });
-buildTree(); VIEW = viewFromHash() || 'hist'; show(pickFromHash() || SAMPLE);
+VIEW = viewFromHash() || (D.single ? 'hist' : 'info'); buildGroups(VIEW); buildTree(); show(pickFromHash() || SAMPLE);
 }
 // ===== 시작: 자료가 내장되어 있으면 바로, 아니면(Supabase 배포본) 로그인 후 자료를 받아서 =====
 {
