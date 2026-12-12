@@ -130,6 +130,19 @@
     },
     user: () => S && S.user,
     rest,
+    // Storage(비공개 버킷): GET → Blob, POST → 업로드(덮어쓰기 없음), DELETE → 삭제. 권한은 storage.objects RLS
+    async storage(method, bucket, path, body){
+      const t = await token();
+      if(!t) throw Object.assign(new Error('로그인이 필요합니다'), {code: 'unauthenticated'});
+      const p = String(path).split('/').map(encodeURIComponent).join('/');
+      const url = C.url + '/storage/v1/object/' + (method === 'GET' ? 'authenticated/' : '') + bucket + '/' + p;
+      const h = {apikey: C.key, Authorization: 'Bearer ' + t};
+      if(method === 'POST'){ h['Content-Type'] = (body && body.type) || 'application/octet-stream'; h['x-upsert'] = 'false'; }
+      const r = await fetch(url, {method, headers: h, body: method === 'POST' ? body : undefined});
+      if(r.status === 401){ throw Object.assign(new Error('로그인이 만료되었습니다. 새로고침 후 다시 로그인해 주세요.'), {code: 'unauthenticated'}); }
+      if(!r.ok){ const j = await r.json().catch(() => ({})); throw Object.assign(new Error(msg(j)), {code: String(j.statusCode || r.status)}); }
+      return method === 'GET' ? r.blob() : r.json().catch(() => null);
+    },
     async logout(){
       try{ const t = S && S.access_token; if(t) await fetch(C.url + '/auth/v1/logout', {method: 'POST', headers: H({Authorization: 'Bearer ' + t})}); }catch(e){}
       save(null); location.reload();
