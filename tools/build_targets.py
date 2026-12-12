@@ -9,6 +9,7 @@ Usage: python3 -I tools/build_targets.py 선정안.xlsx data/history.json data/o
   · card  : 평가이력카드 화면 대상(개선필요사업 등급추이 xlsx 99개)
 - 평가대상에만 있는 사업: 등급은 열린재정 중소기업지원사업평가 결과(’21~’25, 사업명 정규화 일치)로 채우고,
   타 재정사업평가 결과도 같은 방식으로 결합. 지적·이행 원문은 없음.
+- 평가대상 사업의 field['2027'] = 선정안 SIMS 분야(내수→판로, 8개 분야 밖은 비움)
 - 모든 평가대상 사업에 t27 = {seq, field(SIMS 분야), budget26, account, start, end, subs[내역사업]} 를 붙임.
 """
 import sys, json, re, openpyxl
@@ -109,6 +110,15 @@ for p in new:
     p['low_count'] = len(lows)
 
 H['programs'] = H['programs'] + new
+# ’27 평가분야 = 선정안 SIMS 분야(현행 8개 분야로 환산: 내수→판로, 기타는 미지정). Supabase base_field·화면 fieldOf가 최근 연도 분야를 쓰므로 field['2027']에 둠
+SIMS2FIELD = {'내수': '판로'}
+FIELDS8 = ('창업', '금융', '기술', '수출', '판로', '경영', '인력', '회복')
+for p in H['programs']:
+    t = p.get('t27')
+    if t:
+        m = SIMS2FIELD.get(t['field'], t['field'])
+        if m in FIELDS8:
+            p['field']['2027'] = m
 H['targets_meta'] = {'source': '’27년 중소기업지원사업 성과평가 대상사업 선정안(9월말, 162ver)', 'base_year': '2026',
                      'count': len(T), 'subs': sum(len(t['subs']) for t in T.values()), 'budget26': sum(t['budget26'] or 0 for t in T.values()),
                      'card_overlap': sum(1 for p in H['programs'] if p['card'] and p['target']), 'new': len(new), 'new_with_grade': sum(1 for p in new if any(p['grade'].values()))}

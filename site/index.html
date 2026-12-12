@@ -515,7 +515,15 @@ let ROLE={role:'loading'}, ALLOWED=new Set(), ROLE_KEY='';
 const fullAccess = () => ROLE.role==='admin' || ROLE.role==='local';
 const isAllowed = id => fullAccess() || ALLOWED.has(id);
 const noAccess = () => !fullAccess() && ALLOWED.size===0;
-const scopedPrograms = () => D.programs.filter(p=>isAllowed(p.id));
+// 사업 범위: 평가기초자료·평가보고서관리·목록·홈 = 2027년 평가대상(target, 162개), 평가이력카드 = 개선필요사업 등급추이 수록(card, 99개). 표식 없는 옛 자료는 모두 대상
+const isTarget = p => !!p && p.target!==false, isCard = p => !!p && p.card!==false;
+const scopedPrograms = () => D.programs.filter(p=>isTarget(p) && isAllowed(p.id));
+const N_TARGET = D.programs.filter(isTarget).length;
+function scopeNote(p, v){
+  if(!p) return '';
+  if(v==='hist') return isCard(p) ? '' : `<div class="banner"><b>평가이력카드 미작성 사업.</b> 평가이력카드는 ’19~’26년 개선필요사업 등급추이에 오른 사업(${D.programs.filter(isCard).length}개)만 작성함. 이 사업은 2027년 평가대상${p.t27?`(선정안 연번 ${esc(p.t27.seq)}, SIMS 분야 ${esc(p.t27.field||'-')})`:''}임.</div>`;
+  return isTarget(p) ? '' : `<div class="banner"><b>2027년 평가대상 아님.</b> ’27년 평가대상 선정안(’26년 기준 ${N_TARGET}개 세부사업)에 없는 사업으로, 평가이력카드 열람용으로만 수록됨.</div>`;
+}
 const NAMES = new Map();
 const fmtT = t => { try{ const d=new Date(t); return isNaN(d) ? '' : d.toLocaleString('ko-KR',{year:'2-digit',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } };
 const fmtB = n => !n ? '' : n>=1048576 ? (n/1048576).toFixed(1)+'MB' : Math.max(1,Math.round(n/1024))+'KB';
@@ -670,7 +678,7 @@ const delBtn = (k, r) => canDel(r) ? `<button class="btn sm warn" type="button" 
 let DC_TYPE='전체';
 function renderDocs(p){
   document.getElementById('docs').innerHTML = `
-  <div class="fbar dc-pick"></div>
+  <div class="fbar dc-pick"></div>${scopeNote(p,'info')}
   <section>
     <h2 id="dc-list">기초자료 목록<span class="hint">기초조사보고서 · 지난 평가보고서(최근 3개년) · 타 평가보고서 · 예산설명서 · 국회자료 · 언론보도자료</span></h2>
     <div class="typebar" id="dc-types"></div>
@@ -698,7 +706,8 @@ function renderDocPick(p){
   const k=JSON.stringify([p.id, f, P.length, SETTINGS.map]); if(k===DC_PICK_KEY) return; DC_PICK_KEY=k;
   const fields=FIELDS.filter(x=>P.some(q=>fieldOf(q)===x)), un=P.some(q=>!fieldOf(q));
   let opts='';
-  for(const [m, ps] of groups){ const list=ps.filter(q=>isAllowed(q.id) && inF(q)); if(list.length) opts+=`<optgroup label="${esc(m)}">${list.map(q=>`<option value="${esc(q.id)}"${q.id===p.id?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`; }
+  if(!isTarget(p)) opts+=`<option value="${esc(p.id)}" selected>${esc(p.name)} (평가대상 아님)</option>`;
+  for(const [m, ps] of groups){ const list=ps.filter(q=>isTarget(q) && isAllowed(q.id) && inF(q)); if(list.length) opts+=`<optgroup label="${esc(m)}">${list.map(q=>`<option value="${esc(q.id)}"${q.id===p.id?' selected':''}>${esc(q.name)}</option>`).join('')}</optgroup>`; }
   const html = `<label><span>평가분야</span><select data-pick="field" aria-label="평가분야">
       ${fields.length>1||un?`<option value=""${f===''?' selected':''}>전체 분야</option>`:''}${fields.map(x=>`<option value="${esc(x)}"${x===f?' selected':''}>${esc(x)}</option>`).join('')}${un?`<option value="-"${f==='-'?' selected':''}>분야 미지정</option>`:''}</select></label>
     <label class="grow"><span>평가사업</span><select data-pick="prog" aria-label="평가사업">${opts}</select></label>`;
@@ -710,7 +719,7 @@ function onDocPick(e){
     DC_FIELD=e.target.value; const cur=D.programs.find(x=>x.id===CUR);
     const inF = q => DC_FIELD==='' || (DC_FIELD==='-' ? !fieldOf(q) : fieldOf(q)===DC_FIELD);
     if(cur && inF(cur)){ DC_PICK_KEY=''; renderDocPick(cur); return; }
-    const first=sorted.find(q=>isAllowed(q.id) && inF(q)); if(first) show(first.id, v);
+    const first=sorted.find(q=>isTarget(q) && isAllowed(q.id) && inF(q)); if(first) show(first.id, v);
   } else if(e.target.dataset.pick==='prog' && e.target.value){ show(e.target.value, v); }
 }
 document.getElementById('docs').addEventListener('change', onDocPick);
@@ -872,7 +881,7 @@ function renderWrite(p){
   const refHtml = lastLow ? `<div class="ref"><b>참고 · 직전 저성과 판정 ${lastLow}년 ${esc(p.grade[lastLow])}</b> — 권고 ${prevF.length}건${prevF.length?': '+prevF.map(f=>esc(f.title)).join(' · '):''}. 동일 주제의 재지적 여부를 사업환류에 기재. <a href="#p${esc(p.id)}-hist">평가이력카드에서 보기</a></div>`
                          : `<div class="ref"><b>참고</b> — ${Y0}~${Y1}년 저성과 판정 이력 없음.</div>`;
   const tone = toneCheck(), canSubmit = canLink();
-  document.getElementById('write').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 평가보고서 입력') + `
+  document.getElementById('write').innerHTML = `<div class="fbar dc-pick"></div>` + scopeNote(p,'write') + headHtml(p, '평가보고서관리 · 평가보고서 입력') + `
   <div class="ev-actions"><button class="btn pri" type="button" data-act="submitweb"${canSubmit?'':' disabled'}>평가보고서 제출</button><button class="btn" type="button" data-act="preview">템플릿 양식으로 보기</button><button class="btn" type="button" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" type="button" data-act="reset">초기화</button><span class="st" id="ev-st">작성 중인 내용은 이 브라우저에 자동 저장됨 · 제출할 때마다 제출 이력에 새 차수로 쌓임</span></div>
   ${refHtml}
   <section>
@@ -966,7 +975,7 @@ document.getElementById('write').addEventListener('change', e => { if(e.target.t
 
 // ---- 평가보고서 제출(파일) + 제출 이력
 function renderReport(p){
-  document.getElementById('report').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 평가보고서 제출') + `
+  document.getElementById('report').innerHTML = `<div class="fbar dc-pick"></div>` + scopeNote(p,'report') + headHtml(p, '평가보고서관리 · 평가보고서 제출') + `
   <section>
     <h2 id="rp-up"><span class="n">1</span>평가보고서 제출(파일)<span class="hint">${SUPA?'PDF·한글(HWP·HWPX)·워드 · 파일당 50MB':'PDF · 파일당 20MB · 한글 파일은 PDF로 변환'} · 웹에서 작성하려면 <a href="#p${esc(p.id)}-write">평가보고서 입력</a></span></h2>
     <div id="rp-form"></div>
@@ -976,7 +985,7 @@ function renderReport(p){
 }
 // ---- 제출 이력(별도 화면): 웹 작성·파일 제출본을 제출일시 순으로, 최종본 지정
 function renderSubs(p){
-  document.getElementById('subs').innerHTML = `<div class="fbar dc-pick"></div>` + headHtml(p, '평가보고서관리 · 제출 이력') + `
+  document.getElementById('subs').innerHTML = `<div class="fbar dc-pick"></div>` + scopeNote(p,'subs') + headHtml(p, '평가보고서관리 · 제출 이력') + `
   <section>
     <h2 id="rp-list">제출 이력<span class="hint">웹 작성·파일 제출본을 제출일시 순으로 · 정책평가팀이 최종본 지정</span></h2>
     <div id="rp-body"></div>
@@ -1477,16 +1486,17 @@ document.getElementById('adminView').addEventListener('drop', e => { const d=e.t
 const LS={q:'',m:'',f:'',g:'',r:'',d:'',k:'m',dir:1};
 const LS_COLS=[['m','부처'],['f','평가분야'],['name','사업명'],['id','세부사업ID'],['g','’26 등급'],['low','저성과','r'],['bud','’26 예산(백만원)','r'],['docs','기초자료','r'],['rep','’27 평가보고서']];
 function renderListShell(){
+  const TGROUPS=[...groups].filter(([m,ps])=>ps.some(isTarget)).map(([m])=>m);
   const el=document.getElementById('listView'); if(D.single){ el.innerHTML=''; return; }
   el.innerHTML = `<header class="head">
     <div><div class="eyebrow">2027년 중소기업 지원사업 성과평가</div>
-      <h1>전체 사업 목록<small>계속 평가 사업 ${D.programs.length}개 · 부처 ${groups.size}개 · 행을 누르면 사업정보로 이동</small></h1></div>
-    <div class="stamp">평가연도 2027 (’26년 실적)<b>${D.programs.length}개 사업</b>등급 수합본 ’26.10.23 기준</div>
+      <h1>전체 사업 목록<small>2027년 평가대상 ${N_TARGET}개(’26년 기준 세부사업) · 부처 ${TGROUPS.length}개 · 행을 누르면 사업정보로 이동</small></h1></div>
+    <div class="stamp">평가연도 2027 (’26년 실적)<b>${N_TARGET}개 사업</b>평가대상 선정안(9월말) 기준</div>
   </header>
   <div class="kpis k4" id="ls-kpi"></div>
   <div class="fbar">
     <input type="search" id="ls-q" placeholder="사업명·세부사업ID·부처 검색" aria-label="사업 검색">
-    <select id="ls-m" aria-label="부처"><option value="">부처 전체</option>${[...groups.keys()].map(m=>`<option>${esc(m)}</option>`).join('')}</select>
+    <select id="ls-m" aria-label="부처"><option value="">부처 전체</option>${TGROUPS.map(m=>`<option>${esc(m)}</option>`).join('')}</select>
     <select id="ls-f" aria-label="평가분야"><option value="">평가분야 전체</option>${FIELDS.map(f=>`<option>${esc(f)}</option>`).join('')}<option value="-">미지정</option></select>
     <select id="ls-g" aria-label="’26 등급"><option value="">’26 등급 전체</option><option>우수</option><option>보통</option><option>개선필요</option><option value="-">미평가</option></select>
     <select id="ls-r" aria-label="’27 평가보고서"><option value="">’27 보고서 전체</option><option value="미제출">미제출</option><option value="제출">제출(최종 전)</option><option value="최종">최종</option></select>
@@ -1502,7 +1512,7 @@ function renderListShell(){
   el.addEventListener('keydown', e => { const tr=e.target.closest('tr[data-id]'); if(tr && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); location.hash='#p'+tr.dataset.id+'-info'; } });
 }
 function lsRow(p){ const ser=p.info&&p.info.series; return {p, m:mnS(p.ministry), f:fieldOf(p), name:p.name, id:p.id, g:p.grade['2026']||'', low:lowYears(p).length,
-  bud:ser&&ser['2026']?ser['2026']:null, docs:MATS.filter(r=>r.programId===p.id).length, rep:repStatus(p.id,REPORT_YEAR)}; }
+  bud:ser&&ser['2026']?ser['2026']:(p.t27&&p.t27.budget26)||null, docs:MATS.filter(r=>r.programId===p.id).length, rep:repStatus(p.id,REPORT_YEAR)}; }
 function renderListBody(){
   const body=document.getElementById('ls-body'); if(!body) return;
   const q=LS.q.trim().toLowerCase();
@@ -1522,6 +1532,7 @@ function renderListBody(){
 }
 
 function render(p){
+  if(!isCard(p)){ document.getElementById('card').innerHTML = headHtml(p, '평가이력카드') + scopeNote(p, 'hist'); return; }
   const lows = lowYears(p); const evalYears = YEARS.filter(y=>p.grade[y]);
   const lastLow = lows.length ? lows[lows.length-1] : null;
   const cons = consecutive(p);
@@ -1668,15 +1679,17 @@ let CUR = null;
 function buildTree(){
   sel.innerHTML = ''; let n=0, g=0;
   for(const [m, all] of groups){
-    const ps=all.filter(p=>isAllowed(p.id)); if(!ps.length) continue; g++; n+=ps.length;
+    const ps=all.filter(p=>isCard(p) && isAllowed(p.id)); if(!ps.length) continue; g++; n+=ps.length;
     const og = document.createElement('optgroup'); og.label = `${m} (${ps.length})`;
     for(const p of ps){ const o=document.createElement('option'); o.value=p.id; o.textContent = p.name; og.appendChild(o); }
     sel.appendChild(og);
   }
   if(!n){ const o=document.createElement('option'); o.value=''; o.textContent = ROLE.role==='loading' ? '권한 확인 중…' : '열람 가능한 사업 없음'; sel.appendChild(o); }
+  const cur=D.programs.find(x=>x.id===CUR);
+  if(cur && !isCard(cur) && isAllowed(CUR)){ const o=document.createElement('option'); o.value=cur.id; o.textContent=cur.name+' (이력카드 없음)'; sel.prepend(o); }
   sel.disabled = !n; if(CUR && isAllowed(CUR)) sel.value=CUR;
   markTree();
-  sel.title = `사업 ${n}개 · 부처 ${g}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✓는 ’27 평가보고서 최종본 있음`;
+  sel.title = `평가이력카드 사업 ${n}개 · 부처 ${g}개 · 사업명 뒤 ●는 ${Y0}~${Y1} 저성과 이력, ✓는 ’27 평가보고서 최종본 있음`;
 }
 function markTree(){ document.querySelectorAll('#pick option').forEach(o => { const p=D.programs.find(x=>x.id===o.value); if(!p) return; o.textContent = p.name + (lowYears(p).length ? ' ●' : '') + (repStatus(p.id, REPORT_YEAR)==='최종' ? ' ✓' : ''); }); }
 sel.addEventListener('change', e => { if(e.target.value) show(e.target.value, GLOBAL_VIEWS.has(VIEW) ? 'info' : VIEW); });
@@ -1730,7 +1743,7 @@ function show(id, view, sec){
     } else {
       CUR = p.id;
       render(p); renderDocs(p); renderWrite(p); renderReport(p); renderSubs(p); refresh();
-      sel.value = p.id;
+      buildTree(); sel.value = p.id;
     }
   } finally { IN_SHOW=false; }
   setView(view || (REQ&&REQ.v) || VIEW, sec);
@@ -1753,7 +1766,7 @@ document.getElementById('brand').addEventListener('click', e => { if(D.single) r
   else if(window.SB){
     SB.ready().then(async () => {
       msg('자료를 불러오는 중…');
-      const [meta, progs] = await Promise.all([SB.rest('app_meta?select=key,value'), SB.rest('programs?select=data&order=id')]);
+      const [meta, progs] = await Promise.all([SB.rest('app_meta?select=key,value&key=neq.index_body'), SB.rest('programs?select=data&order=id')]);
       const D = {single:false, supabase:true}; meta.forEach(m => { D[m.key] = m.value; });
       if(!D.years) D.years = ['2020','2021','2022','2023','2024','2025','2026'];
       D.programs = progs.map(r => r.data);       // 서버 RLS: 정책평가팀은 전체, 평가위원은 승인된 소관 분야 사업만

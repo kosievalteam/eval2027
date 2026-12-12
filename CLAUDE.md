@@ -6,7 +6,8 @@
 
 ## 구성 한눈에
 
-- 원본: 이 저장소(`kosievalteam/eval2027`, 비공개), 작업 브랜치 `web-menu3-supabase`
+- 원본: 이 저장소(`kosievalteam/eval2027`), 작업 브랜치 `web-menu3-supabase`
+  * 2026-12-12 확인: 저장소가 **공개** 상태. 평가대상 선정안에서 만든 `data/history_2027.json`과 그것을 내장한 `card/` 빌드는 커밋하지 않음(.gitignore)
 - 배포: 공개 저장소 `kosievalteam/eval2027-web`의 `main` 루트 → Vercel(https://eval2027-web.vercel.app)과 GitHub Pages(https://kosievalteam.github.io/eval2027-web/)에 자동 반영
 - 자료·권한: Supabase 프로젝트 `eval2027`(id `oiarkjdhzriqwehwsdqv`). 화면에는 자료가 없고 로그인 후 RLS가 허용한 것만 받음
 - 화면 틀 하나(`card/template.html`)에서 두 판을 만든다
@@ -36,13 +37,19 @@
 - 핵심 함수: `is_admin()`, `is_member()`, `can_see(program_id)`, `program_field(pid)`, `set_final_report(rid, make_final)`
 - 첫 관리자 추가·변경은 SQL: `insert into public.staff(email, note) values ('이름@kosi.re.kr', '정책평가팀');`
 
+## 사업 범위(2026-12)
+
+- 평가기초자료·평가보고서관리·목록·홈 = 2027년 평가대상 162개(`target`), 평가이력카드 = 등급추이 99개(`card`). 템플릿의 `isTarget`·`isCard`·`scopeNote`
+- 결합 자료: `python -I tools/build_targets.py <선정안.xlsx> data/history.json data/openfiscal_results.json data/history_2027.json --jobs data/jobs_eval_2026.json` (xlsx는 사용자 보관)
+- 자료를 바꾸면 Supabase `programs`에 다시 적재: `supabase/seed_upload.sql`(1회용 함수) → `tools/push_supabase.py` → 함수 삭제. `app_meta.index_body`(옛 목록 본문)는 쓰지 않음
+
 ## 빌드
 
 ```bash
-python -I tools/build_card.py card/template.html data/history.json card/eval_history_card.html --budget data/openfiscal_budget.json
-python -I tools/build_card.py card/template.html data/history.json "card/examples/2030200_고용유지지원금.html" --only 2030200 --budget data/openfiscal_budget.json
-python -I tools/build_card.py card/template.html data/history.json "card/examples/3633100_소상공인재기지원.html" --only 3633100 --budget data/openfiscal_budget.json
-python -I tools/build_card.py card/template.html data/history.json site/eval_history_card.html --budget data/openfiscal_budget.json --supabase
+python -I tools/build_card.py card/template.html data/history_2027.json card/eval_history_card.html --budget data/openfiscal_budget.json
+python -I tools/build_card.py card/template.html data/history_2027.json "card/examples/2030200_고용유지지원금.html" --only 2030200 --budget data/openfiscal_budget.json
+python -I tools/build_card.py card/template.html data/history_2027.json "card/examples/3633100_소상공인재기지원.html" --only 3633100 --budget data/openfiscal_budget.json
+python -I tools/build_card.py card/template.html data/history_2027.json site/eval_history_card.html --budget data/openfiscal_budget.json --supabase
 cp site/eval_history_card.html site/index.html      # index.html = 앱과 같은 파일
 ```
 
