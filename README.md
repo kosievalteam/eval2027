@@ -39,13 +39,15 @@
 
 ## Supabase 연동(로그인 배포본)
 
-□ 공개 웹(GitHub Pages)에는 자료 없는 화면만 두고, 자료와 평가보고서 초안은 Supabase 프로젝트 `eval2027`(oiarkjdhzriqwehwsdqv)에 둠. biz_info와 같은 방식(외부 라이브러리 없이 fetch로 REST 호출)
+□ 공개 웹(GitHub Pages)에는 자료 없는 화면만 두고, 자료와 평가보고서 초안은 Supabase 프로젝트 `kosievalteam's Project`(ryrhtvaeutqejdekpari)에 둠(2026.12.26 옛 `eval2027` 프로젝트에서 옮김). biz_info와 같은 방식(외부 라이브러리 없이 fetch로 REST 호출)
+ - 다른 앱과 같은 프로젝트를 쓰므로 DB의 표·함수·버킷 이름은 모두 `eval2027_`로 시작함. 아래 설명과 화면 코드의 짧은 이름(`programs` 등)에는 `supa.js`가 `config.js`의 `prefix`를 붙임. SQL 편집기에서는 `eval2027_`를 직접 붙여야 함
+ - `supabase/migrations/`는 옛 프로젝트용 기록(접두어 없음)이므로 지금 프로젝트에서 실행하지 않음
 
 ○ 배포본 `site/`: `eval_history_card.html`·`index.html`(자료 없음), `config.js`(주소·publishable 키, 공개되어도 되는 값), `supa.js`(로그인·회원가입 화면과 REST), `.nojekyll`
  - 로그인하면 `app_meta`(연도·메타·목록 본문)와 `programs`(평가대상 162 ∪ 이력카드 99 = 218개 사업 자료)를 받아 화면을 그림. 초안은 `drafts` 표에 저장(15초마다 현재 사업, 30초마다 전체 초안 목록을 다시 읽어 다른 평가위원의 수정을 반영)
  - `card/`의 자료 내장본(Claude 게시본·오프라인용)은 그대로이며, 내장본의 초안은 Supabase가 아닌 Claude 공유 저장소 또는 브라우저에 저장됨
-○ 접근 통제(RLS, `supabase/migrations/`): 로그인한 구성원만 읽기·초안 쓰기. 구성원은 `@kosi.re.kr` 이메일 또는 `allowed_emails` 표에 등록된 이메일이며, 그 밖의 이메일은 가입 자체가 거부됨. 비로그인(anon)은 모든 표 접근 불가
- - 허용 명단 추가(SQL 편집기): `insert into public.allowed_emails(email, note) values ('이름@example.com', '외부 평가위원');`
+○ 접근 통제(RLS, `supabase/migrations/`): 로그인한 구성원만 읽기·초안 쓰기. 구성원은 `@kosi.re.kr`·`@korea.kr` 이메일 또는 정책평가팀이 승인(등록)한 이메일이며, 그 밖의 이메일은 가입 자체가 거부됨. 승인은 회원·분야 관리의 '가입 허용 이메일'에 등록하는 것(`allowed_emails`). 가입 규칙은 함수 `restrict_signup_domain`에 있고 같은 프로젝트의 다른 앱과 함께 씀. 비로그인(anon)은 모든 표 접근 불가
+ - 허용 명단 추가(SQL 편집기): `insert into public.eval2027_allowed_emails(email, note) values ('이름@example.com', '외부 평가위원');`
  - 초안 저장 시 수정자·시각은 서버 트리거가 기록
 ○ 자료 갱신: 카드·목록 재생성 후 적재
 ```bash
@@ -57,7 +59,7 @@ SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp
 # 끝나면 seed_upload.sql 맨 아래 drop 두 줄 실행
 ```
 ○ 공개 배포: 공개 저장소 `kosievalteam/eval2027-web`(`main`, 루트)에 `site/` 내용을 복사해 푸시하면 GitHub Pages(https://kosievalteam.github.io/eval2027-web/)에 반영. Vercel 프로젝트 eval2027-web도 같은 저장소 `main`을 배포(https://eval2027-web.vercel.app)
-○ Supabase 대시보드에서 할 일: Authentication → URL Configuration의 Site URL·Redirect URLs에 배포 주소(`https://kosievalteam.github.io/eval2027-web/`) 등록. 가입 확인 메일 링크가 이 주소로 돌아옴. 기본 메일 발송은 시간당 몇 통으로 제한되어 있어 사용자가 많으면 SMTP 설정 필요
+○ Supabase 대시보드에서 할 일: Authentication → URL Configuration의 Redirect URLs에 배포 주소(`https://eval2027-web.vercel.app/**`, `https://kosievalteam.github.io/eval2027-web/**`) 등록. Site URL은 다른 앱과 함께 쓰므로 이 앱 때문에 바꾸지 않음. 가입 확인 메일 링크가 이 주소로 돌아옴. 기본 메일 발송은 시간당 몇 통으로 제한되어 있어 사용자가 많으면 SMTP 설정 필요
 
 ## 파일
 
@@ -71,7 +73,7 @@ SEED_TOKEN=<같은 토큰> python3 -I tools/push_supabase.py card/config.js /tmp
 | `docs/HANDOVER.md` | 인수인계: 산출물 위치·원본 자료·화면 구조·재생성 절차·미결 과제·운영 주의 |
 | `site/` | Supabase 로그인 배포본(자료 없음): 카드·목록 화면, `config.js`, `supa.js` |
 | `card/supa.js`·`card/config.js` | Supabase 로그인·REST 모듈과 접속 정보(publishable 키) |
-| `supabase/migrations/`·`supabase/seed_upload.sql` | DB 구조·RLS 정책, 자료 적재용 1회성 함수 |
+| `supabase/migrations/`·`supabase/seed_upload.sql` | 옛 프로젝트의 DB 구조·RLS 정책 기록(실행하지 않음), 자료 적재용 1회성 함수 |
 | `tools/push_supabase.py` | 카드 자료·목록 본문을 Supabase에 적재 |
 | `card/template.html` | 카드 서식·렌더링 로직(`__DATA__` 자리에 데이터 삽입) |
 | `data/history.json` | xlsx 등급 + hwp 지적·권고·이행조치를 세부사업 단위로 결합한 데이터 |

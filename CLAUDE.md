@@ -9,7 +9,9 @@
 - 원본: 이 저장소(`kosievalteam/eval2027`), 작업 브랜치 `web-menu3-supabase`
   * 2026-12-12 확인: 저장소가 **공개** 상태. 평가대상 선정안에서 만든 `data/history_2027.json`과 그것을 내장한 `card/` 빌드는 커밋하지 않음(.gitignore)
 - 배포: 공개 저장소 `kosievalteam/eval2027-web`의 `main` 루트 → Vercel(https://eval2027-web.vercel.app)과 GitHub Pages(https://kosievalteam.github.io/eval2027-web/)에 자동 반영
-- 자료·권한: Supabase 프로젝트 `eval2027`(id `oiarkjdhzriqwehwsdqv`). 화면에는 자료가 없고 로그인 후 RLS가 허용한 것만 받음
+- 자료·권한: Supabase 프로젝트 `kosievalteam's Project`(id `ryrhtvaeutqejdekpari`, 2026-12-26 옛 `eval2027` 프로젝트에서 옮기고 옛것은 삭제). 화면에는 자료가 없고 로그인 후 RLS가 허용한 것만 받음
+  * HR앱·biz_info와 같은 프로젝트를 쓰므로 이 앱의 표·함수·버킷은 DB에서 모두 `eval2027_`로 시작함(`eval2027_programs`, `eval2027_is_admin()`, 버킷 `eval2027_evalfiles`). 화면 코드와 이 문서는 짧은 이름을 쓰고 `supa.js`가 `config.js`의 `prefix`를 붙임. **SQL을 직접 쓸 때는 반드시 `eval2027_`를 붙일 것**
+  * `supabase/migrations/`는 옛 프로젝트용 기록이라 접두어가 없음. 지금 프로젝트에서 실행하지 말 것(12월 14~15일에 추가된 배정·채점 구조도 들어 있지 않음)
 - 화면 틀 하나(`card/template.html`)에서 두 판을 만든다
   - `site/`(Supabase판, 자료 없음): `--supabase`로 빌드. 배포 대상
   - `card/`(자료 내장판): Claude 웹앱 게시용. 저장소는 Claude 웹앱 db/assets. 로컬 파일로 열면 기초자료·보고서는 동작 안 함
@@ -33,15 +35,15 @@
 ## 역할과 권한(Supabase RLS가 실제로 막음)
 
 - 정책평가팀(관리자) = `staff` 표의 이메일. 전 사업 열람, 승인·분야 설정·최종본 지정·기초자료 등록/삭제
-- 평가위원 = 구성원(`@kosi.re.kr` 또는 `allowed_emails`)으로 가입 → `reviewers`에 담당 분야 신청 → 관리자가 `approvals`에 승인 → **승인 분야 사업만** `programs`·`materials`·`reports`·Storage(`evalfiles` 버킷) 접근
+- 평가위원 = 구성원(`@kosi.re.kr`·`@korea.kr` 또는 승인되어 `allowed_emails`에 등록된 이메일)으로 가입 → `reviewers`에 담당 분야 신청 → 관리자가 `approvals`에 승인 → **승인 분야 사업만** `programs`·`materials`·`reports`·Storage(`evalfiles` 버킷) 접근
 - 핵심 함수: `is_admin()`, `is_member()`, `can_see(program_id)`, `program_field(pid)`, `set_final_report(rid, make_final)`
-- 첫 관리자 추가·변경은 SQL: `insert into public.staff(email, note) values ('이름@kosi.re.kr', '정책평가팀');`
+- 첫 관리자 추가·변경은 SQL: `insert into public.eval2027_staff(email, note) values ('이름@kosi.re.kr', '정책평가팀');`
 
 ## 사업 범위(2026-12)
 
 - 평가기초자료·평가보고서관리·목록·홈 = 2027년 평가대상 162개(`target`), 평가이력카드 = 등급추이 99개(`card`). 템플릿의 `isTarget`·`isCard`·`scopeNote`
 - 결합 자료: `python -I tools/build_targets.py <선정안.xlsx> data/history.json data/openfiscal_results.json data/history_2027.json --jobs data/jobs_eval_2026.json` (xlsx는 사용자 보관)
-- 자료를 바꾸면 Supabase `programs`에 다시 적재: `supabase/seed_upload.sql`(1회용 함수) → `tools/push_supabase.py` → 함수 삭제. `app_meta.index_body`(옛 목록 본문)는 쓰지 않음
+- 자료를 바꾸면 Supabase `eval2027_programs`에 다시 적재: `supabase/seed_upload.sql`(1회용 함수) → `tools/push_supabase.py` → 함수 삭제. `app_meta.index_body`(옛 목록 본문)는 쓰지 않음
 
 ## 빌드
 

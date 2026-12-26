@@ -12,7 +12,7 @@
  - 데이터: `data/history.json`(등급·지적·권고·이행조치 결합), `data/openfiscal_results.json`(열린재정 재정사업평가결과 7,086행), `data/openfiscal_budget.json`(예산 시계열·분류 코드·총괄표), `data/jobs_eval_2026.json`(’26 일자리사업평가 162건)
  - 설명서: `README.md`(구성·한계·재생성 명령·적용 례), 본 문서(인수인계)
 
- - Supabase 로그인 배포본: `site/`(자료 없음) + Supabase 프로젝트 eval2027(oiarkjdhzriqwehwsdqv). 자료 99개 사업·메타 7건 적재 완료(2026.11.28), 초안 표는 비어 있음. 구성·갱신 절차는 README 'Supabase 연동'
+ - Supabase 로그인 배포본: `site/`(자료 없음) + Supabase 프로젝트 kosievalteam's Project(ryrhtvaeutqejdekpari, 2026.12.26 옛 eval2027 프로젝트에서 옮김, 표·함수·버킷 이름은 eval2027_로 시작). 자료 99개 사업·메타 7건 적재 완료(2026.11.28), 초안 표는 비어 있음. 구성·갱신 절차는 README 'Supabase 연동'
   * 공개 웹(같은 저장소 `kosievalteam/eval2027-web` `main`을 두 곳이 배포): Vercel https://eval2027-web.vercel.app (Vercel 프로젝트 eval2027-web, 2026.11.29 eval2027 → eval2027-web으로 Git 연결 변경, 옛 eval2027.vercel.app 은 404) · GitHub Pages https://kosievalteam.github.io/eval2027-web/
   * 이전 Vercel 배포(옛 브랜치, 자료 내장본)는 배포별 주소로 남을 수 있으므로 Vercel Deployments에서 삭제 필요
   * eval2027-web 저장소에는 `site/` 내용만 복사. 두 주소 모두 로그인 화면 → 구성원만 자료 열람. 옛 주소(kosievalteam.github.io/eval2027)는 2026.11.28 내림
@@ -62,7 +62,7 @@
 
 □ 운영 시 주의 사항
 
-○ Supabase: 가입은 @kosi.re.kr 또는 allowed_emails 등록 이메일만 가능. 대시보드의 Site URL·Redirect URLs에 배포 주소를 넣어야 가입 확인 메일 링크가 동작. 자료 갱신 시 1회성 적재 함수는 쓰고 나서 반드시 삭제
+○ Supabase: 가입은 @kosi.re.kr·@korea.kr 이메일 또는 정책평가팀이 '가입 허용 이메일'에 등록해 승인한 이메일만 가능. 대시보드의 Redirect URLs에 배포 주소를 넣어야 가입 확인 메일 링크가 동작. 자료 갱신 시 1회성 적재 함수는 쓰고 나서 반드시 삭제
 
 ○ 게시본은 작성자만 열람 가능한 상태이므로 평가위원 초대(Contributor 이상이어야 초안 저장 가능, Viewer는 읽기 전용) 후 사용
 ○ 등급 추이의 첫 저성과 연도·횟수는 표시 범위(’20~)로 다시 계산되어 xlsx의 ’19년 포함 값과 다를 수 있음
