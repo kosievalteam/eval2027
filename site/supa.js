@@ -3,7 +3,9 @@
    · 로그인 화면은 이 파일이 그려 넣음. 로그인하면 SB.ready() 가 풀리고 앱이 자료를 불러옴
    · 가입은 @kosi.re.kr 또는 허용 명단(allowed_emails) 이메일만 가능(서버 트리거가 거부) */
 (function(){
-  const C = window.SUPA || {}, KEY = 'eval2027.sb.session';
+  const C = window.SUPA || {}, KEY = 'eval2027.sb.session.v2', PRE = C.prefix || '';   // v2: 프로젝트 이전으로 옛 로그인 정보는 쓰지 않음
+  // 화면 코드는 짧은 이름(programs, rpc/is_admin)을 쓰고, 요청을 보낼 때 접두어를 붙임
+  const named = path => path.startsWith('rpc/') ? 'rpc/' + PRE + path.slice(4) : PRE + path;
   let S = null;
   try{ S = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch(e){}
   const save = s => { S = s; try{ s ? localStorage.setItem(KEY, JSON.stringify(s)) : localStorage.removeItem(KEY); }catch(e){} };
@@ -41,7 +43,7 @@
     opt = opt || {};
     const t = await token();
     if(!t) throw Object.assign(new Error('로그인이 필요합니다'), {code: 'unauthenticated'});
-    const r = await fetch(C.url + '/rest/v1/' + path, {method: opt.method || 'GET',
+    const r = await fetch(C.url + '/rest/v1/' + named(path), {method: opt.method || 'GET',
       headers: H(Object.assign({Authorization: 'Bearer ' + t}, opt.headers || {})),
       body: opt.body === undefined ? undefined : JSON.stringify(opt.body)});
     if(r.status === 401){ save(null); throw Object.assign(new Error('로그인이 만료되었습니다. 새로고침 후 다시 로그인해 주세요.'), {code: 'unauthenticated'}); }
@@ -135,7 +137,7 @@
       const t = await token();
       if(!t) throw Object.assign(new Error('로그인이 필요합니다'), {code: 'unauthenticated'});
       const p = String(path).split('/').map(encodeURIComponent).join('/');
-      const url = C.url + '/storage/v1/object/' + (method === 'GET' ? 'authenticated/' : '') + bucket + '/' + p;
+      const url = C.url + '/storage/v1/object/' + (method === 'GET' ? 'authenticated/' : '') + PRE + bucket + '/' + p;
       const h = {apikey: C.key, Authorization: 'Bearer ' + t};
       if(method === 'POST'){ h['Content-Type'] = (body && body.type) || 'application/octet-stream'; h['x-upsert'] = 'false'; }
       const r = await fetch(url, {method, headers: h, body: method === 'POST' ? body : undefined});
