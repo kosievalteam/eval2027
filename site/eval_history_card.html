@@ -277,6 +277,69 @@ a.brand{color:var(--ink);text-decoration:none} a.brand:hover{text-decoration:non
 .rd-t{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0} .rd-t th,.rd-t td{border:1px solid #9aa3ad;padding:5px 8px;text-align:left;vertical-align:top} .rd-t th{background:#eef2f4;white-space:nowrap;width:1%}
 @media (max-width:600px){.rdoc{padding:18px 14px}}
 @media print{ html.rd-printing body > *:not(#rd-modal){display:none!important} html.rd-printing .rd-modal{position:static;background:none;padding:0;overflow:visible} html.rd-printing .rd-bar{display:none} html.rd-printing .rd-box{box-shadow:none;max-width:none} }
+/* ---- 평가보고서 입력: ’27년 작성 양식 */
+.fm-sec{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.fm-row{display:grid;grid-template-columns:10.5em minmax(0,1fr);border-top:1px solid var(--line-2)}
+.fm-row:first-child{border-top:0}
+.fm-row>.lb{background:var(--navy-soft);padding:10px 12px;font-weight:800;font-size:13px;line-height:1.45}
+.fm-row>.bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:700px){.fm-row{grid-template-columns:1fr}}
+.fm-sub{font-weight:800;font-size:13.5px;color:var(--teal-deep);margin-top:6px}
+.fm-it{display:flex;flex-direction:column;gap:6px;padding:4px 0 6px 10px;border-left:2px solid var(--line-2)}
+.fm-it>.nm{font-weight:700;font-size:13px}
+.fm-asp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.fm-asp .lab{font-size:12px;font-weight:700;color:var(--ink-2);grid-column:1/-1}
+@media (max-width:700px){.fm-asp{grid-template-columns:1fr}}
+.fm-l{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.fm-ev{margin-top:4px;padding:8px 10px;border:1px dashed var(--line);border-radius:var(--r-md);background:var(--dim-bg)}
+.fm-cap{font-size:12.5px;font-weight:700;text-align:center} .fm-cap span{font-weight:400;color:var(--ink-3);font-size:11.5px}
+.gd{font-size:12px;color:var(--ink-2);line-height:1.6}
+.gd summary{cursor:pointer;color:var(--teal-deep);font-weight:700;font-size:11.5px;width:max-content}
+.gd>div{padding:6px 10px;margin-top:4px;background:var(--warn-soft);border-radius:var(--r-md);white-space:pre-line}
+.tw{overflow-x:auto;max-width:100%}
+.ft{border-collapse:collapse;font-size:12.5px;width:100%}
+.ft th,.ft td{border:1px solid var(--line);padding:4px 6px;text-align:center;white-space:nowrap}
+.ft td.l{text-align:left;white-space:normal}
+.ft th{background:var(--head);font-size:11.5px;color:var(--ink-2)}
+.ft td.kh{text-align:left;background:var(--dim-bg);white-space:normal}
+.ev .ft input[type=text]{font-size:12.5px;padding:4px 6px;border-radius:var(--r-sm);width:6.5em;text-align:right}
+.ev .ft input.w{width:13em;text-align:left} .ev .ft input.u{width:6em;text-align:left}
+.ft .c{color:var(--teal-deep);font-weight:700}
+.ft .ck{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.subsl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:700px){.subsl{grid-template-columns:1fr}}
+.flow{display:flex;flex-direction:column;gap:6px}
+.fst{display:grid;grid-template-columns:1.6em 13em minmax(0,1fr) auto;gap:6px;align-items:start}
+.fst .m{font-weight:900;color:var(--teal);padding-top:8px;text-align:center}
+.fst .x,.ft .x{font:inherit;font-size:12px;color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:var(--r-sm);padding:4px 7px;cursor:pointer;margin-top:4px}
+@media (max-width:700px){.fst{grid-template-columns:1.6em minmax(0,1fr) auto}.fst textarea{grid-column:2/3}}
+/* 제출본(템플릿 양식) */
+.rd27 .f-title{border:2px solid #111;padding:8px 12px;font-size:18px;font-weight:900;text-align:center;margin-bottom:10px}
+.rd27 .f-hd{display:grid;grid-template-columns:5.5em minmax(0,1fr);background:#e9ecee;margin-bottom:4px}
+.rd27 .f-hd .sq{background:#00646e;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px;padding:6px}
+.rd27 .f-hd dl{margin:0;padding:6px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;align-items:baseline}
+.rd27 .f-hd dt{font-size:11.5px;color:#555} .rd27 .f-hd dd{margin:0;font-weight:800;color:#0b3a8c}
+.rd27 .f-meta{font-size:11.5px;color:#666;text-align:right;margin:0 0 10px}
+.rd27 .f-sec{font-size:15px;font-weight:900;margin:18px 0 6px;display:flex;align-items:center;gap:6px}
+.rd27 .f-sec b{background:#111;color:#fff;width:1.45em;height:1.45em;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px}
+.rd27 .f-t{border-collapse:collapse;width:100%;font-size:13px;border-top:2px solid #333}
+.rd27 .f-t>tbody>tr>th{background:#e9edf0;width:8.5em;text-align:left;padding:8px;border-bottom:1px solid #9aa3ad;vertical-align:middle;font-weight:700}
+.rd27 .f-t>tbody>tr>th.cap{width:auto;text-align:center;background:#c9d6db}
+.rd27 .f-t>tbody>tr>td{padding:8px 10px;border-bottom:1px solid #9aa3ad;vertical-align:top}
+.rd27 .f-subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+.rd27 .f-in{border-collapse:collapse;width:100%;font-size:12px;margin:4px 0;text-align:center}
+.rd27 .f-in th,.rd27 .f-in td{border:1px solid #9aa3ad;padding:3px 5px}
+.rd27 .f-in th{background:#f4efd9;font-weight:700} .rd27 .f-in td.l{text-align:left}
+.rd27 .f-cap{text-align:center;font-weight:700;font-size:12.5px;margin-top:6px} .rd27 .f-unit{text-align:right;font-size:11px;color:#555}
+.rd27 .f-note{font-size:11.5px;color:#444}
+.rd27 .f-sub{font-weight:800;margin:10px 0 2px}
+.rd27 .f-ev{border:1px solid #9aa3ad;padding:6px 10px;margin-top:10px;font-size:12.5px;background:#fafafa}
+.rd27 .f-flow{display:flex;gap:4px;align-items:stretch;flex-wrap:wrap}
+.rd27 .f-flow .bx{border:1px solid #555;flex:1 1 7em;min-width:6.5em;font-size:12px}
+.rd27 .f-flow .bx .h{border-bottom:1px solid #555;text-align:center;font-weight:700;padding:3px;background:#f4f6f7}
+.rd27 .f-flow .bx .b{padding:3px 5px} .rd27 .f-flow .ar{align-self:center;font-size:11px}
+.rd27 .f-g{color:#00646e} .rd27 .f-off{color:#999}
+@media (max-width:600px){.rd27 .f-t>tbody>tr>th{width:5.5em;padding:6px}.rd27 .f-subs{grid-template-columns:1fr}}
 /* ---- 하단 기관 로고 */
 .sitefoot{margin-top:auto;border-top:1px solid var(--line);background:var(--sheet);padding:18px max(16px,env(safe-area-inset-right,0px),calc((100% - 1100px) / 2)) 22px max(16px,env(safe-area-inset-left,0px),calc((100% - 1100px) / 2));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .sf-logos{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
@@ -799,12 +862,7 @@ async function submitDoc(f){
 
 // ===== 평가보고서관리: 평가보고서 입력(웹 작성, 템플릿 양식) · 평가보고서 제출(파일) =====
 // 두 경로의 제출본은 reports에 한 건씩 쌓이고(kind web·file), 같은 사업·연도 안에서 제출일시 순으로 n차가 됨
-const STAGES = [
-  {k:'plan', no:'1', name:'사업기획', hint:'사업 필요성·내용 연계성: 법적 근거, 국정과제, 상위계획, 사업목적, 추진체계'},
-  {k:'run',  no:'2', name:'사업운영', hint:'예산 집행·사업관리: 집행률·실집행률, 집행 절차, 유사·중복성, 사업관리'},
-  {k:'perf', no:'3', name:'사업성과', hint:'성과지표·달성도·우수성: 정량 성과, 달성률, 핵심 성과사례'},
-  {k:'fb',   no:'4', name:'사업환류', hint:'환류·제도개선: 외부 지적사항 환류, 자체 제도개선, 향후 환류 강화'},
-];
+// ---- 평가보고서 입력: ’27년 중소기업 지원사업 성과평가보고서 작성 양식(붙임 4)과 같은 순서·항목
 const GRADES = [['우수','g-ok'],['보통','g-mid'],['개선필요','g-bad']];
 const TONE = [
   [/확인(할 수 없|이 어려|되지 않|하기 어려)/,'자료 보강이 요구됨'],[/판단(할 수 없|하기 어려)|평가가 어려|평가 불가/,'자료 보강이 요구됨'],[/검증하기 어려|인정이 어려|의문임/,'보완이 요구됨'],
@@ -814,117 +872,282 @@ const TONE = [
   [/필요해 보임|필요한데|궁금함|부차적/,'객관 표현으로 변환'],[/검토(해볼|할) 수 있을 것/,'검토가 권장됨'],[/상대적으로 미흡/,'측면의 보완이 요구됨'],
   [/산업통상부/,'산업통상자원부'],[/중기부/,'중소벤처기업부'],[/체재|혁력|검코|콘테츠|반양하기|불문명/,'오탈자 정정'],
 ];
-function emptyDraft(){ return {year:REPORT_YEAR, reviewer:'', date:'', grade:'', opinion:{plan:{head:'',dash:[]},run:{head:'',dash:[]},perf:{head:'',dash:[]},fb:{head:'',dash:[]}},
-  body:{plan:[],run:[],perf:[],fb:[]}, findings:[]}; }
-function normDraft(d){ const x=emptyDraft(); if(!d || typeof d!=='object') return x;
-  for(const k of ['year','reviewer','date','grade']) if(typeof d[k]==='string') x[k]=d[k];
-  for(const s of STAGES){ const o=(d.opinion||{})[s.k]||{}; x.opinion[s.k]={head:String(o.head||''), dash:(o.dash||[]).map(String)};
-    x.body[s.k]=((d.body||{})[s.k]||[]).map(b=>({head:String(b.head||''), dash:(b.dash||[]).map(String), ex:(b.ex||[]).map(String)})); }
-  x.findings=(d.findings||[]).map(f=>({stage:STAGES.some(s=>s.k===f.stage)?f.stage:'run', title:String(f.title||''), issue:String(f.issue||''), recommend:String(f.recommend||'')}));
+const FY = n => String(+REPORT_YEAR - n);                     // FY(1) = 실적연도(2026)
+const YS = y => '’'+String(y).slice(2);
+const BY = [FY(3), FY(2), FY(1)];                             // 최근 3년 예산집행(’24~’26)
+const KY = [FY(5), FY(4), FY(3), FY(2), FY(1)];               // 성과지표 연간 목표치(’22~’26)
+const CIRC = '①②③④⑤⑥⑦⑧⑨⑩';
+const BASIS = ['법적근거','국정과제','범부처 계획(상위계획)','기타'];
+const MAIN_G = {
+  purpose:'① 기초조사보고서의 Ⅰ. 사업 개요-사업목적 참고\n② 사업설명자료의 사업목적·내용 참고',
+  content:'① 기초조사보고서의 Ⅰ. 사업 개요-사업내용 참고\n② 사업설명자료의 사업목적·내용 참고',
+  budget:'① 기초조사보고서의 Ⅰ. 사업 개요-예산현황 및 2-1 ① 예산집행률 및 3년간 추이 참고\n② 예산서의 예산총괄표 참고',
+  basis:'① 기초조사보고서의 1-1 ① 가. 사업의 중요성 참고\n② 사업설명자료의 사업근거 및 추진경위 참고',
+  target:'① 기초조사보고서의 Ⅰ. 사업 개요-사업내용(지원대상) 참고\n② 기초조사보고서의 1-1 ① 나. 사업목적의 명확성(사업대상자) 참고\n③ 사업설명자료의 주요내용-사업수혜자 항목 참고',
+  flow:'① 기초조사보고서의 Ⅰ. 사업 개요-사업추진 체계(절차) 참고\n② 사업설명자료의 사업집행절차 참고',
+  seq:'해당 사업에 맞는 연번 입력 [1번~○○○번, ’27년 평가대상 확정 후 기재]',
+  subs:'본 세부사업의 평가대상 내역사업을 입력(칸이 남거나 모자라면 늘리거나 줄여서 작성)',
+  summary:'평가등급에 상관없이 모든 평가사업에 대해 작성',
+  src:'평가의견 작성 시 근거자료 출처 명기\n∙ 작성 원칙\n- 평가의견 및 점수 부여의 객관성·투명성 확보를 위해 참고한 모든 자료의 출처를 명기\n- 기초조사보고서, 기초자료집 외 추가 자료 참고 시에도 반드시 출처 명기 필요\n∙ 작성 방법\n- (본문 작성 시) 평가의견 작성 중 특정 자료를 참고한 경우, 해당 문장 뒤에 괄호로 출처 및 페이지 표기\n- (근거자료 박스) 평가항목별 평가의견 작성 후 "근거자료" 박스를 별도로 작성하여 참고한 모든 자료를 목록화\n∙ 작성 예시\n- (본문) "~~우수한 것으로 판단됨(기초조사보고서, pp. 15 참고)"\n- (근거자료 박스) "- 기초조사보고서, pp. 2~15  - 국회보고서, pp. 22"',
+};
+const QUAL = [
+  {k:'a1', no:'1', name:'사업기획 적정성', g:'기초조사보고서의 1. 사업기획 적절성(1-1~1-3) 참고\n항목별 ‘평가 근거 종합’을 먼저 확인하고, 세부 내용은 ‘평가 근거 및 자료’로 검토', subs:[
+    {no:'1-1', name:'사업 필요성', g:'기초조사보고서의 1-1 참고\n① 법적근거·국정과제·상위계획, 해결하려는 문제와 정책 대상 규모, 재정지원이 필요한 사유(예산 외 수단, 민간·지자체 추진 가능성, 지원 중단 시 영향) 확인\n② 유사사업 비교표의 차별성과 중복 해소 조치 결과 확인(단순 검토는 조치로 불인정), 최근 3년간 외부 지적 여부 확인\n③ 연계 실적(기업 수·금액·건수) 확인, MOU 체결 등 계획 단계는 실적과 구분', items:[
+      {k:'1-1-1', name:'① 사업 중요성 및 목적 명확성', asp:['사업의 중요성','사업목적의 명확성','재정지원 필요성']},
+      {k:'1-1-2', name:'② 사업 간 유사·중복성', asp:['']},
+      {k:'1-1-3', name:'③ 타 사업과의 연계 노력·실적', asp:['']}]},
+    {no:'1-2', name:'추진체계 적정성', g:'기초조사보고서의 1-2 참고\n① 재원분담, 사업방식·조건, 추진 주체별 검토결과와 근거 확인\n② 지원 규모(지원 기업 수×지원단가) 산출 근거, 정책 대상 규모 및 경쟁률 대비 적정성, 보조율(자부담률) 확인\n③ 사업목표→추진전략→사업내용(내역사업) 간 연계, 기여도가 낮은 내역사업의 조정 계획 확인', items:[
+      {k:'1-2-1', name:'① 추진방식 적정성', asp:['재원분담','사업방식·조건','추진 주체']},
+      {k:'1-2-2', name:'② 지원 규모 적절성', asp:['']},
+      {k:'1-2-3', name:'③ 사업 목적과 내용 간 연계성', asp:['']}]},
+    {no:'1-3', name:'성장 촉진 계획', g:'기초조사보고서의 1-3 참고(‘평가 근거 종합’ 없이 ‘평가 근거 및 자료’만 작성된 항목)\n① 성장 단계별 지원 대상·내용·성장 목표와 측정 방법 확인\n※ 계획(1-3) → 활동(2-3) → 성과·사례(3-3 ②)로 이어지는 항목이므로 평가의견 간 일관성 유지', items:[
+      {k:'1-3-1', name:'① 지원기업 성장 촉진 방안', asp:['']}]}]},
+  {k:'a2', no:'2', name:'사업운영 적절성', g:'기초조사보고서의 2. 사업운영 적절성(2-1~2-3) 참고', subs:[
+    {no:'2-1', name:'예산집행 효율성', g:'기초조사보고서의 2-1 참고\n① 최근 3년(’24~’26년) 집행률과 추이, 이·전용 및 이월·불용 사유 확인. 출연·보조·융자 등 간접집행사업은 실집행률(최종 수혜자 집행 기준) 병기\n② 분기별 계획 대비 집행실적, 지연 시 사유와 조치 확인\n③ 부적정 집행(목적 외 사용, 회계처리 오류 등) 여부, 집행률 제고 노력, 절감·효율화 실적(금액) 확인', items:[
+      {k:'2-1-1', name:'① 예산집행률 및 3년간 추이', asp:[''], tbl:'exec'},
+      {k:'2-1-2', name:'② 집행 계획 이행 정도', asp:['']},
+      {k:'2-1-3', name:'③ 집행 관리 적절성·효율화 노력', asp:['집행 관리','집행률 제고','예산 절감·집행 효율화']}]},
+    {no:'2-2', name:'사업관리 적정성', g:'기초조사보고서의 2-2 참고\n① 점검 주기·주체·방법과 문제점의 발굴 출처, 원인, 해결실적 확인\n② 최근 3년간 점검 대상, 중복 확인 건수, 선정 제외·협약 해지·환수 등 조치 결과 확인\n③ 최근 3년간 점검·적발(건수·금액), 환수 결정액 대비 환수액, 후속조치, 예방 활동 확인\n④ 개선 전·후 비교와 성과 수치(처리기간 단축, 제출서류 감소 등) 확인', items:[
+      {k:'2-2-1', name:'① 모니터링 및 문제점 해결 실적', asp:['모니터링 체계','문제점 해결 실적']},
+      {k:'2-2-2', name:'② 중복수혜 점검 노력 및 실적', asp:['사전 확인','사후 점검','조치 결과']},
+      {k:'2-2-3', name:'③ 부정수급 등 사후 관리', asp:['점검·적발','사후 조치','예방 활동']},
+      {k:'2-2-4', name:'④ 전달체계 개선 노력·실적', asp:['']}]},
+    {no:'2-3', name:'성장 촉진 활동', g:'기초조사보고서의 2-3 참고\n① 우수기업 선별 기준·절차와 공정성 확보 방안, 혁신활동 유형별 지원 내용과 실적(횟수·기업 수) 확인', items:[
+      {k:'2-3-1', name:'① 지원기업 성장 촉진 활동', asp:['우수기업 선별','성장 촉진 활동']}]}]},
+  {k:'a3', no:'3', name:'성과 달성도·우수성', g:'① 기초조사보고서의 3. 성과 달성도·우수성(3-1~3-3) 참고\n② 사업설명자료의 사업효과 참고', subs:[
+    {no:'3-1', name:'성과지표 적정성', g:'기초조사보고서의 3-1 참고(달성 실적은 3-2에서 평가)\n① 측정방법(산식·대상기간·수행기관·측정대상)과 핵심성·포괄성·결과지향성 확인\n② 과거 추세, 외부 환경, 유사사업 실적과 비교하여 목표치 설정 근거와 도전성 확인. 지표·목표치 변경 시 변경 시점과 사유 확인', items:[
+      {k:'3-1-1', name:'① 성과지표 대표성', asp:['측정방법','핵심성·포괄성·결과지향성']},
+      {k:'3-1-2', name:'② 성과 목표수준 합리성', asp:[''], tbl:'kpiY'}]},
+    {no:'3-2', name:'성과 달성도', g:'기초조사보고서의 3-2 참고\n① 달성률 = (실적÷목표)×100, 하향지표는 [1-{(실적치-목표치)÷목표치}]×100으로 계산하고 소수점 둘째 자리에서 반올림\n※ 실적의 측정 근거(자료 출처, 측정 시점) 확인, 미달성 지표는 사유와 개선 계획 확인', items:[
+      {k:'3-2-1', name:'① 성과지표 달성도', asp:[''], tbl:'kpi26'}]},
+    {no:'3-3', name:'성과 우수성', g:'① 기초조사보고서의 3-3 참고\n② 사업설명자료의 사업효과 참고\n(지표 ①) 성과지표 외 계량 성과와 상위 정책목표 기여, 민간참여 확대 노력·성과 확인\n(지표 ②) 지원 전·후 변화(매출, 고용, 투자, 수출 등)와 지원 내용-성과 간 연계성 확인', items:[
+      {k:'3-3-1', name:'① 사업성과 우수성', asp:['주요 성과','민간참여']},
+      {k:'3-3-2', name:'② 지원기업 성장·성과 사례', asp:['']}]}]},
+  {k:'a4', no:'4', name:'환류·개선 노력', g:'① 기초조사보고서의 4. 환류·개선 노력(4-1) 참고\n② 사업설명자료의 주요 외부지적사항 및 평가, 문제점 및 대책 참고\n③ 배포한 기초자료의 외부 지적사항 확인', subs:[
+    {no:'4-1', name:'환류 및 개선 노력', g:'기초조사보고서의 4-1 참고\n① 최근 3년간 국회·감사원·언론 등 지적사항의 조치 완료 여부 확인(내부 검토 단계는 조치로 불인정)\n② 최근 3년(’24~’26년) 평가 권고사항의 이행 여부(완료/이행 중/미이행) 확인. ‘개선필요’·‘감액’ 등급 사업은 예산 조정과 성과관리 개선계획 이행 여부 포함\n③ 부처·수행기관이 자체 추진한 개선만 평가하고, 외부 지적·평가 결과에 따른 조치는 ①·②에서 평가', items:[
+      {k:'4-1-1', name:'① 외부 지적사항 조치 내용', asp:['']},
+      {k:'4-1-2', name:'② 결과 후속조치 이행 실적', asp:['']},
+      {k:'4-1-3', name:'③ 자체 개선 노력', asp:['자체 개선 실적','기업 성장을 위한 제도개선']}]}]},
+];
+const ITEMS = QUAL.flatMap(a=>a.subs.flatMap(s=>s.items.map(it=>Object.assign({area:a.k}, it))));
+const itLab = it => it.k.slice(0,3)+' '+it.name.charAt(0);
+const str = v => typeof v==='string' ? v : (typeof v==='number' && isFinite(v)) ? String(v) : '';
+const num = v => { const s=String(v==null?'':v).replace(/[,\s]/g,''); if(s==='') return null; const n=Number(s); return isFinite(n) ? n : null; };
+const r1 = n => (n==null || !isFinite(n)) ? null : Math.round(n*10)/10;
+const f1 = n => n==null ? '-' : n.toFixed(1);
+const fM = v => { const n=num(v); return n==null ? '' : n.toLocaleString('ko-KR',{maximumFractionDigits:1}); };
+function newKpi(){ return {name:'', unit:'', w:'', down:false, t:Object.fromEntries(KY.map(y=>[y,''])), a:Object.fromEntries(KY.map(y=>[y,'']))}; }
+// 새 작성본: 평가대상 선정안(연번·내역사업·회계)과 열린재정 설명자료(예산액·결산)로 미리 채움
+function emptyDraft(p){
+  const t=(p && p.t27) || {}, s=(p && p.info && p.info.summary) || {};
+  const bud={}; for(const y of BY){ bud[y]={name:'', plan:'', cur:'', exe:''};
+    if(s.budget && s.budget[y]!=null) bud[y].plan=str(s.budget[y]); if(s.settled && s.settled[y]!=null) bud[y].exe=str(s.settled[y]); }
+  const q={}; ITEMS.forEach(it=>{ q[it.k]=it.asp.map(()=>({d:'', x:''})); });
+  return {form:'2027', year:REPORT_YEAR, reviewer:'', date:'', grade:'', seq:t.seq!=null?str(t.seq):'', dept:'',
+    subs:(t.subs||[]).map(x=>str(x && x.name)).filter(Boolean),
+    main:{purpose:'', content:'', fund:str(t.account), basis:BASIS.map(()=>''), target:'', flow:[0,1,2].map(()=>({name:'', desc:''}))},
+    bud, kpi:[newKpi()], q, ev:{a1:'', a2:'', a3:'', a4:''}, summary:''};
+}
+function normDraft(d, p){ const x=emptyDraft(p); if(!d || typeof d!=='object') return x;
+  for(const k of ['reviewer','date']) if(typeof d[k]==='string') x[k]=d[k];
+  if(GRADES.some(([g])=>g===d.grade)) x.grade=d.grade;
+  if(d.form!=='2027') return x;                                 // 예전(4단계) 작성본은 머리 정보만 이어받음
+  for(const k of ['seq','dept','summary']) if(d[k]!=null) x[k]=str(d[k]);
+  if(Array.isArray(d.subs)) x.subs=d.subs.map(str);
+  const m=d.main||{}; for(const k of ['purpose','content','fund','target']) if(m[k]!=null) x.main[k]=str(m[k]);
+  if(Array.isArray(m.basis)) x.main.basis=BASIS.map((_,i)=>str(m.basis[i]));
+  if(Array.isArray(m.flow)) x.main.flow=m.flow.map(f=>({name:str(f && f.name), desc:str(f && f.desc)}));
+  const b=d.bud||{}; for(const y of BY) if(b[y] && typeof b[y]==='object') for(const k of ['name','plan','cur','exe']) if(b[y][k]!=null) x.bud[y][k]=str(b[y][k]);
+  if(Array.isArray(d.kpi)) x.kpi=d.kpi.map(k=>{ const o=newKpi(); if(!k || typeof k!=='object') return o; o.name=str(k.name); o.unit=str(k.unit); o.w=str(k.w); o.down=!!k.down;
+    for(const y of KY){ o.t[y]=str((k.t||{})[y]); o.a[y]=str((k.a||{})[y]); } return o; });
+  const q=d.q||{}; ITEMS.forEach(it=>{ const a=Array.isArray(q[it.k]) ? q[it.k] : []; x.q[it.k]=it.asp.map((_,i)=>({d:str(a[i] && a[i].d), x:str(a[i] && a[i].x)})); });
+  const e=d.ev||{}; for(const k of ['a1','a2','a3','a4']) x.ev[k]=str(e[k]);
   return x; }
 // 작성 중인 내용: 이 브라우저에 사업별로 자동 저장(제출 전에는 다른 사람에게 보이지 않음)
-let DRAFT = emptyDraft(), DRAFT_PID=null;
-const dkey = id => `evalDraft:${MY_UID||'local'}:${id}`;
-function loadDraft(id){ DRAFT_PID=id; try{ const s=localStorage.getItem(dkey(id)); DRAFT = s ? normDraft(JSON.parse(s)) : emptyDraft(); }catch(e){ DRAFT=emptyDraft(); } }
+let DRAFT = emptyDraft(null), DRAFT_PID=null;
+const dkey = id => `evalDraft27:${MY_UID||'local'}:${id}`;
+function loadDraft(id){ DRAFT_PID=id; const p=D.programs.find(x=>x.id===id);
+  try{ const s=localStorage.getItem(dkey(id)); DRAFT = normDraft(s ? JSON.parse(s) : null, p); }catch(e){ DRAFT=emptyDraft(p); } }
 let saveT=null;
 function saveDraft(){ if(!DRAFT_PID) return; clearTimeout(saveT); const id=DRAFT_PID; saveT=setTimeout(()=>{ try{ localStorage.setItem(dkey(id), JSON.stringify(DRAFT)); setSt('ev-st', '이 브라우저에 자동 저장됨 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})); }catch(e){ setSt('ev-st','자동 저장 실패(브라우저 저장 공간 확인)'); } }, 600); }
-// 템플릿 양식(제출본·미리보기 공용)
+const getP = (o, path) => path.split('.').reduce((a,k)=>a==null ? a : a[k], o);
+function setP(o, path, v){ const ks=path.split('.'), last=ks.pop(), t=ks.reduce((a,k)=>a==null ? a : a[k], o); if(t!=null && typeof t==='object') t[last]=v; }
+// 자동 계산: 집행률·증감, 성과지표 달성률·지표별 점수
+function budCalc(c){ const B=c.bud, r={};
+  for(const y of BY){ const cur=num(B[y].cur), exe=num(B[y].exe); r[y] = (cur && exe!=null) ? r1(exe/cur*100) : null; }
+  const A=num(B[FY(2)].cur), C=num(B[FY(1)].cur); r.diff = (A!=null && C!=null) ? r1(C-A) : null; r.diffp = (A && C!=null) ? r1((C-A)/A*100) : null; return r; }
+function kpiCalc(k, y){ const t=num(k.t[y]), a=num(k.a[y]), w=num(k.w); let rate=null;
+  if(t && a!=null) rate = r1(k.down ? (1-(a-t)/t)*100 : a/t*100);
+  return {rate, score:(rate!=null && w!=null) ? r1(w*rate) : null}; }
+function kpi26Html(c, doc){ const y=FY(1); let sw=0, ss=0, any=false;
+  const rows=c.kpi.map((k,i)=>{ const {rate,score}=kpiCalc(k,y), w=num(k.w); if(w!=null) sw+=w; if(score!=null){ ss+=score; any=true; }
+    return `<tr><td class="l">${CIRC[i]||(i+1)+'.'} ${esc(k.name||'○○○○')}${k.unit?`(${esc(k.unit)})`:''}${k.down?' <small>하향</small>':''}</td><td>${esc(fM(k.w)||'-')}</td><td>${esc(fM(k.t[y])||'-')}</td><td>${esc(fM(k.a[y])||'-')}</td><td>${f1(rate)}</td><td>${f1(score)}</td></tr>`; }).join('');
+  return `<table class="${doc?'f-in':'ft'}"><thead><tr><th>성과지표</th><th>가중치</th><th>목표</th><th>실적</th><th>달성률(%)</th><th>지표별 점수</th></tr></thead><tbody>${rows}<tr><td>계</td><td>${f1(r1(sw))}</td><td>-</td><td>-</td><td>-</td><td>${any?f1(r1(ss)):'-'}</td></tr></tbody></table>`; }
+const itemFilled = (c, it) => c.q[it.k].some(a=>a.d.trim() || a.x.trim());
+function progHtml(c){ const empty=ITEMS.filter(it=>!itemFilled(c,it));
+  return `정성평가 지표 <b>${ITEMS.length-empty.length}/${ITEMS.length}</b>개 작성${empty.length?` · 미작성: ${empty.map(it=>esc(itLab(it))).join(', ')}`:''}`; }
+function draftMissing(c){ const m=[]; if(!c.grade) m.push('평가등급'); if(!c.summary.trim()) m.push('종합의견');
+  if(!c.main.purpose.trim()) m.push('사업목적'); if(!c.main.content.trim()) m.push('사업내용');
+  QUAL.forEach(a=>{ if(!ITEMS.filter(it=>it.area===a.k).some(it=>itemFilled(c,it))) m.push(`${a.no}. ${a.name}`); }); return m; }
+function draftTexts(c){ const T=[], add=(w,t)=>String(t||'').split('\n').forEach(l=>{ if(l.trim()) T.push([w,l]); });
+  add('1. 사업목적', c.main.purpose); add('2. 사업내용', c.main.content); c.main.basis.forEach(t=>add('4. 추진근거', t)); add('5. 지원대상', c.main.target);
+  c.main.flow.forEach(f=>add('6. 전달체계', f.desc));
+  ITEMS.forEach(it=>c.q[it.k].forEach(a=>{ add(itLab(it), a.d); add(itLab(it), a.x); }));
+  add('종합의견', c.summary); return T; }
+function toneCheck(){ const rows=[]; for(const [where,txt] of draftTexts(DRAFT)) for(const [re,fix] of TONE){ const m=re.exec(txt); if(m) rows.push({where, hit:m[0], txt, fix}); } return rows; }
+// 줄 단위 글머리: 줄 앞 '-' → 세부(-), '*' → 근거(*), 그 밖은 기본 단계
+function bl(txt, def){ const mk={o:'∙', d:'-', x:'*'};
+  return String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const m=/^([-–*∙•ㅇ○])\s*/.exec(l); let lv=def||'o', t=l;
+    if(m){ t=l.slice(m[0].length); lv = (m[1]==='-'||m[1]==='–') ? 'd' : m[1]==='*' ? 'x' : 'o'; }
+    return lv==='p' ? `<p>${esc(t)}</p>` : `<p class="rd-${lv}"><span class="rd-m">${mk[lv]}</span>${esc(t)}</p>`; }).join(''); }
+const NONE = '<p class="rd-none">미작성</p>';
+function aspDoc(it, A){ return it.asp.map((l,i)=>{ const a=A[i]||{d:'',x:''};
+  const Dl=a.d.split('\n').map(s=>s.trim().replace(/^[-–]\s*/,'')).filter(Boolean), Xl=a.x.split('\n').map(s=>s.trim().replace(/^\*\s*/,'')).filter(Boolean);
+  const lab = l ? `(${esc(l)}) ` : '';
+  if(!Dl.length && !Xl.length) return `<p class="rd-d"><span class="rd-m">-</span>${lab}<span class="rd-none">미작성</span></p>`;
+  return (Dl.length?Dl:['']).map((t,j)=>`<p class="rd-d"><span class="rd-m">-</span>${j===0?lab:''}${esc(t)}</p>`).join('') + Xl.map(t=>`<p class="rd-x"><span class="rd-m">*</span>${esc(t)}</p>`).join(''); }).join(''); }
+function execDoc(c){ const R=budCalc(c); return `<div class="f-cap">&lt; 최근 3년간 예산집행 현황 &gt;</div><div class="f-unit">(백만원, %)</div><table class="f-in"><thead><tr><th></th><th>내역사업명</th><th>예산액</th><th>예산현액(A)*</th><th>결산(B)</th><th>집행률(B/A)</th></tr></thead><tbody>${BY.map(y=>{ const b=c.bud[y]; return `<tr><td>${YS(y)}</td><td class="l">${esc(b.name||'-')}</td><td>${esc(fM(b.plan)||'-')}</td><td>${esc(fM(b.cur)||'-')}</td><td>${esc(fM(b.exe)||'-')}</td><td>${f1(R[y])}</td></tr>`; }).join('')}</tbody></table><p class="f-note">* 예산현액(A) = 예산액 + 이월액 ± 이·전용 등 증감액 + 추경</p>`; }
+function kpiYDoc(c){ return `<div class="f-cap">&lt; 성과지표의 연간 목표치 현황 &gt;</div><table class="f-in"><thead><tr><th></th><th>가중치</th>${KY.map(y=>`<th>${YS(y)}</th>`).join('')}</tr></thead><tbody>${c.kpi.map((k,i)=>`<tr><td class="l" colspan="${KY.length+2}">ㅇ 성과지표명 ${CIRC[i]||i+1} ${esc(k.name||'○○○○')}${k.unit?`(${esc(k.unit)})`:''}${k.down?' · 하향지표':''}</td></tr><tr><td>▪목표</td><td>${esc(fM(k.w)||'-')}</td>${KY.map(y=>`<td>${esc(fM(k.t[y])||'-')}</td>`).join('')}</tr><tr><td>▪실적</td><td>${esc(fM(k.w)||'-')}</td>${KY.map(y=>`<td>${esc(fM(k.a[y])||'-')}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
+// 템플릿 양식(제출본·미리보기 공용): 붙임 4 양식의 배치
 function reportDocHtml(p, c, meta){
-  c=normDraft(c); const y=c.year||REPORT_YEAR;
-  const li = (m, t, cls) => t ? `<p class="rd-${cls}"><span class="rd-m">${m}</span>${esc(t)}</p>` : '';
-  const op = STAGES.map(s=>{ const o=c.opinion[s.k]; return li('○', o.head || `(${s.name} 종합 판단 미작성)`, 'o') + o.dash.filter(Boolean).map(d=>li('-', d, 'd')).join(''); }).join('');
-  const body = STAGES.map(s=>`<h4>${s.no}. ${esc(s.name)}</h4>` + (c.body[s.k].length ? c.body[s.k].map(b=> li('○', b.head||'(결론 미작성)', 'o') + b.dash.filter(Boolean).map(d=>li('-', d, 'd')).join('') + b.ex.filter(Boolean).map(d=>li('*', d, 'x')).join('')).join('') : '<p class="rd-none">작성 내용 없음</p>')).join('');
-  const fnd = c.findings.length ? `<table class="rd-t"><thead><tr><th>단계</th><th>항목</th><th>지적</th><th>권고</th></tr></thead><tbody>${c.findings.map(f=>`<tr><td>${esc((STAGES.find(s=>s.k===f.stage)||{}).name||'')}</td><td>${esc(f.title)}</td><td>${esc(f.issue)}</td><td>${esc(f.recommend)}</td></tr>`).join('')}</tbody></table>` : '<p class="rd-none">지적·권고 없음</p>';
-  return `<div class="rdoc">
-    <div class="rd-title">${esc(y)}년도 중소기업 지원사업 성과평가 평가보고서</div>
-    <table class="rd-t rd-head"><tbody>
-      <tr><th>사업명</th><td colspan="3">${esc(p.name)}</td></tr>
-      <tr><th>소관 부처</th><td>${esc(p.ministry)}</td><th>세부사업 ID</th><td>${esc(p.id)}</td></tr>
-      <tr><th>평가분야</th><td>${esc(fieldOf(p)||'미지정')}</td><th>평가등급</th><td><b>${esc(c.grade||'(미정)')}</b></td></tr>
-      <tr><th>평가위원</th><td>${esc(c.reviewer||'(미기재)')}</td><th>작성일</th><td>${esc(c.date||'')}</td></tr>
-      ${meta?`<tr><th>제출</th><td colspan="3">${esc(meta)}</td></tr>`:''}
+  if(c && typeof c==='object' && c.form!=='2027' && (c.opinion || c.body)) return reportDocHtmlV1(p, c, meta);
+  c=normDraft(c, p); const yy=YS(c.year||REPORT_YEAR), R=budCalc(c), subs=c.subs.filter(s=>s.trim());
+  const F=c.main.flow.filter(f=>f.name.trim() || f.desc.trim());
+  const tbl = it => it.tbl==='exec' ? execDoc(c) : it.tbl==='kpiY' ? kpiYDoc(c) : it.tbl==='kpi26' ? `<div class="f-cap">&lt; ${YS(FY(1))}년 성과지표 달성 현황 &gt;</div>${kpi26Html(c,true)}` : '';
+  return `<div class="rdoc rd27">
+    <div class="f-title">${yy}년 중소기업 지원사업 성과평가보고서</div>
+    <div class="f-hd"><div class="sq">${esc(c.seq||'연번')}</div><dl>
+      <dt>| 분야명/세부사업명 |</dt><dd>${esc(fieldOf(p)||'미지정')}/${esc(p.name)}</dd>
+      <dt>| 소관부처/담당부서 |</dt><dd>${esc(p.ministry)}${c.dept.trim()?'/'+esc(c.dept):''}</dd>
+      <dt>| ${yy}년 성과등급 |</dt><dd>${esc(c.grade||'(미정)')}</dd></dl></div>
+    <p class="f-meta">세부사업 ID ${esc(p.id)} · 평가위원 ${esc(c.reviewer||'(미기재)')}${c.date?' · 작성일 '+esc(c.date):''}${meta?' · '+esc(meta):''}</p>
+    <table class="f-t f-sb"><tbody><tr><th class="cap" colspan="2">평가대상 내역사업</th></tr><tr><th>내역사업명</th><td><div class="f-subs">${subs.map(s=>`<span>${esc(s)}</span>`).join('') || '<span class="rd-none">미기재</span>'}</div></td></tr></tbody></table>
+    <div class="f-sec"><b>1</b>사업주요내용</div>
+    <table class="f-t"><tbody>
+      <tr><th>1. 사업목적</th><td>${bl(c.main.purpose)||NONE}</td></tr>
+      <tr><th>2. 사업내용</th><td>${bl(c.main.content)||NONE}</td></tr>
+      <tr><th>3. 예산/재원</th><td><p class="rd-o"><span class="rd-m">∙</span>(재원) ${esc(c.main.fund||'-')}</p><div class="f-cap">&lt; 사업예산 현황 &gt;</div><div class="f-unit">(단위: 백만원, %)</div>
+        <table class="f-in"><thead><tr><th colspan="3">${YS(FY(2))}년</th><th colspan="3">${YS(FY(1))}년</th><th colspan="2">증감</th></tr><tr><th>예산현액(A)</th><th>결산(B)</th><th>집행률(B/A)</th><th>예산현액(C)</th><th>결산(D)</th><th>집행률(D/C)</th><th>금액(C-A)</th><th>증감률</th></tr></thead>
+        <tbody><tr><td>${esc(fM(c.bud[FY(2)].cur)||'-')}</td><td>${esc(fM(c.bud[FY(2)].exe)||'-')}</td><td>${f1(R[FY(2)])}</td><td>${esc(fM(c.bud[FY(1)].cur)||'-')}</td><td>${esc(fM(c.bud[FY(1)].exe)||'-')}</td><td>${f1(R[FY(1)])}</td><td>${R.diff==null?'-':esc(fM(R.diff))}</td><td>${f1(R.diffp)}</td></tr></tbody></table></td></tr>
+      <tr><th>4. 추진근거</th><td>${BASIS.map((l,i)=>`<p class="rd-o"><span class="rd-m">∙</span>(${esc(l)})</p>${bl(c.main.basis[i],'d')||'<p class="rd-d"><span class="rd-m">-</span></p>'}`).join('')}</td></tr>
+      <tr><th>5. 지원대상</th><td>${bl(c.main.target)||NONE}</td></tr>
+      <tr><th>6. 전달체계</th><td>${F.length ? `<div class="f-flow">${F.map((f,i)=>`${i?'<span class="ar">▶</span>':''}<div class="bx"><div class="h">${esc(f.name||'-')}</div><div class="b">${bl(f.desc)}</div></div>`).join('')}</div>` : NONE}</td></tr>
     </tbody></table>
-    <h3>□ 종합의견</h3>${op}
-    <h3>□ 평가 내용</h3>${body}
-    <h3>□ 지적·권고</h3>${fnd}
+    <div class="f-sec"><b>2</b>정성평가 결과</div>
+    <table class="f-t"><tbody>${QUAL.map(a=>`<tr><th>${a.no}. ${esc(a.name)}</th><td>${a.subs.map(s=>`<div class="f-sub">${s.no}. ${esc(s.name)}</div>` + s.items.map(it=>`<p class="rd-o"><span class="rd-m">∙</span>${esc(it.name)}</p>${aspDoc(it, c.q[it.k])}${tbl(it)}`).join('')).join('')}
+      <div class="f-ev"><b>근거자료</b> (평가의견 작성 시 참고한 자료 모두 기재)${bl(c.ev[a.k],'p') || '<p class="rd-none">미기재</p>'}</div></td></tr>`).join('')}</tbody></table>
+    <div class="f-sec"><b>3</b>정량평가 결과</div>
+    <p class="rd-none">지원기업 현황(업력별·업종별 지원비중), 정책성과지표(매출·고용 증가율), 특성화지표, 정책만족도는 중기연이 작성합니다.</p>
+    <div class="f-sec"><b>4</b>최종평가 결과</div>
+    <table class="f-t"><tbody>
+      <tr><th>평가등급</th><td><p class="rd-o"><span class="rd-m">∙</span>${GRADES.map(([g])=>g===c.grade?`<b class="f-g">${g}</b>`:`<span class="f-off">${g}</span>`).join(' / ')}</p></td></tr>
+      <tr><th>종합의견</th><td>${bl(c.summary)||NONE}</td></tr>
+    </tbody></table>
   </div>`;
 }
-function draftMissing(c){ const m=[]; if(!c.grade) m.push('평가등급');
-  STAGES.forEach(s=>{ if(!c.opinion[s.k].head.trim()) m.push(`종합의견 ${s.name} 헤드`); if(!c.body[s.k].some(b=>b.head.trim())) m.push(`${s.name} 결론 항목`); }); return m; }
-function toneCheck(){
-  const rows=[]; const scan=(where,txt)=>{ for(const [re,fix] of TONE){ const m=re.exec(txt||''); if(m) rows.push({where, hit:m[0], txt, fix}); } };
-  STAGES.forEach(s=>{ const o=DRAFT.opinion[s.k]; scan(`종합의견 ${s.name}`, o.head); o.dash.forEach(d=>scan(`종합의견 ${s.name}`, d));
-    DRAFT.body[s.k].forEach(b=>{ scan(`${s.no}.${s.name}`, b.head); b.dash.forEach(d=>scan(`${s.no}.${s.name}`, d)); b.ex.forEach(d=>scan(`${s.no}.${s.name}`, d)); }); });
-  DRAFT.findings.forEach(f=>{ scan('지적·권고', f.issue); scan('지적·권고', f.recommend); });
-  return rows;
+// 예전(4단계 본문) 웹 제출본 보기
+function reportDocHtmlV1(p, c, meta){
+  const S=[['plan','1','사업기획'],['run','2','사업운영'],['perf','3','사업성과'],['fb','4','사업환류']], A=v=>Array.isArray(v)?v:[], y=str(c.year)||REPORT_YEAR;
+  const li = (m, t, cls) => t ? `<p class="rd-${cls}"><span class="rd-m">${m}</span>${esc(t)}</p>` : '';
+  const op = S.map(([k,,n])=>{ const o=(c.opinion||{})[k]||{}; return li('○', str(o.head) || `(${n} 종합 판단 미작성)`, 'o') + A(o.dash).map(str).filter(Boolean).map(d=>li('-', d, 'd')).join(''); }).join('');
+  const body = S.map(([k,no,n])=>{ const B=A((c.body||{})[k]); return `<h4>${no}. ${esc(n)}</h4>` + (B.length ? B.map(b=> li('○', str(b&&b.head)||'(결론 미작성)', 'o') + A(b&&b.dash).map(str).filter(Boolean).map(d=>li('-', d, 'd')).join('') + A(b&&b.ex).map(str).filter(Boolean).map(d=>li('*', d, 'x')).join('')).join('') : '<p class="rd-none">작성 내용 없음</p>'); }).join('');
+  const Fd=A(c.findings), fnd = Fd.length ? `<table class="rd-t"><thead><tr><th>단계</th><th>항목</th><th>지적</th><th>권고</th></tr></thead><tbody>${Fd.map(f=>`<tr><td>${esc(((S.find(s=>s[0]===(f&&f.stage))||[])[2])||'')}</td><td>${esc(str(f&&f.title))}</td><td>${esc(str(f&&f.issue))}</td><td>${esc(str(f&&f.recommend))}</td></tr>`).join('')}</tbody></table>` : '<p class="rd-none">지적·권고 없음</p>';
+  return `<div class="rdoc"><div class="rd-title">${esc(y)}년도 중소기업 지원사업 성과평가 평가보고서(예전 양식)</div>
+    <table class="rd-t rd-head"><tbody><tr><th>사업명</th><td colspan="3">${esc(p.name)}</td></tr><tr><th>소관 부처</th><td>${esc(p.ministry)}</td><th>세부사업 ID</th><td>${esc(p.id)}</td></tr>
+      <tr><th>평가분야</th><td>${esc(fieldOf(p)||'미지정')}</td><th>평가등급</th><td><b>${esc(str(c.grade)||'(미정)')}</b></td></tr><tr><th>평가위원</th><td>${esc(str(c.reviewer)||'(미기재)')}</td><th>작성일</th><td>${esc(str(c.date))}</td></tr>
+      ${meta?`<tr><th>제출</th><td colspan="3">${esc(meta)}</td></tr>`:''}</tbody></table>
+    <h3>□ 종합의견</h3>${op}<h3>□ 평가 내용</h3>${body}<h3>□ 지적·권고</h3>${fnd}</div>`;
 }
-function stageBlock(k, i, b){
-  return `<div class="blk" data-k="${k}" data-i="${i}">
-    <span class="m">∙</span><input type="text" data-f="head" value="${esc(b.head)}" placeholder="결론·종합 판단(명사형 종결, 30~60자)">
-    <button class="x" type="button" data-act="del" title="항목 삭제">삭제</button>
-    <div class="sub">${b.dash.map((d,j)=>`<div class="blk"><span class="m d">-</span><input type="text" data-f="dash" data-j="${j}" value="${esc(d)}" placeholder="근거·정량 수치(집행률·달성률·법령·계획 등)"><button class="x" type="button" data-act="deld" data-j="${j}">×</button></div>`).join('')}
-      ${b.ex.map((d,j)=>`<div class="blk"><span class="m d">*</span><input type="text" data-f="ex" data-j="${j}" value="${esc(d)}" placeholder="구체 예시"><button class="x" type="button" data-act="delx" data-j="${j}">×</button></div>`).join('')}
-      <div class="addrow"><button class="btn sm" type="button" data-act="addd">+ 근거(-)</button><button class="btn sm" type="button" data-act="addx">+ 예시(*)</button></div></div></div>`;
-}
-function findingRow(f, i){
-  return `<div class="fr" data-i="${i}">
-    <div><div class="lab">단계</div><select data-f="stage">${STAGES.map(s=>`<option value="${s.k}" ${f.stage===s.k?'selected':''}>${s.no}.${s.name}</option>`).join('')}</select></div>
-    <div><div class="lab">(지적)</div><textarea rows="2" data-f="issue" placeholder="지적 사실과 수치">${esc(f.issue)}</textarea></div>
-    <div><div class="lab">(권고)</div><textarea rows="2" data-f="recommend" placeholder="개선 권고">${esc(f.recommend)}</textarea></div>
-    <div><div class="lab">제목</div><input type="text" data-f="title" value="${esc(f.title)}" placeholder="항목 제목(예: 집행률 부진)" style="width:11em"><br><button class="x" type="button" data-act="delf" style="margin-top:6px">삭제</button></div>
-  </div>`;
-}
+// 입력 화면 조각
+const inp = (path, ph, cls) => `<input type="text" data-path="${path}" value="${esc(str(getP(DRAFT,path)))}"${ph?` placeholder="${esc(ph)}"`:''}${cls?` class="${cls}"`:''}>`;
+const numIn = path => `<input type="text" inputmode="decimal" data-path="${path}" value="${esc(str(getP(DRAFT,path)))}" placeholder="0">`;
+const ta = (path, ph, rows) => `<textarea rows="${rows||3}" data-path="${path}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(str(getP(DRAFT,path)))}</textarea>`;
+const gd = t => t ? `<details class="gd"><summary>작성 안내</summary><div>${esc(t)}</div></details>` : '';
+const fmRow = (lb, body, g) => `<div class="fm-row"><div class="lb">${lb}</div><div class="bd">${gd(g)}${body}</div></div>`;
+const BPH = '∙ 내용\n- 세부 내용\n* 근거·예시';
+function calcAll(){ const W=document.getElementById('write'); if(!W) return; const b=budCalc(DRAFT);
+  W.querySelectorAll('[data-calc]').forEach(el=>{ const k=el.dataset.calc; el.textContent = k.startsWith('rate.') ? f1(b[k.slice(5)]) : k==='diff' ? (b.diff==null?'-':fM(b.diff)) : k==='diffp' ? f1(b.diffp) : ''; });
+  const k26=document.getElementById('fm-k26'); if(k26) k26.innerHTML=kpi26Html(DRAFT, false);
+  const pr=document.getElementById('fm-prog'); if(pr) pr.innerHTML=progHtml(DRAFT); }
 function renderWrite(p){
   if(DRAFT_PID!==p.id) loadDraft(p.id);
-  const lows = lowYears(p), lastLow = lows.length ? lows[lows.length-1] : null;
-  const prevF = lastLow ? (p.findings[lastLow]||[]).filter(f=>!f.sample) : [];
-  const refHtml = lastLow ? `<div class="ref"><b>참고 · 직전 저성과 판정 ${lastLow}년 ${esc(p.grade[lastLow])}</b> — 권고 ${prevF.length}건${prevF.length?': '+prevF.map(f=>esc(f.title)).join(' · '):''}. 동일 주제의 재지적 여부를 사업환류에 기재. <a href="#p${esc(p.id)}-hist">평가이력카드에서 보기</a></div>`
+  const c=DRAFT, lows = lowYears(p), lastLow = lows.length ? lows[lows.length-1] : null;
+  const prevF = lastLow ? ((p.findings||{})[lastLow]||[]).filter(f=>!f.sample) : [];
+  const refHtml = lastLow ? `<div class="ref"><b>참고 · 직전 저성과 판정 ${lastLow}년 ${esc(p.grade[lastLow])}</b> — 권고 ${prevF.length}건${prevF.length?': '+prevF.map(f=>esc(f.title)).join(' · '):''}. 이행 여부는 4-1 ② 결과 후속조치 이행 실적에 기재. <a href="#p${esc(p.id)}-hist">평가이력카드에서 보기</a></div>`
                          : `<div class="ref"><b>참고</b> — ${Y0}~${Y1}년 저성과 판정 이력 없음.</div>`;
   const tone = toneCheck(), canSubmit = canLink();
+  const execHtml = () => `<div class="fm-cap">&lt; 최근 3년간 예산집행 현황 &gt; <span>(백만원, %)</span></div><div class="tw"><table class="ft"><thead><tr><th></th><th>내역사업명</th><th>예산액</th><th>예산현액(A)*</th><th>결산(B)</th><th>집행률(B/A)</th></tr></thead><tbody>${BY.map(y=>`<tr><th>${YS(y)}</th><td>${inp(`bud.${y}.name`,'내역사업명','w')}</td><td>${numIn(`bud.${y}.plan`)}</td><td>${numIn(`bud.${y}.cur`)}</td><td>${numIn(`bud.${y}.exe`)}</td><td class="c" data-calc="rate.${y}"></td></tr>`).join('')}</tbody></table></div>
+    <div class="note">* 예산현액(A) = 예산액 + 이월액 ± 이·전용 등 증감액 + 추경 · 예산액과 ${YS(FY(3))} 결산은 열린재정 설명자료 값으로 미리 채움(확인 후 수정) · ${YS(FY(2))}·${YS(FY(1))} 값은 사업주요내용 3. 예산/재원 표와 연결</div>`;
+  const kpiYHtml = () => `<div class="fm-cap">&lt; 성과지표의 연간 목표치 현황 &gt;</div><div class="tw"><table class="ft"><thead><tr><th></th><th>가중치</th>${KY.map(y=>`<th>${YS(y)}</th>`).join('')}</tr></thead><tbody>${c.kpi.map((k,i)=>`<tr><td colspan="${KY.length+2}" class="kh">ㅇ 성과지표명 ${CIRC[i]||i+1} ${inp(`kpi.${i}.name`,'성과지표명','w')} ${inp(`kpi.${i}.unit`,'단위','u')} <label class="ck"><input type="checkbox" data-path="kpi.${i}.down"${k.down?' checked':''}> 하향지표</label> <button class="x" type="button" data-act="delkpi" data-i="${i}">삭제</button></td></tr>
+      <tr><th>▪목표</th><td rowspan="2">${numIn(`kpi.${i}.w`)}</td>${KY.map(y=>`<td>${numIn(`kpi.${i}.t.${y}`)}</td>`).join('')}</tr><tr><th>▪실적</th>${KY.map(y=>`<td>${numIn(`kpi.${i}.a.${y}`)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="addrow"><button class="btn sm" type="button" data-act="addkpi">+ 성과지표</button></div>`;
+  const kpi26 = () => `<div class="fm-cap">&lt; ${YS(FY(1))}년 성과지표 달성 현황 &gt;</div><div class="tw" id="fm-k26">${kpi26Html(c,false)}</div><div class="note">3-1 ② 표의 ${YS(FY(1))} 목표·실적으로 자동 계산 · 달성률 = 실적÷목표×100(하향지표는 [1-{(실적-목표)÷목표}]×100), 소수점 둘째 자리에서 반올림 · 지표별 점수 = 가중치×달성률</div>`;
+  const tbl = it => it.tbl==='exec' ? execHtml() : it.tbl==='kpiY' ? kpiYHtml() : it.tbl==='kpi26' ? kpi26() : '';
+  const aspHtml = it => it.asp.map((l,i)=>`<div class="fm-asp">${l?`<div class="lab">- (${esc(l)})</div>`:''}${ta(`q.${it.k}.${i}.d`, '- 평가의견', 2)}${ta(`q.${it.k}.${i}.x`, '* 세부 근거(줄마다 * 항목 · 출처·페이지 표기)', 2)}</div>`).join('');
   document.getElementById('write').innerHTML = `<div class="fbar dc-pick"></div>` + scopeNote(p,'write') + headHtml(p, '평가보고서관리 · 평가보고서 입력') + `
-  <div class="ev-actions"><button class="btn pri" type="button" data-act="submitweb"${canSubmit?'':' disabled'}>평가보고서 제출</button><button class="btn" type="button" data-act="preview">템플릿 양식으로 보기</button><button class="btn" type="button" data-act="opinion">본문에서 종합의견 초안 생성</button><button class="btn" type="button" data-act="reset">초기화</button><span class="st" id="ev-st">작성 중인 내용은 이 브라우저에 자동 저장됨 · 제출할 때마다 제출 이력에 새 차수로 쌓임</span></div>
+  <div class="ev-actions"><button class="btn pri" type="button" data-act="submitweb"${canSubmit?'':' disabled'}>평가보고서 제출</button><button class="btn" type="button" data-act="preview">템플릿 양식으로 보기</button><button class="btn" type="button" data-act="opinion">정성평가에서 종합의견 초안 생성</button><button class="btn" type="button" data-act="reset">초기화</button><span class="st" id="ev-st">’27년 성과평가보고서 작성 양식(붙임 4) · 작성 중인 내용은 이 브라우저에 자동 저장됨</span></div>
   ${refHtml}
   <section>
-    <h2 id="ev-grade"><span class="n">1</span>평가등급·종합의견<span class="hint">종합의견은 본문 4단계와 1:1 대응하는 4블록(∙ 결론 + - 근거)</span></h2>
+    <h2 id="ev-head"><span class="n">1</span>기본 정보·평가대상 내역사업<span class="hint">양식 머리표 · 분야명/세부사업명·소관부처는 자동</span></h2>
     <div class="ev-top">
-      <label>평가연도<select data-top="year">${RP_YEARS.map(y=>`<option value="${y}"${DRAFT.year===y?' selected':''}>${y} (’${String(+y-1).slice(2)} 실적)</option>`).join('')}</select></label>
-      <label>평가위원<input type="text" data-top="reviewer" value="${esc(DRAFT.reviewer)}" placeholder="성명" maxlength="40"></label>
-      <label>작성일<input type="text" data-top="date" value="${esc(DRAFT.date)}" placeholder="2027.00.00" maxlength="20"></label>
-      <label>평가등급<div class="gradepick">${GRADES.map(([g,c])=>`<button type="button" data-grade="${g}" class="${DRAFT.grade===g?'on '+c:''}">${g}</button>`).join('')}</div></label>
+      <label>연번${inp('seq','1~○○○')}</label>
+      <label>소관과(${esc(p.ministry)})${inp('dept','담당 과')}</label>
+      <label>평가위원${inp('reviewer','성명')}</label>
+      <label>작성일${inp('date','2027.00.00')}</label>
     </div>
-    ${STAGES.map(s=>{ const o=DRAFT.opinion[s.k]; return `<div class="stage"><div class="sh"><span class="no">${s.no}</span>${s.name} 블록<span class="hint">${esc(s.hint)}</span></div><div class="sb">
-      <div class="blk" data-op="${s.k}"><span class="m">∙</span><input type="text" data-f="ohead" value="${esc(o.head)}" placeholder="헤드(명사형 종결)"><span></span>
-        <div class="sub">${o.dash.map((d,j)=>`<div class="blk"><span class="m d">-</span><input type="text" data-f="odash" data-j="${j}" value="${esc(d)}" placeholder="근거·정량 수치"><button class="x" type="button" data-act="odel" data-j="${j}">×</button></div>`).join('')}
-        <div class="addrow"><button class="btn sm" type="button" data-act="oadd">+ 근거(-)</button></div></div></div></div></div>`; }).join('')}
+    ${gd(MAIN_G.seq)}
+    <div class="fm-sec">${fmRow('평가대상<br>내역사업', `<div class="subsl">${c.subs.map((s,i)=>`<div class="blk"><span class="m d">·</span>${inp('subs.'+i,'내역사업명')}<button class="x" type="button" data-act="delsub" data-i="${i}" title="삭제">×</button></div>`).join('')}</div><div class="addrow"><button class="btn sm" type="button" data-act="addsub">+ 내역사업</button></div>`, MAIN_G.subs)}</div>
   </section>
   <section>
-    <h2 id="ev-body"><span class="n">2</span>본문 4단계<span class="hint">∙ 결론 · - 근거 · * 예시</span></h2>
-    ${STAGES.map(s=>`<div class="stage"><div class="sh"><span class="no">${s.no}</span>${s.name}<span class="hint">${esc(s.hint)}</span></div><div class="sb" data-stage="${s.k}">
-      ${DRAFT.body[s.k].map((b,i)=>stageBlock(s.k,i,b)).join('') || '<div class="note">항목 없음. 아래 버튼으로 ∙ 결론 항목을 추가.</div>'}
-      <div class="addrow"><button class="btn sm" type="button" data-act="add" data-k="${s.k}">+ 결론 항목(∙)</button></div></div></div>`).join('')}
+    <h2 id="ev-main"><span class="n">2</span>사업주요내용<span class="hint">줄 앞에 - 를 쓰면 세부(-), * 를 쓰면 근거(*) 항목 · 그 밖의 줄은 ∙ 항목</span></h2>
+    <div class="fm-sec">
+      ${fmRow('1. 사업목적', ta('main.purpose', BPH, 3), MAIN_G.purpose)}
+      ${fmRow('2. 사업내용', ta('main.content', BPH, 4), MAIN_G.content)}
+      ${fmRow('3. 예산/재원', `<label class="fm-l">∙ (재원)${inp('main.fund','일반회계 / ○○기금')}</label>
+        <div class="fm-cap">&lt; 사업예산 현황 &gt; <span>(단위: 백만원, %)</span></div>
+        <div class="tw"><table class="ft"><thead><tr><th colspan="3">${YS(FY(2))}년</th><th colspan="3">${YS(FY(1))}년</th><th colspan="2">증감</th></tr><tr><th>예산현액(A)</th><th>결산(B)</th><th>집행률(B/A)</th><th>예산현액(C)</th><th>결산(D)</th><th>집행률(D/C)</th><th>금액(C-A)</th><th>증감률</th></tr></thead>
+        <tbody><tr><td>${numIn(`bud.${FY(2)}.cur`)}</td><td>${numIn(`bud.${FY(2)}.exe`)}</td><td class="c" data-calc="rate.${FY(2)}"></td><td>${numIn(`bud.${FY(1)}.cur`)}</td><td>${numIn(`bud.${FY(1)}.exe`)}</td><td class="c" data-calc="rate.${FY(1)}"></td><td class="c" data-calc="diff"></td><td class="c" data-calc="diffp"></td></tr></tbody></table></div>
+        <div class="note">집행률·증감은 자동 계산 · 같은 값이 2-1 ① ‘최근 3년간 예산집행 현황’ 표와 연결됨</div>`, MAIN_G.budget)}
+      ${fmRow('4. 추진근거', BASIS.map((l,i)=>`<label class="fm-l">∙ (${esc(l)})${ta('main.basis.'+i, '- 내용(여러 줄 가능)', 2)}</label>`).join(''), MAIN_G.basis)}
+      ${fmRow('5. 지원대상', ta('main.target', BPH, 3), MAIN_G.target)}
+      ${fmRow('6. 전달체계', `<div class="flow">${c.main.flow.map((f,i)=>`<div class="fst"><span class="m">${i+1}</span>${inp(`main.flow.${i}.name`,'단계명(예: 지원사업자 모집)')}${ta(`main.flow.${i}.desc`,'∙ 단계별 주요 내용(줄마다 ∙ 항목)',2)}<button class="x" type="button" data-act="delflow" data-i="${i}" title="삭제">×</button></div>`).join('')}</div><div class="addrow"><button class="btn sm" type="button" data-act="addflow">+ 단계</button></div>`, MAIN_G.flow)}
+    </div>
   </section>
   <section>
-    <h2 id="ev-find"><span class="n">3</span>지적·권고<span class="hint">저성과 판정 시 평가이력카드 ‘권고 ↔ 이행실적’으로 넘어가는 항목</span></h2>
-    ${DRAFT.findings.map(findingRow).join('') || '<div class="note">지적·권고 없음.</div>'}
-    <div class="addrow"><button class="btn sm" type="button" data-act="addf">+ 지적·권고 항목</button></div>
+    <h2 id="ev-qual"><span class="n">3</span>정성평가 결과<span class="hint">영역별 ∙ 지표 → - (세부 항목) 평가의견 → * 세부 근거 · 영역마다 근거자료</span></h2>
+    <div class="note" id="fm-prog">${progHtml(c)}</div>
+    ${gd(MAIN_G.src)}
+    <div class="fm-sec">${QUAL.map(a=>fmRow(`${a.no}. ${esc(a.name)}`, a.subs.map(s=>`<div class="fm-sub">${s.no}. ${esc(s.name)}</div>${gd(s.g)}` + s.items.map(it=>`<div class="fm-it"><div class="nm">∙ ${esc(it.name)}</div>${aspHtml(it)}${tbl(it)}</div>`).join('')).join('')
+      + `<label class="fm-l fm-ev">근거자료 (평가의견 작성 시 참고한 자료 모두 기재)${ta('ev.'+a.k, '(제공자료) 기초조사보고서, pp. 00~00 / 기초자료집, pp. 00~00\n(추가 검토자료) 자료명(발행기관, 발행연월), pp. 00~00', 3)}</label>`, a.g)).join('')}</div>
   </section>
   <section>
-    <h2 id="ev-check"><span class="n">4</span>표현 점검<span class="hint">단정·주관·구어·판단 회피 표현을 객관 표현으로</span></h2>
+    <h2 id="ev-quant"><span class="n">4</span>정량평가 결과<span class="hint">중기연 작성</span></h2>
+    <div class="note">지원기업 현황(업력별·업종별 지원비중), 정책성과지표(매출·고용 증가율), 특성화지표, 정책만족도는 중기연(정책평가팀)이 작성합니다. 평가위원 입력 항목 없음.</div>
+  </section>
+  <section>
+    <h2 id="ev-grade"><span class="n">5</span>최종평가 결과<span class="hint">평가등급·종합의견 · 머리표의 ’27년 성과등급에도 표시</span></h2>
+    <div class="fm-sec">
+      ${fmRow('평가등급', `<div class="gradepick">${GRADES.map(([g,cl])=>`<button type="button" data-grade="${g}" class="${c.grade===g?'on '+cl:''}">${g}</button>`).join('')}</div>`, '')}
+      ${fmRow('종합의견', ta('summary', '∙ 종합의견(줄마다 ∙ 항목)\n∙ \n∙ ', 6), MAIN_G.summary)}
+    </div>
+  </section>
+  <section>
+    <h2 id="ev-check"><span class="n">6</span>표현 점검<span class="hint">단정·주관·구어·판단 회피 표현을 객관 표현으로</span></h2>
     <div class="tone" id="ev-tone">${toneHtml(tone)}</div>
   </section>
   <section>
-    <h2 id="ev-sub"><span class="n">5</span>제출<span class="hint">제출하면 템플릿 양식의 제출본이 제출 이력에 쌓임 · 다시 제출하면 다음 차수</span></h2>
+    <h2 id="ev-sub"><span class="n">7</span>제출<span class="hint">제출하면 템플릿 양식의 제출본이 제출 이력에 쌓임 · 다시 제출하면 다음 차수</span></h2>
     <div class="up" style="grid-template-columns:minmax(0,1fr) auto"><label>제출 메모(선택)<input id="ev-memo" maxlength="500" placeholder="예) 정책평가팀 검토 의견 반영"></label>
       <div class="ev-actions" style="align-self:end"><button class="btn pri" type="button" data-act="submitweb"${canSubmit?'':' disabled'}>평가보고서 제출</button></div></div>
     <div class="st" id="ev-subst" role="status" style="font-size:12.5px;color:var(--bad);font-weight:700"></div>
-    <p class="note">제출 이력·최종본 지정은 <a href="#p${esc(p.id)}-subs">제출 이력</a>에서 확인.</p>
+    <p class="note">제출 조건: 평가등급·종합의견·사업목적·사업내용, 정성평가 4개 영역마다 1개 이상 의견. 제출 이력·최종본 지정은 <a href="#p${esc(p.id)}-subs">제출 이력</a>에서 확인.</p>
   </section>`;
-  DC_PICK_KEY=''; renderDocPick(p);
+  DC_PICK_KEY=''; renderDocPick(p); calcAll();
 }
 const toneHtml = tone => tone.length ? `<table><thead><tr><th>위치</th><th>표현</th><th>권장 변환</th></tr></thead><tbody>${tone.map(r=>`<tr><td>${esc(r.where)}</td><td>${esc(r.txt).replace(esc(r.hit),'<mark>'+esc(r.hit)+'</mark>')}</td><td>${esc(r.fix)}</td></tr>`).join('')}</tbody></table>` : '<div class="ok">점검 대상 표현 없음</div>';
 async function submitWeb(btn){
   const p=D.programs.find(x=>x.id===CUR); if(!p || BUSY) return;
-  const st=t=>setSt('ev-subst', t), c=normDraft(DRAFT), miss=draftMissing(c);
+  const st=t=>setSt('ev-subst', t), c=normDraft(DRAFT, p), miss=draftMissing(c);
   if(miss.length){ st('제출 전에 채워 주세요: '+miss.join(', ')); setView('write','ev-sub'); return; }
   if(!btn.dataset.sure){ document.querySelectorAll('#write [data-act=submitweb]').forEach(b=>{ b.dataset.sure='1'; b.textContent='한 번 더 누르면 제출'; }); setTimeout(()=>document.querySelectorAll('#write [data-act=submitweb]').forEach(b=>{ b.dataset.sure=''; b.textContent='평가보고서 제출'; }), 4000); return; }
   BUSY=true; document.querySelectorAll('#write [data-act=submitweb]').forEach(b=>b.disabled=true); st('제출 중…');
@@ -945,33 +1168,35 @@ function showDoc(html, title){
   m.hidden=false;
 }
 document.getElementById('write').addEventListener('input', e => {
-  const el=e.target; if(el.id==='ev-memo') return;
-  if(el.dataset.top){ DRAFT[el.dataset.top]=el.value; }
-  else if(el.dataset.f==='ohead'){ DRAFT.opinion[el.closest('[data-op]').dataset.op].head=el.value; }
-  else if(el.dataset.f==='odash'){ DRAFT.opinion[el.closest('[data-op]').dataset.op].dash[+el.dataset.j]=el.value; }
-  else if(el.closest('.fr')){ DRAFT.findings[+el.closest('.fr').dataset.i][el.dataset.f]=el.value; }
-  else if(el.closest('.blk[data-k]')){ const w=el.closest('.blk[data-k]'), b=DRAFT.body[w.dataset.k][+w.dataset.i]; if(el.dataset.f==='head') b.head=el.value; else if(el.dataset.f==='dash') b.dash[+el.dataset.j]=el.value; else if(el.dataset.f==='ex') b.ex[+el.dataset.j]=el.value; }
-  else return;
-  saveDraft(); const t=document.getElementById('ev-tone'); if(t) t.innerHTML=toneHtml(toneCheck());
+  const el=e.target, path=el.dataset && el.dataset.path; if(!path) return;
+  const v = el.type==='checkbox' ? el.checked : el.value; setP(DRAFT, path, v);
+  if(el.type!=='checkbox') document.querySelectorAll('#write [data-path]').forEach(o=>{ if(o!==el && o.dataset.path===path) o.value=v; });   // 같은 값을 쓰는 다른 표(예산) 동기화
+  saveDraft(); calcAll(); const t=document.getElementById('ev-tone'); if(t) t.innerHTML=toneHtml(toneCheck());
 });
+document.getElementById('write').addEventListener('change', e => { if(e.target.type==='checkbox' && e.target.dataset.path) e.target.dispatchEvent(new Event('input', {bubbles:true})); });
 document.getElementById('write').addEventListener('click', e => {
   const p=D.programs.find(x=>x.id===CUR); if(!p) return;
   const g=e.target.closest('button[data-grade]'); if(g){ DRAFT.grade = DRAFT.grade===g.dataset.grade ? '' : g.dataset.grade; saveDraft(); renderWrite(p); return; }
-  const b=e.target.closest('button[data-act]'); if(!b) return; const a=b.dataset.act;
+  const b=e.target.closest('button[data-act]'); if(!b) return; const a=b.dataset.act, i=+b.dataset.i;
   if(a==='submitweb'){ submitWeb(b); return; }
   if(a==='preview'){ showDoc(reportDocHtml(p, DRAFT, '미리보기(제출 전)'), `${p.name} 평가보고서 미리보기`); return; }
-  if(a==='opinion'){ for(const s of STAGES){ const o=DRAFT.opinion[s.k], body=DRAFT.body[s.k]; if(!o.head && body[0]) o.head=body[0].head; const dashes=body.flatMap(x=>x.dash).filter(Boolean); if(!o.dash.length) o.dash=dashes.slice(0,6); } toast('본문의 ∙ 헤드와 - 근거로 종합의견 초안을 채웠습니다'); }
-  else if(a==='reset'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='정말 초기화(다시 누름)'; setTimeout(()=>{ b.dataset.sure=''; b.textContent='초기화'; },2500); return; } DRAFT=emptyDraft(); }
-  else if(a==='oadd'){ DRAFT.opinion[b.closest('[data-op]').dataset.op].dash.push(''); }
-  else if(a==='odel'){ DRAFT.opinion[b.closest('[data-op]').dataset.op].dash.splice(+b.dataset.j,1); }
-  else if(a==='add'){ DRAFT.body[b.dataset.k].push({head:'',dash:[''],ex:[]}); }
-  else if(a==='addf'){ DRAFT.findings.push({stage:'run',title:'',issue:'',recommend:''}); }
-  else if(a==='delf'){ DRAFT.findings.splice(+b.closest('.fr').dataset.i,1); }
-  else { const w=b.closest('.blk[data-k]'); if(!w) return; const arr=DRAFT.body[w.dataset.k], i=+w.dataset.i, blk=arr[i];
-    if(a==='del') arr.splice(i,1); else if(a==='addd') blk.dash.push(''); else if(a==='addx') blk.ex.push(''); else if(a==='deld') blk.dash.splice(+b.dataset.j,1); else if(a==='delx') blk.ex.splice(+b.dataset.j,1); }
+  if(a==='opinion'){
+    if(DRAFT.summary.trim()){ toast('종합의견이 이미 있습니다. 비운 뒤 다시 누르면 초안을 채웁니다'); return; }
+    const L=QUAL.map(ar=>{ const d=ITEMS.filter(it=>it.area===ar.k).flatMap(it=>DRAFT.q[it.k].map(x=>x.d.trim().split('\n')[0])).filter(Boolean)[0];
+      return d ? `∙ (${ar.name}) ${d.replace(/^[-–∙•*]\s*/,'')}` : ''; }).filter(Boolean);
+    if(!L.length){ toast('정성평가 의견이 아직 없습니다'); return; }
+    DRAFT.summary=L.join('\n'); toast('정성평가 영역별 첫 의견으로 종합의견 초안을 채웠습니다');
+  }
+  else if(a==='reset'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='정말 초기화(다시 누름)'; setTimeout(()=>{ b.dataset.sure=''; b.textContent='초기화'; },2500); return; } DRAFT=emptyDraft(p); }
+  else if(a==='addsub') DRAFT.subs.push('');
+  else if(a==='delsub') DRAFT.subs.splice(i,1);
+  else if(a==='addflow') DRAFT.main.flow.push({name:'', desc:''});
+  else if(a==='delflow') DRAFT.main.flow.splice(i,1);
+  else if(a==='addkpi') DRAFT.kpi.push(newKpi());
+  else if(a==='delkpi') DRAFT.kpi.splice(i,1);
+  else return;
   saveDraft(); renderWrite(p);
 });
-document.getElementById('write').addEventListener('change', e => { if(e.target.tagName==='SELECT' && (e.target.dataset.top || e.target.closest('.fr'))){ e.target.dispatchEvent(new Event('input', {bubbles:true})); } });
 
 // ---- 평가보고서 제출(파일) + 제출 이력
 function renderReport(p){
@@ -1100,7 +1325,7 @@ for(const vid of ['docs','f2f','report','subs']){
     else if(b.dataset.del) delRow(b.dataset.del, b.dataset.id, b);
     else if(b.dataset.final) setFinal(b.dataset.id, b.dataset.final==='1');
     else if(b.dataset.viewDoc){ const r=REPS.find(x=>x._id===b.dataset.viewDoc), p=D.programs.find(x=>x.id===CUR); if(r && p && r.content){ const R=rowsOf(REPS,p.id); showDoc(reportDocHtml(p, r.content, `${seqOf(R,r)}차 제출 · ${fmtT(r.uploadedAt)} · ${who(r.uploadedBy)}`), `${p.name} 평가보고서 ${seqOf(R,r)}차`); } }
-    else if(b.dataset.loadDoc){ const r=REPS.find(x=>x._id===b.dataset.loadDoc), p=D.programs.find(x=>x.id===CUR); if(r && p && r.content){ DRAFT=normDraft(r.content); DRAFT_PID=p.id; saveDraft(); renderWrite(p); setView('write'); toast('제출본을 입력 화면으로 불러왔습니다. 고친 뒤 다시 제출하면 다음 차수로 쌓입니다'); } }
+    else if(b.dataset.loadDoc){ const r=REPS.find(x=>x._id===b.dataset.loadDoc), p=D.programs.find(x=>x.id===CUR); if(r && p && r.content){ DRAFT=normDraft(r.content, p); DRAFT_PID=p.id; saveDraft(); renderWrite(p); setView('write'); toast('제출본을 입력 화면으로 불러왔습니다. 고친 뒤 다시 제출하면 다음 차수로 쌓입니다'); } }
     else if(b.dataset.dl) saveFile(b);
     else if(b.dataset.open) sbOpen(b);
   });
